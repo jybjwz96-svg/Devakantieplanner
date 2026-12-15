@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Photo } from "@/components/Photo";
 import { ProductCard } from "@/components/ShopBits";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
+import { guidesForType } from "@/lib/guides";
 import type { BolProduct } from "@/lib/bolCatalog";
 import { IMAGES, type ImageKey } from "@/lib/images";
 import type { ShopItem } from "@/lib/shop";
@@ -78,6 +79,11 @@ export function Inspiration({ trip }: TabProps) {
         </div>
       )}
 
+      {guidesForType(trip.type).map((g) => (
+        <Link key={g.slug} href={`/gidsen/${g.slug}`} className="block rounded-2xl border border-sand-200 bg-white p-4 text-sm font-semibold text-sea hover:border-sand-300">
+          📖 {g.title} →
+        </Link>
+      ))}
       <Link href={`/vakanties/${trip.type}`} className="block rounded-2xl border border-sand-200 bg-white p-4 text-sm font-semibold text-sea hover:border-sand-300">
         Tips en checklist voor een {type?.name.toLowerCase() ?? "vakantie"} →
       </Link>

@@ -1,0 +1,407 @@
+import type { ImageKey } from "./images";
+
+/**
+ * Gidsen: uitgebreide, praktische artikelen. Bedoeld om echt te helpen (en daardoor goed gevonden te worden).
+ * Geen prijzen, merken of regels die snel veranderen: wat per maatschappij of camping verschilt, zeggen we er eerlijk bij.
+ */
+export interface GuideSection {
+  h: string;
+  p?: string[];
+  list?: string[];
+}
+
+export interface Guide {
+  slug: string;
+  title: string;
+  /** Korte omschrijving voor Google en de kaartjes (max. ~155 tekens) */
+  description: string;
+  /** Bij welk vakantietype de gids hoort (paklijst en "plan je vakantie") */
+  type: string;
+  image: ImageKey;
+  /** Datum van de laatste inhoudelijke update (jjjj-mm-dd) */
+  updated: string;
+  minutes: number;
+  intro: string;
+  sections: GuideSection[];
+  faq: { q: string; a: string }[];
+  /** Winkelcategorieën die erbij passen */
+  shop: string[];
+}
+
+export const GUIDES: Guide[] = [
+  {
+    slug: "eerste-keer-kamperen",
+    title: "Voor het eerst kamperen: alles wat je moet weten",
+    description: "Voor het eerst op de camping? Zo kies je een tent en een plek, wat je echt nodig hebt en hoe je de eerste nacht goed slaapt.",
+    type: "kamperen",
+    image: "kamperen",
+    updated: "2026-12-15",
+    minutes: 7,
+    intro:
+      "Kamperen voelt voor veel mensen als een flinke stap: waar begin je, wat heb je nodig en wat als het regent? Het goede nieuws: met een goede voorbereiding is je eerste kampeervakantie vooral heel ontspannen. In deze gids lees je wat je vooraf regelt, wat je echt mee moet nemen en welke beginnersfouten je makkelijk voorkomt.",
+    sections: [
+      {
+        h: "Begin klein: een weekend dichtbij",
+        p: [
+          "Ga niet meteen drie weken naar Zuid-Frankrijk. Een lang weekend op een camping in Nederland of net over de grens is de beste oefening. Je ontdekt wat je mist en wat overbodig is, en je bent snel thuis als het tegenvalt.",
+          "Kies voor de eerste keer een camping met goede voorzieningen: schone sanitaire gebouwen, een winkeltje en stroom bij de plek. Dat maakt het een stuk makkelijker.",
+        ],
+      },
+      {
+        h: "De juiste tent kiezen",
+        p: ["Een tent is de grootste aankoop. Let vooral op:"],
+        list: [
+          "Ruimte: neem een tent voor één of twee personen meer dan je bent. Een 'vierpersoonstent' is vaak krap voor vier mensen met bagage.",
+          "Opzetten: een tunneltent of een tent met voorgevormde stokken staat snel. Oefen het opzetten één keer in de tuin of het park.",
+          "Waterdichtheid: kijk naar de waterkolom van het buitendoek. Hoe hoger, hoe beter bestand tegen langdurige regen.",
+          "Stahoogte en een voortent: fijn als je meerdere dagen op dezelfde plek staat.",
+        ],
+      },
+      {
+        h: "Een goede plek op de camping",
+        list: [
+          "Niet in een kuil of onderaan een helling: daar loopt regenwater naartoe.",
+          "Let op de zon: schaduw in de middag is in de zomer goud waard.",
+          "Niet te dicht bij het sanitair (loop en licht), maar ook niet te ver weg met kleine kinderen.",
+          "Kijk omhoog: zet je tent niet onder dode takken.",
+        ],
+      },
+      {
+        h: "Goed slapen is het allerbelangrijkste",
+        p: [
+          "De meeste beginners slapen de eerste nacht slecht, en bijna altijd door kou van onderen of een te dun matje. De grond onttrekt veel warmte. Een zelfopblazend matje, luchtbed of veldbed maakt het grootste verschil.",
+          "Neem een slaapzak die past bij de nachttemperatuur en neem een eigen kussen mee. Oordopjes en een slaapmasker helpen tegen geluid en vroeg licht.",
+        ],
+      },
+      {
+        h: "Wat neem je mee?",
+        p: [
+          "Naast tent en slaapspullen draait kamperen om licht, koken en comfort: een lamp voor in de tent, een kooktoestel met pan, een koelbox, stoelen en een tafel. Op de meeste Europese campings heb je voor stroom een kabelhaspel met CEE-stekker nodig.",
+          "Maak het jezelf makkelijk: in De Vakantieplanner krijg je een complete kampeerpaklijst die zich aanpast aan jullie gezelschap, per persoon af te vinken.",
+        ],
+      },
+      {
+        h: "De vijf bekendste beginnersfouten",
+        list: [
+          "De tent nooit eerder opgezet hebben.",
+          "Te weinig haringen of te zachte haringen voor harde grond.",
+          "Geen lamp bij de hand als het donker wordt.",
+          "Een te dun matje of een te koude slaapzak.",
+          "Alles los in de auto: met een paar kratten of tassen per onderwerp vind je alles terug.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Wat is de beste maand om voor het eerst te kamperen?", a: "Eind mei, juni of begin september: de nachten zijn niet te koud, de campings zijn rustiger dan in de schoolvakantie en het is vaak minder heet dan in juli en augustus." },
+      { q: "Moet ik een camping van tevoren boeken?", a: "In de schoolvakanties en op populaire plekken wel. Daarbuiten kun je vaak ook zonder reservering terecht, maar voor je eerste keer geeft een vaste plek rust." },
+      { q: "Heb ik stroom nodig op de camping?", a: "Niet per se, maar het is wel makkelijk voor telefoons, een elektrische koelbox en licht. Kies je voor stroom, neem dan een kabelhaspel met CEE-stekker mee en rol die helemaal af." },
+    ],
+    shop: ["camping", "onderweg"],
+  },
+  {
+    slug: "kamperen-met-kinderen",
+    title: "Kamperen met kinderen: tips voor een ontspannen vakantie",
+    description: "Kamperen met kinderen of een baby? Zo kies je de camping, slapen ze goed en blijft het ook bij regen leuk. Met handige spullen en een paklijst.",
+    type: "kamperen",
+    image: "gezinsvakantie",
+    updated: "2026-12-15",
+    minutes: 6,
+    intro:
+      "Voor kinderen is kamperen vaak het mooiste avontuur van het jaar: buiten spelen, nieuwe vriendjes en slapen in een tent. Voor ouders kan het spannend zijn. Met deze tips wordt het voor iedereen een fijne vakantie.",
+    sections: [
+      {
+        h: "Kies een kindvriendelijke camping",
+        list: [
+          "Een speeltuin, zwembad of speelveld dichtbij de plek.",
+          "Sanitair met een babyruimte of familiedouche.",
+          "Een autovrij of rustig terrein, zodat kinderen zelf kunnen rondlopen.",
+          "Niet te groot: op een kleinere camping vinden kinderen elkaar sneller en houd je beter overzicht.",
+        ],
+      },
+      {
+        h: "Slapen: houd het ritme vast",
+        p: [
+          "Kinderen slapen het best als het lijkt op thuis. Neem hun eigen knuffel en kussen mee en houd ongeveer dezelfde bedtijd aan. Een donkere binnentent en een klein nachtlampje helpen.",
+          "Kinderen koelen 's nachts sneller af dan volwassenen. Een kinderslaapzak past beter dan een grote en blijft daardoor warmer. Een extra fleece voor de nacht is nooit overbodig.",
+        ],
+      },
+      {
+        h: "Veilig op de camping",
+        list: [
+          "Spreek een vast herkenningspunt af, zoals de receptie, voor als ze je kwijt zijn.",
+          "Geef kleine kinderen een bandje met je telefoonnummer.",
+          "Scheerlijnen zijn struikelgevaar: markeer ze met een lichtje of een stukje lint.",
+          "Houd het kooktoestel en gasflessen buiten bereik.",
+          "Een zaklampje per kind geeft zelfvertrouwen in het donker.",
+        ],
+      },
+      {
+        h: "Als het regent",
+        p: [
+          "Een tarp of luifel geeft een droge plek buiten de tent, en dat scheelt enorm. Neem een tas met regenspelletjes mee: kaartspellen, kleurboeken en een paar boekjes. Regenlaarzen en een regenpak maken van plassen springen een uitje.",
+        ],
+      },
+      {
+        h: "Laat kinderen meehelpen",
+        p: [
+          "Kinderen vinden het leuk om een eigen taak te hebben: haringen aangeven, water halen of de tafel dekken. Laat ze ook hun eigen lijstje inpakken. In De Vakantieplanner krijgt ieder kind een eigen paklijst om zelf af te vinken.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Vanaf welke leeftijd kun je met een kind kamperen?", a: "Er is geen minimumleeftijd. Met een baby kan het prima, zolang je zorgt voor een warme, veilige slaapplek en een camping met goede voorzieningen. Veel ouders vinden kamperen vanaf ongeveer twee jaar het makkelijkst." },
+      { q: "Hoe houd ik de tent 's nachts warm genoeg voor kinderen?", a: "Zorg vooral voor isolatie van onderen (matje of veldbed), een passende kinderslaapzak en een extra laag kleding. Een muts voor de nacht helpt op koude avonden." },
+    ],
+    shop: ["kinderen", "camping"],
+  },
+  {
+    slug: "kamperen-in-de-regen",
+    title: "Kamperen in de regen: zo blijft het droog en gezellig",
+    description: "Regen op de camping hoeft je vakantie niet te verpesten. Zo blijft je tent droog, voorkom je condens en houd je het gezellig.",
+    type: "kamperen",
+    image: "camping",
+    updated: "2026-12-15",
+    minutes: 5,
+    intro: "Een paar buien horen bij kamperen. Met de juiste voorbereiding blijft je tent droog en wordt een regendag zelfs gezellig.",
+    sections: [
+      {
+        h: "Vóór je vertrekt",
+        list: [
+          "Zet de tent thuis op en controleer naden en rits. Behandel het doek zo nodig met een impregneermiddel.",
+          "Neem een grondzeil mee dat iets kleiner is dan de tentbodem, zodat er geen water tussen loopt.",
+          "Pak regenkleding bovenin de auto, niet onderop.",
+        ],
+      },
+      {
+        h: "De tent goed neerzetten",
+        list: [
+          "Kies een iets hoger gelegen plek en nooit een kuil.",
+          "Span het buitendoek strak: een slap doek raakt de binnentent en dan komt het vocht erdoor.",
+          "Zet de ingang met de rug naar de wind.",
+          "Gebruik stevige haringen: natte grond houdt minder goed vast.",
+        ],
+      },
+      {
+        h: "Condens voorkomen",
+        p: [
+          "Een natte tent van binnen komt vaak niet door lekkage maar door condens: warme, vochtige lucht slaat neer tegen het koude doek. Laat de ventilatieluiken altijd open, ook als het regent, en droog natte kleding niet in de binnentent.",
+        ],
+      },
+      {
+        h: "Gezellig houden",
+        p: [
+          "Met een tarp of luifel heb je een droge plek buiten om te koken en te zitten. Plan een uitje voor de regendagen: een museum, zwembad of de dichtstbijzijnde stad. Zet de ideeën alvast in je dagplanning, dan hoef je bij een bui niet te zoeken.",
+        ],
+      },
+      {
+        h: "Inpakken met een natte tent",
+        p: [
+          "Moet je in de regen vertrekken? Pak de tent los in een grote zak en zet hem thuis zo snel mogelijk op om te drogen. Een tent die nat in de zak blijft zitten, gaat binnen een paar dagen schimmelen.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Waarom is mijn tent van binnen nat terwijl hij niet lekt?", a: "Dat is meestal condens. Zet de ventilatie open, span het buitendoek strak zodat het de binnentent niet raakt, en houd natte spullen uit de slaapruimte." },
+      { q: "Hoe droog krijg ik natte kleding op de camping?", a: "Onder een luifel of tarp met wat wind erlangs, op een droogrek. Veel campings hebben ook een droger in het washuis." },
+    ],
+    shop: ["camping"],
+  },
+  {
+    slug: "stroom-op-de-camping",
+    title: "Stroom op de camping: CEE-stekker, kabelhaspel en veilig aansluiten",
+    description: "Welke stekker heb je nodig op de camping, hoe lang moet je kabel zijn en hoeveel kun je aansluiten? Alles over stroom bij je kampeerplek.",
+    type: "kamperen",
+    image: "kamperen",
+    updated: "2026-12-15",
+    minutes: 5,
+    intro: "Een stroomaansluiting bij je plek is fijn voor licht, een koelbox en het opladen van telefoons. Maar wat heb je precies nodig, en hoe sluit je alles veilig aan?",
+    sections: [
+      {
+        h: "De blauwe CEE-stekker",
+        p: [
+          "Op de meeste campings in Europa zitten de stroompunten met een blauwe, ronde CEE-aansluiting met drie pinnen. Een gewone stekker past daar niet in. Je hebt dus een kabel nodig met aan de ene kant een CEE-stekker en aan de andere kant gewone stopcontacten, of een verloopstuk.",
+          "Ga je naar een land of camping waar je het niet zeker weet? Vraag het van tevoren na bij de camping.",
+        ],
+      },
+      {
+        h: "Hoe lang moet de kabel zijn?",
+        p: [
+          "Het stroompunt staat niet altijd naast je tent. Een kabel van ongeveer 25 meter is in de praktijk een veilige keuze. Kies een kabel voor buitengebruik.",
+          "Gebruik je een kabelhaspel? Rol hem altijd helemaal af. Een opgerolde kabel kan bij een hoger verbruik warm worden.",
+        ],
+      },
+      {
+        h: "Hoeveel kun je aansluiten?",
+        p: [
+          "Campings leveren een beperkt aantal ampère per plek. Wat dat is, verschilt per camping. Apparaten die warmte maken (waterkoker, föhn, elektrische kachel) gebruiken veel stroom. Gaan die tegelijk aan, dan slaat de zekering vaak door. Laders, licht en een koelbox zijn meestal geen probleem.",
+        ],
+      },
+      {
+        h: "Veilig aansluiten",
+        list: [
+          "Gebruik een stekkerdoos die tegen spatwater kan en zet hem niet in een plas.",
+          "Leg de kabel zo neer dat niemand erover struikelt, en niet onder de tentrand door waar hij klem komt te zitten.",
+          "Trek bij onweer de stekker eruit.",
+        ],
+      },
+      {
+        h: "Geen stroom op je plek?",
+        p: [
+          "Een powerbank met zonnepaneel of een opvouwbaar zonnepaneel houdt telefoons en lampen opgeladen. Een oplaadbare campinglamp met powerbankfunctie is dan dubbel handig.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Past een gewone stekker in een stroompaal op de camping?", a: "Meestal niet. De meeste Europese campings gebruiken een blauwe CEE-aansluiting. Je hebt een kabel met CEE-stekker of een verloopstuk nodig." },
+      { q: "Waarom moet ik de kabelhaspel helemaal afrollen?", a: "Een opgerolde kabel kan zijn warmte niet kwijt. Bij een hoger verbruik kan hij daardoor te heet worden." },
+    ],
+    shop: ["camping"],
+  },
+  {
+    slug: "koelbox-op-de-camping",
+    title: "Welke koelbox past bij jouw vakantie?",
+    description: "Passieve koelbox, elektrische koelbox of compressorkoelbox: de verschillen, wat je nodig hebt en hoe je eten op de camping koel houdt.",
+    type: "kamperen",
+    image: "camping",
+    updated: "2026-12-15",
+    minutes: 4,
+    intro: "Koude drankjes en vers eten maken het kamperen een stuk fijner. Maar welke koelbox kies je? Er zijn grofweg drie soorten.",
+    sections: [
+      {
+        h: "1. Passieve koelbox (met koelelementen)",
+        p: [
+          "Goed geïsoleerd en zonder stroom. Je houdt het koel met koelelementen of ijs. Ideaal voor een dagje uit of een weekend. Voor een langere vakantie moet je de elementen regelmatig opnieuw invriezen; veel campings hebben daar een vriezer voor.",
+        ],
+      },
+      {
+        h: "2. Elektrische koelbox (thermo-elektrisch)",
+        p: [
+          "Werkt op 12 volt in de auto en vaak ook op 230 volt op de camping. Hij koelt een flink aantal graden onder de buitentemperatuur, maar niet onbeperkt: op een hete dag wordt het binnenin dus minder koud. Fijn voor onderweg en voor drankjes.",
+        ],
+      },
+      {
+        h: "3. Compressorkoelbox",
+        p: [
+          "Werkt als een kleine koelkast en koelt ook bij hoge temperaturen goed, soms zelfs tot vriezen. Duurder en zwaarder, maar de beste keuze voor lange vakanties in warme landen of voor wie in een camper reist.",
+        ],
+      },
+      {
+        h: "Tips om alles langer koel te houden",
+        list: [
+          "Zet de koelbox in de schaduw, nooit in de zon of in een hete auto.",
+          "Koel alles thuis voor, en zet de koelbox een dag van tevoren aan.",
+          "Open hem zo kort mogelijk: pak in één keer wat je nodig hebt.",
+          "Vul lege ruimte op met flessen water: volle koelboxen blijven langer koud.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Hoe lang blijft een koelbox met koelelementen koud?", a: "Dat hangt af van de isolatie, het aantal elementen en de buitentemperatuur. Reken op ongeveer een dag tot een paar dagen. In de schaduw en met weinig openen houdt hij het het langst vol." },
+      { q: "Kan een elektrische koelbox de hele nacht aan de auto-accu?", a: "Liever niet: je accu kan leeglopen. Veel koelboxen hebben een accubewaking. Op de camping sluit je hem beter aan op 230 volt." },
+    ],
+    shop: ["onderweg", "camping"],
+  },
+  {
+    slug: "lange-autorit-met-kinderen",
+    title: "Lange autorit met kinderen: zo wordt de reis een feestje",
+    description: "Met kinderen op weg naar je vakantiebestemming? Praktische tips voor vertrektijd, pauzes, eten en spelletjes, zodat iedereen ontspannen aankomt.",
+    type: "gezinsvakantie",
+    image: "kinderen",
+    updated: "2026-12-15",
+    minutes: 5,
+    intro: "Een lange autorit is voor veel gezinnen het spannendste deel van de vakantie. Met een goede planning kom je ontspannen aan, en misschien vinden de kinderen de reis zelfs leuk.",
+    sections: [
+      {
+        h: "Kies slim je vertrektijd",
+        p: [
+          "Veel ouders vertrekken heel vroeg of 's avonds, zodat de kinderen een deel van de rit slapen. Vermijd de drukste zaterdagen in de zomervakantie als dat kan. Een tussenstop met overnachting maakt een rit van meer dan acht uur veel ontspannener.",
+        ],
+      },
+      {
+        h: "Pauzeer vaak, en vooral actief",
+        p: [
+          "Stop ongeveer elke twee uur. Kies een parkeerplaats met een speeltuin of een stukje gras, zodat de kinderen kunnen rennen. Tien minuten bewegen werkt beter dan een uur stilzitten in een wegrestaurant.",
+        ],
+      },
+      {
+        h: "Eten en drinken binnen handbereik",
+        list: [
+          "Een kleine koeltas met water en gezonde snacks naast de kinderen.",
+          "Niet te zoet en niet te veel tegelijk: dat voorkomt wagenziekte en drukte.",
+          "Een rol keukenpapier en vochtige doekjes voor ongelukjes.",
+        ],
+      },
+      {
+        h: "Bezigheden voor onderweg",
+        list: [
+          "Luisterboeken en podcasts voor de hele auto.",
+          "Spelletjes zonder spullen: ik zie, ik zie wat jij niet ziet, kentekens tellen, het alfabetspel.",
+          "Een tas per kind met een paar nieuwe kleine verrassingen, om de zoveel uur één.",
+          "Een tablet met gedownloade films, en een koptelefoon voor ieder kind.",
+        ],
+      },
+      {
+        h: "Tegen wagenziekte",
+        p: [
+          "Laat kinderen naar buiten kijken in plaats van naar een scherm, zorg voor frisse lucht en rijd rustig. Een plastic zak en een setje schone kleding binnen handbereik maken een ongelukje minder erg.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Hoe vaak moet je pauzeren met kinderen in de auto?", a: "Ongeveer elke twee uur, en vaker met jonge kinderen. Kies plekken waar ze even kunnen bewegen." },
+      { q: "Is 's nachts rijden met kinderen een goed idee?", a: "Het kan prettig zijn omdat kinderen slapen, maar alleen als de bestuurder uitgerust is. Wissel af en stop bij vermoeidheid." },
+    ],
+    shop: ["onderweg", "kinderen"],
+  },
+  {
+    slug: "wintersport-voorbereiden",
+    title: "Wintersport voorbereiden: de complete checklist",
+    description: "Op wintersport? Wat regel je vooraf, wat neem je mee en waar let je op met kinderen. Van skipas tot sneeuwkettingen.",
+    type: "wintersport",
+    image: "wintersport",
+    updated: "2026-12-15",
+    minutes: 5,
+    intro: "Een wintersportvakantie vraagt meer voorbereiding dan een zomervakantie: ski's, kleding, skipassen en vaak een lange autorit door de sneeuw. Zo vergeet je niets.",
+    sections: [
+      {
+        h: "Wat regel je vooraf?",
+        list: [
+          "Reisverzekering met wintersportdekking: die zit niet standaard in elke verzekering.",
+          "Ski- of snowboardhuur en skipassen: online van tevoren boeken is vaak goedkoper en scheelt wachten.",
+          "Skiles voor beginners en kinderen: in de drukke weken snel vol.",
+          "Gaat het met de auto? Controleer welke uitrusting verplicht is in de landen waar je doorheen rijdt, zoals winterbanden of sneeuwkettingen. Dat verschilt per land.",
+        ],
+      },
+      {
+        h: "Kleding: in laagjes",
+        p: [
+          "Het geheim is laagjes: een thermisch ondershirt en -broek, een fleece of warme trui en een waterdichte ski-jas en -broek. Zo trek je iets uit als het warm is en heb je het niet koud in de lift.",
+        ],
+        list: ["Skisokken (geen katoen)", "Handschoenen, en een extra paar voor als ze nat zijn", "Muts of helm met een buff", "Skibril én zonnebril"],
+      },
+      {
+        h: "Bescherming tegen zon en kou",
+        p: [
+          "Op de berg is de zon sterker dan je denkt, zeker met sneeuw die het licht weerkaatst. Neem zonnebrand met een hoge factor en een lippenbalsem met beschermingsfactor mee.",
+        ],
+      },
+      {
+        h: "Met kinderen op wintersport",
+        list: [
+          "Een helm is voor kinderen eigenlijk onmisbaar.",
+          "Kies een accommodatie dicht bij de piste of de skischool.",
+          "Plan rustmomenten: skiën is voor kinderen zwaar.",
+          "Een fel hesje of jas maakt ze makkelijk te vinden op de piste.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Zijn sneeuwkettingen verplicht?", a: "Dat verschilt per land, per weg en per situatie. Controleer de regels van elk land op je route kort voor vertrek, bijvoorbeeld bij de ANWB." },
+      { q: "Moet ik een helm dragen bij het skiën?", a: "Voor kinderen is het in sommige landen verplicht, en voor iedereen sterk aan te raden." },
+    ],
+    shop: ["comfort", "onderweg"],
+  },
+];
+
+export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug) ?? null;
+export const guidesForType = (type: string) => GUIDES.filter((g) => g.type === type);
