@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
+import { ForYourTrip } from "@/components/ForYourTrip";
 import { CategoryCard } from "@/components/ShopBits";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { IMAGES } from "@/lib/images";
@@ -19,14 +20,16 @@ export default function Winkel() {
       <section className="relative isolate overflow-hidden">
         <Photo img={IMAGES.camping} priority className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/10" />
-        <div className="container-page py-20 text-white sm:py-28">
+        <div className="container-page py-12 text-white sm:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun-bright">Vakantiewinkel</p>
           <h1 className="mt-3 max-w-2xl text-4xl font-semibold leading-tight sm:text-6xl">Handige spullen voor een zorgeloze vakantie</h1>
           <p className="mt-4 max-w-xl text-lg text-white/90">Geen eindeloze webshop, maar lijstjes met spullen die het verschil maken. Gekozen met de paklijsten van onze planner in gedachten.</p>
         </div>
       </section>
 
-      <section className="container-page py-14">
+      <ForYourTrip mode="winkel" />
+
+      <section className="container-page py-10 sm:py-14">
         <div className="grid gap-5 md:grid-cols-2">
           {SHOP.map((c, i) => (
             <div key={c.slug} className={i === 0 ? "md:col-span-2" : ""}>

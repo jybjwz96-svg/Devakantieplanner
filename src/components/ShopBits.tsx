@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { amazonLink, bolLink, bolProductLink } from "@/lib/affiliate";
 import type { BolProduct } from "@/lib/bolCatalog";
+import { splitExclusions } from "@/lib/bolMatch";
 import { IMAGES } from "@/lib/images";
 import type { ShopCategory, ShopItem } from "@/lib/shop";
 
@@ -17,10 +18,10 @@ export function IdeaCard({ item, n, product }: { item: ShopItem; n: number; prod
       </div>
       <p className="mt-1.5 flex-1 pl-10 text-sm leading-relaxed text-ink-soft sm:mt-2 sm:pl-12">{item.why}</p>
       <div className="mt-3 flex items-center gap-4 pl-10 text-sm sm:mt-4 sm:border-t sm:border-sand-100 sm:pl-0 sm:pt-4">
-        <a href={bolLink(item.q)} target="_blank" rel="sponsored noopener noreferrer" className="font-semibold text-sea transition hover:text-sea-dark">
+        <a href={bolLink(splitExclusions(item.q).query)} target="_blank" rel="sponsored noopener noreferrer" className="font-semibold text-sea transition hover:text-sea-dark">
           Bekijk bij bol <span aria-hidden>→</span>
         </a>
-        <a href={amazonLink(item.q)} target="_blank" rel="sponsored noopener noreferrer" className="text-ink-muted transition hover:text-ink">
+        <a href={amazonLink(splitExclusions(item.q).query)} target="_blank" rel="sponsored noopener noreferrer" className="text-ink-muted transition hover:text-ink">
           Amazon
         </a>
       </div>

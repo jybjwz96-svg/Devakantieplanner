@@ -7,7 +7,7 @@ export default function Privacy() {
     <div className="container-page max-w-2xl py-12">
       <h1 className="text-3xl font-semibold sm:text-4xl">Privacy</h1>
       <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
-        <p>De Vakantieplanners werkt zonder account. We vragen geen e-mailadres, geen naam en geen wachtwoord.</p>
+        <p>De Vakantieplanner werkt zonder account. We vragen geen e-mailadres, geen naam en geen wachtwoord.</p>
         <p>
           <strong className="text-ink">Je vakantie.</strong> Wat je invult (bestemming, data, paklijst, dagplanning, budget, notities en foto&apos;s) bewaren we in onze database bij Supabase in Frankfurt, zodat je reisgenoten kunnen meeplannen. Elke vakantie heeft een lange, willekeurige link. Alleen wie die link heeft, kan de vakantie openen en aanpassen. Deel de link dus alleen met mensen die mogen meeplannen.
         </p>

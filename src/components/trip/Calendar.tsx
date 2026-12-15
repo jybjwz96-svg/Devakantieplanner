@@ -60,7 +60,7 @@ export function Calendar({ trip, go }: TabProps) {
 
   if (!trip.start)
     return (
-      <Empty emoji="🗓️" title="Nog geen reisdata" text="Vul via &quot;Gegevens aanpassen&quot; de vertrek- en terugkomstdatum in. Dan zie je hier je to-do's, boekingen en uitjes in een kalender." />
+      <Empty emoji="🗓️" title="Nog geen reisdata" text="Vul via &quot;Aanpassen&quot; de vertrek- en terugkomstdatum in. Dan zie je hier je to-do's, boekingen en uitjes in een kalender." />
     );
 
   const inTrip = (iso: string) => iso >= trip.start && iso <= tripEnd;

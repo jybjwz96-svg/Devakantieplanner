@@ -23,7 +23,7 @@ export function Todo({ trip, update }: TabProps) {
           </span>
         </div>
         <Bar value={p.tasks.total ? p.tasks.done / p.tasks.total : 0} color="bg-sun-bright" />
-        {!trip.start && <p className="mt-3 text-sm text-ink-soft">Tip: vul je vertrekdatum in via &quot;Gegevens aanpassen&quot;, dan zie je bij elke stap de datum.</p>}
+        {!trip.start && <p className="mt-3 text-sm text-ink-soft">Tip: vul je vertrekdatum in via &quot;Aanpassen&quot;, dan zie je bij elke stap de datum.</p>}
       </Card>
 
       <ol className="relative space-y-5 border-l-2 border-dashed border-sand-300 pl-6 sm:ml-3">

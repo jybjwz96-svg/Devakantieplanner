@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { AccountPage } from "@/components/AccountPage";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Account", robots: { index: false } };
-
+/** Er is geen inlog: "Account" is opgegaan in Mijn vakanties. Oude links blijven werken. */
 export default function Account() {
-  return <AccountPage />;
+  redirect("/mijn-vakanties");
 }

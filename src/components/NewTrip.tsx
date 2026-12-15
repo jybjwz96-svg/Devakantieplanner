@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/DateField";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Scene } from "@/components/Scene";
@@ -18,6 +19,7 @@ export function NewTrip() {
   const [end, setEnd] = useState("");
   const [description, setDescription] = useState("");
   const [s, setS] = useState<Settings>(type.defaults);
+  const [people, setPeople] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -61,14 +63,14 @@ export function NewTrip() {
   }
 
   return (
-    <form onSubmit={submit} className="pb-44 md:pb-28">
+    <form onSubmit={submit} className="pb-28">
       <div className="relative isolate overflow-hidden">
         <Scene type={slug} priority className="absolute inset-0 -z-10 h-full w-full transition-opacity" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 to-ink/60" />
         <div className="container-page py-8 text-white sm:py-12">
           <p className="text-sm font-semibold uppercase tracking-wider text-sun-bright">Nieuwe vakantie</p>
           <h1 className="mt-1 text-3xl font-semibold sm:text-5xl">Waar gaan jullie heen?</h1>
-          <p className="mt-2 max-w-lg text-white/90">Vier dingen invullen en je bent klaar. De rest kan later.</p>
+          <p className="mt-2 max-w-lg text-white/90">Kies een type en een bestemming. De rest kan later.</p>
         </div>
       </div>
 
@@ -91,17 +93,17 @@ export function NewTrip() {
         </Section>
 
         <Section title="2. Waar en wanneer?">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="col-span-2">
               <Field label="Bestemming">
                 <input className={btn.input} value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Bijvoorbeeld: Ardèche, Frankrijk" maxLength={120} />
               </Field>
             </div>
             <Field label="Vertrek">
-              <input type="date" className={btn.input} value={start} onChange={(e) => setStart(e.target.value)} />
+              <DateField label="Vertrek" value={start} onChange={setStart} />
             </Field>
             <Field label="Terug">
-              <input type="date" className={btn.input} value={end} min={start || undefined} onChange={(e) => setEnd(e.target.value)} />
+              <DateField label="Terug" value={end} after={start} onChange={setEnd} />
             </Field>
           </div>
           {dateError ? (
@@ -115,11 +117,27 @@ export function NewTrip() {
           ) : null}
         </Section>
 
-        <Section title="3. Wie gaan er mee?">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Stepper label="Volwassenen" value={s.adults} min={1} max={12} onChange={(v) => set("adults", v)} />
-            <Stepper label="Kinderen" value={s.kids} min={0} max={10} onChange={(v) => set("kids", v)} />
+        <Section title="3. Met wie?">
+          <div className="flex items-center justify-between gap-3">
+            <p>
+              <span className="block text-lg font-semibold">
+                {s.adults + s.kids} {s.adults + s.kids === 1 ? "persoon" : "personen"}
+              </span>
+              <span className="block text-sm text-ink-soft">
+                {s.adults} {s.adults === 1 ? "volwassene" : "volwassenen"}
+                {s.kids ? `, ${s.kids} ${s.kids === 1 ? "kind" : "kinderen"}` : ", geen kinderen"}
+              </span>
+            </p>
+            <button type="button" onClick={() => setPeople(!people)} aria-expanded={people} className={btn.ghost}>
+              {people ? "Klaar" : "✎ Aanpassen"}
+            </button>
           </div>
+          {people && (
+            <div className="mt-5 grid gap-5 border-t border-sand-100 pt-5 sm:grid-cols-2">
+              <Stepper label="Volwassenen" value={s.adults} min={1} max={12} onChange={(v) => set("adults", v)} />
+              <Stepper label="Kinderen" value={s.kids} min={0} max={10} onChange={(v) => set("kids", v)} />
+            </div>
+          )}
         </Section>
 
         <details className="group rounded-[var(--radius-card)] border border-sand-200/80 bg-white shadow-[var(--shadow-soft)]">
@@ -173,7 +191,7 @@ export function NewTrip() {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t md:bottom-0 border-sand-200 bg-sand-50/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-sand-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <div className="container-page flex items-center justify-between gap-4 py-3">
           <p className="hidden text-sm text-ink-soft sm:block">
             {type.emoji} {type.name} · {s.adults + s.kids} {s.adults + s.kids === 1 ? "persoon" : "personen"} · {datedNights ?? s.nights} nachten

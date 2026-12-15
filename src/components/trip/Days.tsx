@@ -10,14 +10,17 @@ import type { TabProps } from "./TripApp";
 
 const dayLabel = (trip: Trip, day: number) => (day < 0 ? "Ideeën" : trip.start ? fmtDate(addDays(trip.start, day), { weekday: "long", day: "numeric", month: "long" }) : `Dag ${day + 1}`);
 
-export function Days({ trip, update, notify }: TabProps) {
-  const [editing, setEditing] = useState<Activity | null>(null);
+const blankActivity = (day: number): Activity => ({ id: newId(10), day, time: "", title: "", description: "", cost: 0, photoId: "" });
+
+export function Days({ trip, update, notify, intent }: TabProps) {
+  // Via de snelle actie "+ Activiteit": meteen het formulier open, op de eerste dag (dag kies je in het formulier).
+  const [editing, setEditing] = useState<Activity | null>(() => (intent === "toevoegen" ? blankActivity(trip.start ? 0 : -1) : null));
   const days = Array.from({ length: dayCount(trip) }, (_, i) => i);
   const n = dayCount(trip);
   // Activiteiten op een dag die (na het inkorten van de reis) niet meer bestaat, komen bij de ideeën.
   const byDay = (d: number) => trip.activities.filter((a) => (d < 0 ? a.day < 0 || a.day >= n : a.day === d)).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
   const ideas = byDay(-1);
-  const blank = (day: number): Activity => ({ id: newId(10), day, time: "", title: "", description: "", cost: 0, photoId: "" });
+  const blank = blankActivity;
 
   return (
     <div className="space-y-6">

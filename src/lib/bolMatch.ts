@@ -89,3 +89,16 @@ export function isOffSeason(title: string, query: string): boolean {
   const q = plain(query);
   return SEASONS.some(([asked, product]) => product.test(t) && !asked.test(q));
 }
+
+/**
+ * Woorden die een product juist uitsluiten, met een ! in de zoekterm:
+ * "campinglamp oplaadbaar !hoofdlamp" zoekt campinglampen, maar nooit een hoofdlamp.
+ */
+export function splitExclusions(raw: string): { query: string; exclude: string[] } {
+  const parts = raw.split(/\s+/).filter(Boolean);
+  return {
+    query: parts.filter((w) => !w.startsWith("!")).join(" "),
+    exclude: parts.filter((w) => w.startsWith("!") && w.length > 1).map((w) => plain(w.slice(1))),
+  };
+}
+export const isExcluded = (title: string, exclude: string[]) => exclude.some((w) => plain(title).includes(w));

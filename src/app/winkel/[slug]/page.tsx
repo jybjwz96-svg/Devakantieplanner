@@ -35,7 +35,7 @@ export default async function Category({ params }: Props) {
       <section className="relative isolate overflow-hidden">
         <Photo img={IMAGES[c.image]} priority className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/10" />
-        <div className="container-page flex min-h-[380px] flex-col justify-end pb-12 pt-24 text-white sm:min-h-[460px]">
+        <div className="container-page flex min-h-[300px] flex-col justify-end pb-10 pt-16 text-white sm:min-h-[440px]">
           <Link href="/winkel" className="text-sm font-semibold text-white/80 hover:text-white">
             ← Vakantiewinkel
           </Link>

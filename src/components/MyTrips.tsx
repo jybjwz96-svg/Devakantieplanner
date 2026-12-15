@@ -5,10 +5,13 @@ import { useEffect, useState } from "react";
 import { TripCard } from "@/components/TripCard";
 import { Empty, btn } from "@/components/ui";
 import { clearLegacy, legacyLocalPlans } from "@/lib/legacy";
-import { createRemote, myTrips, rememberTrip, type TripSummary } from "@/lib/sync";
+import { createRemote, currentTrip, myTrips, rememberTrip, type TripSummary } from "@/lib/sync";
 
+/** Al je vakanties op één plek, met de huidige bovenaan. Vervangt ook de oude accountpagina (er is geen inlog nodig). */
 export function MyTrips() {
   const [trips, setTrips] = useState<TripSummary[] | null>(null);
+  const [current, setCurrent] = useState<string>("");
+  const [copied, setCopied] = useState("");
 
   useEffect(() => {
     (async () => {
@@ -22,16 +25,29 @@ export function MyTrips() {
           // geen verbinding: volgende keer opnieuw proberen
         }
       }
-      setTrips(myTrips());
+      const cur = currentTrip();
+      setCurrent(cur?.id ?? "");
+      const list = myTrips();
+      setTrips(cur ? [cur, ...list.filter((t) => t.id !== cur.id)] : list);
     })();
   }, []);
+
+  async function copy(id: string) {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}/v/${id}`);
+      setCopied(id);
+      setTimeout(() => setCopied(""), 2000);
+    } catch {
+      // kopiëren niet toegestaan
+    }
+  }
 
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold sm:text-4xl">Mijn vakanties</h1>
-          <p className="mt-1 text-ink-soft">Vakanties die je op dit apparaat hebt gemaakt of geopend.</p>
+          <p className="mt-1 text-ink-soft">Zonder account: dit apparaat onthoudt je vakanties, en met de link open je ze overal.</p>
         </div>
         <Link href="/nieuw" className={btn.primary}>
           + Nieuwe vakantie
@@ -53,11 +69,23 @@ export function MyTrips() {
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {trips.map((t) => (
-              <TripCard key={t.id} t={t} />
+              <div key={t.id} className="relative">
+                {t.id === current && trips.length > 1 && <span className="absolute left-3 top-3 z-10 rounded-full bg-sun px-3 py-1 text-xs font-semibold text-white shadow-sm">Nu bezig</span>}
+                <TripCard t={t} />
+                <button type="button" onClick={() => copy(t.id)} className="mt-2 px-1 text-sm font-semibold text-sea hover:underline">
+                  {copied === t.id ? "Link gekopieerd ✓" : "Kopieer link"}
+                </button>
+              </div>
             ))}
           </div>
         )}
       </div>
+      <p className="mt-12 max-w-2xl text-sm text-ink-muted">
+        Op een ander apparaat verder? Open daar de link van je vakantie. Bewaar de links goed: zonder link kan niemand je vakantie vinden, ook wij niet.{" "}
+        <Link href="/privacy" className="underline">
+          Privacy
+        </Link>
+      </p>
     </>
   );
 }
