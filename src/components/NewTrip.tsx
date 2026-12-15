@@ -159,6 +159,7 @@ export function NewTrip() {
               </Choice>
             ))}
           </div>
+          </div>
           <Field label="Iets over deze vakantie?">
             <textarea className={`${btn.input} min-h-24`} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Bijvoorbeeld: eindelijk weer naar de Ardèche, dit keer met opa en oma!" maxLength={1000} />
           </Field>
