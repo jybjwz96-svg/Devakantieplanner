@@ -45,17 +45,19 @@ export default async function Category({ params }: Props) {
       </section>
 
       {c.sections.length > 1 && (
-        <nav className="container-page no-scrollbar flex gap-2 overflow-x-auto pt-8" aria-label="Lijstjes op deze pagina">
+        <nav className="no-print sticky top-14 z-30 mt-6 border-b border-sand-200 bg-sand-50/95 backdrop-blur md:top-16" aria-label="Lijstjes op deze pagina">
+          <div className="container-page no-scrollbar flex gap-2 overflow-x-auto py-2.5">
           {c.sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full border border-sand-200 bg-white px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-sea hover:text-sea">
-              {s.title}
+              {s.nav ?? s.title}
             </a>
           ))}
+          </div>
         </nav>
       )}
 
       {c.sections.map((s) => (
-        <section key={s.id} id={s.id} className="container-page scroll-mt-24 pt-14">
+        <section key={s.id} id={s.id} className="container-page scroll-mt-32 pt-12">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold leading-tight">{s.title}</h2>
             <p className="mt-2 text-ink-soft">{s.intro}</p>

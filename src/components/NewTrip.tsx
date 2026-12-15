@@ -25,8 +25,12 @@ export function NewTrip() {
 
   // Type uit de link (?type=kamperen) overnemen.
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("type");
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("type");
     if (t && tripTypeBySlug(t)) pickType(t);
+    // Bestemming uit de link (bijv. vanuit "Waar is het warm?") alvast invullen.
+    const b = params.get("bestemming");
+    if (b) setDestination(b.slice(0, 120));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

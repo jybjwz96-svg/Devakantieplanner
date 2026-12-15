@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContinueTrips } from "@/components/ContinueTrips";
 import { IconArrow, IconCalendar, IconCamera, IconCheck, IconSuitcase, IconSun, IconTicket, IconUsers, IconWallet } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
+import { WarmPlaces } from "@/components/WarmPlaces";
 import { CategoryCard } from "@/components/ShopBits";
 import { IMAGES, typeImage } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
@@ -68,6 +69,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <WarmPlaces className="pt-14 sm:pt-20" />
 
       {/* Wat het platform kan */}
       <section className="container-page pt-16 sm:pt-24">

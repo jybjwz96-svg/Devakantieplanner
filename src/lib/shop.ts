@@ -15,6 +15,8 @@ export interface ShopItem {
 export interface ShopSection {
   id: string;
   title: string;
+  /** Kort label voor de knoppen bovenaan de pagina */
+  nav?: string;
   intro: string;
   items: ShopItem[];
 }
@@ -71,13 +73,14 @@ export const SHOP: ShopCategory[] = [
   {
     slug: "camping",
     title: "Alles voor de camping",
-    short: "Campingmeubels, verlichting en slimme kampeerspullen",
+    short: "Slapen, koken, stroom, regen en kinderen: alles voor de tent",
     intro: "Van de eerste haring tot de laatste kop koffie bij de tent: spullen die kamperen comfortabeler en gezelliger maken.",
     image: "camping",
     types: ["kamperen", "camper", "festival"],
     sections: [
       {
         id: "handige-spullen-kampeervakantie",
+        nav: "Top 7",
         title: "7 handige spullen voor jouw volgende kampeervakantie",
         intro: "Klein in de auto, groot verschil op de camping.",
         items: [
@@ -91,7 +94,82 @@ export const SHOP: ShopCategory[] = [
         ],
       },
       {
+        id: "beter-slapen-in-de-tent",
+        nav: "Slapen",
+        title: "Beter slapen in de tent",
+        intro: "Goed geslapen is het halve kampeerplezier.",
+        items: [
+          { name: "Luchtbed met ingebouwde pomp", why: "In een paar minuten opgeblazen, zonder losse pomp.", label: "Favoriet", q: "luchtbed ingebouwde pomp" },
+          { name: "Veldbed", why: "Van de koude grond af, en je hebt er ruimte onder voor je tas.", q: "veldbed camping" },
+          { name: "Zomerslaapzak", why: "Licht en klein ingepakt; voor de meeste zomernachten warm genoeg.", q: "zomerslaapzak" },
+          { name: "Opblaasbaar kussen", why: "Neemt bijna geen ruimte in, slaapt veel fijner dan een opgerolde trui.", q: "opblaasbaar kussen camping" },
+          { name: "Grondzeil", why: "Beschermt de tentbodem en houdt vocht van onderen tegen.", q: "grondzeil tent" },
+        ],
+      },
+      {
+        id: "koken-op-de-camping",
+        nav: "Koken",
+        title: "Koken op de camping",
+        intro: "Lekker eten bij de tent, zonder gedoe.",
+        items: [
+          { name: "Tweepits kooktoestel", why: "Pasta en saus tegelijk: koken zoals thuis.", q: "kooktoestel 2 pits camping" },
+          { name: "Elektrische koelbox (12V en 230V)", why: "In de auto én op de camping koud, zonder koelelementen te wisselen.", label: "Slim", q: "elektrische koelbox 12v 230v" },
+          { name: "Stapelbare pannenset", why: "Alles past in elkaar en neemt weinig ruimte in.", q: "pannenset camping" },
+          { name: "Opvouwbare campingtafel", why: "Stevig genoeg om op te koken en te eten, plat mee te nemen.", q: "campingtafel opvouwbaar" },
+          { name: "Lange aansteker", why: "Veilig het gas aansteken, ook als het waait.", q: "lange aansteker" },
+        ],
+      },
+      {
+        id: "stroom-en-licht",
+        nav: "Stroom en licht",
+        title: "Stroom en licht",
+        intro: "Telefoons opladen en zien waar je loopt, ook zonder stopcontact bij de tent.",
+        items: [
+          { name: "Hoofdlamp", why: "Handen vrij bij het afwassen of naar het toiletgebouw.", q: "hoofdlamp oplaadbaar" },
+          { name: "Powerbank met zonnepaneel", why: "Laadt overdag op in de zon, 's avonds je telefoon vol.", q: "powerbank zonnepaneel" },
+          { name: "Stekkerdoos voor buiten", why: "Spatwaterdicht, voor meerdere apparaten op één aansluiting.", q: "stekkerdoos buiten spatwaterdicht" },
+          { name: "Opvouwbaar zonnepaneel", why: "Voor wie langer zonder stroom staat of in de natuur kampeert.", q: "opvouwbaar zonnepaneel" },
+        ],
+      },
+      {
+        id: "als-het-regent",
+        nav: "Regen",
+        title: "Als het regent",
+        intro: "Een bui hoort erbij. Hiermee blijft het gezellig.",
+        items: [
+          { name: "Tarp of schaduwdoek", why: "Droog zitten bij regen en schaduw bij zon.", label: "Favoriet", q: "tarp camping" },
+          { name: "Regenponcho", why: "Past over je rugzak en neemt bijna geen ruimte in.", q: "regenponcho" },
+          { name: "Droogrek voor de camping", why: "Natte handdoeken en zwemkleding snel droog.", q: "droogrek camping" },
+          { name: "Tentreparatieset", why: "Een scheurtje of kapotte stok snel gemaakt.", q: "tent reparatieset" },
+        ],
+      },
+      {
+        id: "kamperen-met-kinderen",
+        nav: "Met kinderen",
+        title: "Kamperen met kinderen",
+        intro: "Zo wordt de camping voor de kinderen het mooiste avontuur.",
+        items: [
+          { name: "Kindercampingstoel", why: "Een eigen stoeltje bij het kampvuur.", q: "kinder campingstoel" },
+          { name: "Zaklamp voor kinderen", why: "Zelf in het donker naar de tent of het toilet.", q: "zaklamp kinderen" },
+          { name: "Kinderslaapzak", why: "Past beter dan een grote slaapzak, dus lekker warm.", q: "kinderslaapzak" },
+          { name: "Buitenspeelgoed", why: "Frisbee, badminton of jeu de boules: urenlang spelen op het veld.", q: "buitenspeelgoed set" },
+        ],
+      },
+      {
+        id: "fris-op-de-camping",
+        nav: "Douchen en hygiëne",
+        title: "Fris op de camping",
+        intro: "Hygiëne zonder gedoe, ook als het toiletgebouw ver weg is.",
+        items: [
+          { name: "Solardouche", why: "Warm water door de zon, handig na het zwemmen.", q: "solar douche camping" },
+          { name: "Ophangbare toilettas", why: "Alles bij de hand aan het haakje in de douche.", q: "toilettas ophangbaar" },
+          { name: "Sneldrogende microvezelhanddoek", why: "Licht, klein en binnen een uur droog.", q: "microvezel handdoek" },
+          { name: "Afvalbakhouder", why: "Geen zakken meer op de grond bij de tent.", q: "afvalzakhouder camping" },
+        ],
+      },
+      {
         id: "favoriete-campinggadgets",
+        nav: "Gadgets",
         title: "Onze favoriete gadgets voor op de camping",
         intro: "Geen must, wel heel fijn om bij je te hebben.",
         items: [
@@ -104,6 +182,7 @@ export const SHOP: ShopCategory[] = [
       },
       {
         id: "wat-mag-niet-ontbreken-in-je-caravan",
+        nav: "Caravan en camper",
         title: "Wat mag niet ontbreken in jouw caravan of camper?",
         intro: "De dingen die je pas mist als je ze nodig hebt.",
         items: [
