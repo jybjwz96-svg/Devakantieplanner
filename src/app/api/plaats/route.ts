@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // Bestemming omzetten naar coördinaten via OpenStreetMap Nominatim.
 // Volgens hun gebruiksregels: herkenbare User-Agent, weinig verzoeken (eenmalig per bestemming, en gecachet),
 // en naamsvermelding van OpenStreetMap op de site.
-const UA = "DeVakantieplanners/1.0 (+https://devakantieplanner.vercel.app)";
+const UA = "DeVakantieplanners/1.0 (+https://devakantieplanner.nl)";
 
 export const revalidate = 86400;
 
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=nl&q=${encodeURIComponent(q)}`;
   let res: Response;
   try {
-    res = await fetch(url, { headers: { "User-Agent": UA, Referer: "https://devakantieplanner.vercel.app" }, next: { revalidate: 86400 } });
+    res = await fetch(url, { headers: { "User-Agent": UA, Referer: "https://devakantieplanner.nl" }, next: { revalidate: 86400 } });
   } catch {
     return NextResponse.json({ error: "Zoeken lukt nu niet" }, { status: 502 });
   }

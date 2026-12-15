@@ -4,7 +4,7 @@ import type { WeatherDay, WeatherResult } from "@/lib/weather";
 // Weerdata van MET Norway (api.met.no), gratis ook voor commercieel gebruik onder CC BY 4.0.
 // Hun voorwaarden vragen een herkenbare User-Agent met contactgegevens, en bescheiden gebruik:
 // daarom loopt alles via deze route, met afgeronde coördinaten en een cache van een half uur.
-const UA = "DeVakantieplanners/1.0 (+https://devakantieplanner.vercel.app)";
+const UA = "DeVakantieplanners/1.0 (+https://devakantieplanner.nl)";
 
 export const revalidate = 1800;
 

@@ -205,7 +205,7 @@ function downloadIcs(trip: Trip) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${trip.name.replace(/[^\w\s-]/g, "").trim() || "vakantie"}.ics`;
+  link.download = `${trip.name.replace(/[^\p{L}\p{N}\s-]/gu, "").trim() || "vakantie"}.ics`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
