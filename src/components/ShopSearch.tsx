@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AFFILIATE_DISCLAIMER, amazonLink, bolLink, bolProductLink } from "@/lib/affiliate";
 import type { BolProduct } from "@/lib/bolCatalog";
+import { shortTitle } from "@/lib/bolMatch";
 
 const IDEAS = ["koelbox", "campinglamp", "reiskussen", "powerbank", "zonnebrand", "opvouwbare stoel", "luchtbed", "reisspelletjes"];
 
@@ -113,7 +114,7 @@ export function ShopSearch() {
                   <img src={p.image!} alt="" loading="lazy" className="mx-auto aspect-square w-full object-contain" />
                 </a>
                 <div className="flex flex-1 flex-col border-t border-sand-100 p-3">
-                  <p className="line-clamp-3 text-sm font-medium leading-snug">{p.title}</p>
+                  <p className="line-clamp-2 text-sm font-medium leading-snug" title={p.title}>{shortTitle(p.title)}</p>
                   <div className="mt-auto pt-3">
                     {p.price !== null && <p className="text-lg font-semibold leading-none">{p.price.toLocaleString("nl-NL", { style: "currency", currency: "EUR" })}</p>}
                     {p.rating !== null && (

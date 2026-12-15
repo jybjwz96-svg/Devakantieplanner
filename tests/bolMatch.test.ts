@@ -3,8 +3,8 @@ import { isExcluded, splitExclusions } from "../src/lib/bolMatch";
 
 describe("uitsluitwoorden", () => {
   it("haalt !woorden uit de zoekterm", () => {
-    expect(splitExclusions("campinglamp oplaadbaar !hoofdlamp")).toEqual({ query: "campinglamp oplaadbaar", exclude: ["hoofdlamp"] });
-    expect(splitExclusions("koelbox")).toEqual({ query: "koelbox", exclude: [] });
+    expect(splitExclusions("campinglamp oplaadbaar !hoofdlamp")).toEqual({ query: "campinglamp oplaadbaar", exclude: ["hoofdlamp"], must: [] });
+    expect(splitExclusions("koelbox")).toEqual({ query: "koelbox", exclude: [], must: [] });
   });
   it("herkent uitgesloten producten", () => {
     expect(isExcluded("Besjaar Hoofdlamp - LED oplaadbaar", ["hoofdlamp"])).toBe(true);
