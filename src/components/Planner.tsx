@@ -49,7 +49,7 @@ export function Planner({ slug }: { slug: string }) {
   async function share() {
     const url = `${window.location.origin}${window.location.pathname}#p=${encodeShare(plan)}`;
     try {
-      if ("share" in navigator) {
+      if (typeof navigator.share === "function") {
         await navigator.share({ title: `Onze ${trip.name.toLowerCase()}-planning`, url });
         return;
       }
