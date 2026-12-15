@@ -4,12 +4,22 @@ export const metadata: Metadata = { title: "Privacy" };
 
 export default function Privacy() {
   return (
-    <div className="container-page max-w-2xl py-10">
-      <h1 className="text-3xl font-semibold">Privacy</h1>
-      <div className="mt-6 space-y-4 text-ink-soft">
-        <p>De Vakantieplanners werkt zonder account. Je paklijst en vinkjes worden alleen op je eigen apparaat bewaard, in de opslag van je browser. Wij krijgen ze niet te zien.</p>
-        <p>Deel je een planning, dan zit alles in de link zelf. Alleen wie de link heeft, kan de planning openen.</p>
-        <p>Klik je op een knop naar bol of Amazon, dan ga je naar hun website en gelden hun privacy- en cookieregels. Via die partnerlinks kunnen wij een kleine vergoeding krijgen; jij betaalt niets extra.</p>
+    <div className="container-page max-w-2xl py-12">
+      <h1 className="text-3xl font-semibold sm:text-4xl">Privacy</h1>
+      <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
+        <p>De Vakantieplanners werkt zonder account. We vragen geen e-mailadres, geen naam en geen wachtwoord.</p>
+        <p>
+          <strong className="text-ink">Je vakantie.</strong> Wat je invult (bestemming, data, paklijst, dagplanning, budget, notities en foto&apos;s) bewaren we in onze database bij Supabase in Frankfurt, zodat je reisgenoten kunnen meeplannen. Elke vakantie heeft een lange, willekeurige link. Alleen wie die link heeft, kan de vakantie openen en aanpassen. Deel de link dus alleen met mensen die mogen meeplannen.
+        </p>
+        <p>
+          <strong className="text-ink">Foto&apos;s.</strong> Foto&apos;s worden op je apparaat verkleind en daarna opgeslagen. Ze zijn te bekijken via hun eigen, niet te raden webadres. Zet er geen foto&apos;s in die niemand anders mag zien.
+        </p>
+        <p>
+          <strong className="text-ink">Op je apparaat.</strong> In de opslag van je browser houden we bij welke vakanties je hebt geopend, zodat je ze terugvindt onder Mijn vakanties. We gebruiken geen tracking-cookies.
+        </p>
+        <p>
+          <strong className="text-ink">Partnerlinks.</strong> Klik je op een knop naar bol of Amazon, dan ga je naar hun website en gelden hun privacy- en cookieregels. Via die partnerlinks kunnen wij een kleine vergoeding krijgen; jij betaalt niets extra.
+        </p>
       </div>
     </div>
   );

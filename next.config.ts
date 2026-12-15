@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [{ source: "/mijn-planning", destination: "/mijn-vakanties", permanent: true }];
+  },
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }] },
   turbopack: { root: path.resolve(__dirname) },
 };
 
