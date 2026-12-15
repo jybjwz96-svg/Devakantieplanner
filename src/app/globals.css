@@ -4,55 +4,35 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --color-sand-50: #fcfaf6;
-  --color-sand-100: #f6f0e7;
-  --color-sand-200: #ece2d3;
-  --color-sand-300: #ddcdb5;
-  --color-sand-400: #c7b192;
-  --color-ink: #2b2420;
-  --color-ink-soft: #5f544b;
-  --color-ink-muted: #74675c; /* donkerder voor beter leesbare kleine tekst (was #8a7d72) */
-  --color-accent: #a44f2c; /* dieper terracotta: tekst haalt de leesbaarheidsnorm (4,5:1) op crème en lichte vlakjes (logo houdt #c2643c) */
-  --color-accent-dark: #8a4123;
-  --color-accent-soft: #f6e1d4;
-  --color-sage: #6f8560;
-  --color-sage-soft: #e3eadb;
-  --color-gold: #c99a45;
-  --color-danger: #b4432f;
-  --color-danger-soft: #f8e0da;
+  /* Zand */
+  --color-sand-50: #fbf7f0;
+  --color-sand-100: #f5ecdd;
+  --color-sand-200: #eadcc5;
+  --color-sand-300: #dcc7a6;
+  /* Tekst */
+  --color-ink: #1f2d36;
+  --color-ink-soft: #4b5a63;
+  --color-ink-muted: #63717a;
+  /* Zeeblauw */
+  --color-sea: #1d6a85;
+  --color-sea-dark: #15526a;
+  --color-sea-soft: #dcedf2;
+  /* Warm accent (zon) */
+  --color-sun: #b9561f;
+  --color-sun-bright: #f0a24a;
+  --color-sun-soft: #fbe7d3;
 
   --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(43 36 32 / 0.04), 0 8px 24px -12px rgb(43 36 32 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(43 36 32 / 0.05), 0 18px 40px -18px rgb(43 36 32 / 0.25);
+  --shadow-soft: 0 1px 2px rgb(31 45 54 / 0.04), 0 8px 24px -12px rgb(31 45 54 / 0.14);
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
-  --animate-menu-links: menu-links 0.25s ease-out both;
-  --animate-menu-rechts: menu-rechts 0.25s ease-out both;
-
-  /* Mobiel menu: groep schuift in vanaf de kant waarheen je veegt */
-  @keyframes menu-links {
-    from { opacity: 0; transform: translateX(40px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes menu-rechts {
-    from { opacity: 0; transform: translateX(-40px); }
-    to { opacity: 1; transform: none; }
-  }
-
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
-  @keyframes twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
-  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--color-sand-50);
@@ -63,217 +43,21 @@ body {
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.015em;
-}
-
-/* Koppen netjes verdeeld over regels, lopende tekst zonder losse woorden onderaan */
-h1, h2, h3 {
   text-wrap: balance;
 }
-p, li {
-  text-wrap: pretty;
-}
+p, li { text-wrap: pretty; }
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 
-/* Tikken op de telefoon: geen grijze flits, wel direct gevoel van indrukken */
-a, button, summary {
-  -webkit-tap-highlight-color: transparent;
-}
-
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl 2xl:max-w-[90rem];
-  }
-  .card {
-    @apply rounded-[var(--radius-card)] border border-sand-200/70 bg-white shadow-[var(--shadow-soft)];
-  }
-  /* Klikbare kaart: zelfde lift-effect overal */
-  a.card,
-  .card-link {
-    @apply transition duration-200 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-[var(--shadow-lift)] active:translate-y-0 active:scale-[0.99];
-  }
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .btn-primary {
-    @apply bg-accent text-white shadow-[0_1px_2px_rgb(43_36_32/0.08),0_6px_16px_-6px_rgb(184_90_51/0.55)] hover:bg-accent-dark hover:shadow-md;
-  }
-  .btn-secondary {
-    @apply border border-sand-300 bg-white text-ink hover:border-sand-400 hover:bg-sand-100;
-  }
-  .btn-ghost {
-    @apply text-ink-soft hover:bg-sand-100 hover:text-ink;
-  }
-  .btn-sm {
-    @apply min-h-8 px-3.5 py-1.5 text-xs;
-  }
-  .input {
-    @apply w-full rounded-xl border border-sand-300 bg-white px-3.5 py-2.5 text-base text-ink sm:text-sm placeholder:text-ink-muted/70 transition focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15;
-  }
-  .label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
-  }
-  .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-sand-200 bg-sand-100 px-2.5 py-0.5 text-xs font-medium text-ink-soft;
-  }
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.16em] text-accent;
-  }
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
 }
 
 @media print {
   .no-print { display: none !important; }
-  body { background: white; }
-  .card { box-shadow: none; border-color: #ddd; break-inside: avoid; }
-}
-
-/* Fotomuur: alleen een grote QR-kaart printen */
-@media print {
-  .print-qr { width: 120mm !important; margin: 15mm auto 0 !important; }
-  .print-qr-page .card { border: none !important; display: block !important; }
-}
-
-/* Bingokaarten: één grote kaart per A4 bij het printen */
-@media print {
-  .bingo-sheet { display: block !important; margin: 0 !important; }
-  .bingo-card { padding: 4mm !important; break-after: page; break-inside: avoid; }
-  .bingo-card .grid > div { font-size: 15px !important; }
-}
-
-/* ---------- Discolamp-grapje (feestmodus, 3 seconden) ---------- */
-.disco-lamp {
-  transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
-}
-.disco-lamp:hover,
-.disco-lamp:focus-visible {
-  transform: rotate(20deg) scale(1.1);
-  box-shadow: 0 0 14px rgb(52 255 120 / 0.55);
-}
-/* Donkere zaal die in- en uitfadet */
-.disco-dim {
-  background: radial-gradient(ellipse at 50% 0%, rgb(8 18 12 / 0.6), rgb(0 0 0 / 0.75));
-  animation: disco-fade 3s ease-in-out both;
-}
-@keyframes disco-fade {
-  0% { opacity: 0; }
-  12%, 85% { opacity: 1; }
-  100% { opacity: 0; }
-}
-/* Discobol die aan een draadje zakt en draait (spiegeltjes schuiven opzij) */
-.disco-hang {
-  transform: translateX(-50%);
-  animation: disco-drop 3s ease-in-out both;
-}
-@keyframes disco-drop {
-  0% { transform: translate(-50%, -110%); }
-  18%, 82% { transform: translate(-50%, 0); }
-  100% { transform: translate(-50%, -110%); }
-}
-.disco-ball {
-  border-radius: 9999px;
-  background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0 6%, transparent 22%),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(90deg, #f4f6f8 0 9px, #9aa3ad 9px 18px, #dfe4e8 18px 27px, #6d7680 27px 36px),
-    radial-gradient(circle at 40% 35%, #ffffff, #8a939c 70%);
-  background-blend-mode: normal, normal, normal, multiply, normal;
-  box-shadow: inset -8px -10px 18px rgb(0 0 0 / 0.45), 0 0 26px rgb(255 255 255 / 0.55), 0 0 60px rgb(52 255 120 / 0.25);
-  animation: disco-turn 0.9s linear infinite;
-}
-@keyframes disco-turn {
-  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
-  to { background-position: 0 0, 9px 0, 0 0, 36px 0, 0 0; }
-}
-/* Groene lasers die heen en weer zwaaien */
-/* Laserkleur per stijl via --laser (r g b); standaard groen */
-.disco-laser {
-  transform-origin: 50% 0;
-  background: linear-gradient(180deg, rgb(var(--laser, 52 255 120) / 0.95), rgb(var(--laser, 52 255 120) / 0.55) 55%, transparent);
-  box-shadow: 0 0 6px rgb(var(--laser, 52 255 120) / 0.9), 0 0 16px rgb(var(--laser, 52 255 120) / 0.6);
-  animation: disco-sweep 1.5s ease-in-out infinite alternate, disco-fade 3s ease-in-out both;
-}
-@keyframes disco-sweep {
-  from { transform: rotate(var(--from, -35deg)); }
-  to { transform: rotate(var(--to, 35deg)); }
-}
-/* Lasers vanaf de vloer (waaier) */
-.disco-laser-up {
-  transform-origin: 50% 100%;
-  background: linear-gradient(0deg, rgb(var(--laser) / 0.95), rgb(var(--laser) / 0.5) 55%, transparent);
-}
-/* Lichtbundels (kegels) van spots aan het plafond */
-.disco-cone {
-  transform-origin: 50% 0;
-  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgb(var(--beam) / 0.75), rgb(var(--beam) / 0.18) 70%, transparent);
-  mix-blend-mode: screen;
-  animation: disco-sweep 1.8s ease-in-out infinite alternate, disco-fade 3s ease-in-out both;
-}
-/* Gekleurde lichtvlekken die over de muur bewegen */
-.disco-spot {
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgb(var(--spot) / 0.75), rgb(var(--spot) / 0.25) 45%, transparent 70%);
-  mix-blend-mode: screen;
-  animation: disco-roam 1.5s ease-in-out infinite alternate, disco-fade 3s ease-in-out both;
-}
-@keyframes disco-roam {
-  from { transform: translate(0, 0); }
-  to { transform: translate(var(--dx, 30vw), var(--dy, 20vh)); }
-}
-/* Stroboscoop: korte witte flitsen */
-.disco-strobe {
-  background: rgb(255 255 255 / 0.55);
-  animation: disco-flash 0.25s steps(1) infinite, disco-fade 3s ease-in-out both;
-}
-@keyframes disco-flash {
-  0% { opacity: 1; }
-  30%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .disco-cone, .disco-spot { animation: disco-fade 3s ease-in-out both; }
-  .disco-strobe { display: none; }
-}
-/* Lichtspikkels van de discobol over de muur */
-.disco-spots {
-  background-image:
-    radial-gradient(circle, rgb(255 255 255 / 0.8) 0 2px, transparent 3px),
-    radial-gradient(circle, rgb(150 255 190 / 0.7) 0 2px, transparent 3px);
-  background-size: 90px 70px, 130px 110px;
-  background-position: 0 0, 40px 30px;
-  animation: disco-spots 3s linear both, disco-fade 3s ease-in-out both;
-}
-@keyframes disco-spots {
-  to { background-position: 180px 40px, -90px 60px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .disco-ball, .disco-laser, .disco-spots { animation: disco-fade 3s ease-in-out both; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-menu-links, .animate-menu-rechts { animation: none; }
-}
-
-/* Laadbalkje bij het wisselen van pagina (NavProgress). */
-.nav-progress {
-  animation: nav-progress 1.1s ease-in-out infinite;
-}
-@keyframes nav-progress {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(300%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-progress { animation: none; width: 100%; opacity: 0.6; }
-}
-
-/* Onderdelen ver onder de vouw pas opbouwen als ze bijna in beeld komen (sneller openen op mobiel). */
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
-
-/* Op telefoon/tablet is de kop hoger (menubalk altijd in beeld): sprongen naar #ankers niet onder de kop laten vallen. */
-@media (max-width: 1023px) {
-  .scroll-mt-20,
-  .scroll-mt-24 {
-    scroll-margin-top: 7.5rem;
-  }
+  body { background: #fff; }
+  details { break-inside: avoid; }
+  details > *:not(summary) { display: block !important; }
 }

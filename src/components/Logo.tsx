@@ -1,13 +1,14 @@
-import { LOGO_ROUND_SVG } from "@/lib/logoArt";
-
-const MARK = LOGO_ROUND_SVG.replace("<svg ", '<svg class="h-full w-full" aria-hidden="true" ');
-
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="block h-8 w-8 shrink-0" aria-hidden dangerouslySetInnerHTML={{ __html: MARK }} />
+      <svg viewBox="0 0 100 100" className="h-8 w-8 shrink-0" aria-hidden>
+        <circle cx="50" cy="50" r="50" fill="#1d6a85" />
+        <circle cx="50" cy="44" r="17" fill="#f0a24a" />
+        <path d="M8 64q10-8 21 0t21 0 21 0 21 0V100H8Z" fill="#fbf7f0" />
+        <path d="M8 76q10-8 21 0t21 0 21 0 21 0" fill="none" stroke="#dcc7a6" strokeWidth="4" />
+      </svg>
       <span className="font-display text-lg font-semibold tracking-tight text-ink">
-        De <span className="text-accent">Feestplanners</span>
+        De <span className="text-sea">Vakantieplanners</span>
       </span>
     </span>
   );

@@ -1,24 +1,16 @@
-import Link from "@/components/SmartLink";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="container-page py-24 text-center">
-      <p className="font-display text-7xl font-semibold text-sand-300">404</p>
-      <h1 className="mt-4 text-3xl font-semibold">Deze pagina kunnen we niet vinden</h1>
-      <p className="mx-auto mt-3 max-w-md text-ink-soft">
-        De link is misschien niet compleet, of de pagina, planning of lijst bestaat niet meer. Vraag bij een gedeelde link even om een nieuwe.
+    <div className="container-page py-20 text-center">
+      <p className="text-5xl" aria-hidden>
+        🧭
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/" className="btn btn-primary">
-          Naar home
-        </Link>
-        <Link href="/feesten" className="btn btn-secondary">
-          Alle feesten
-        </Link>
-        <Link href="/mijn-planning" className="btn btn-secondary">
-          Mijn planning
-        </Link>
-      </div>
+      <h1 className="mt-4 text-3xl font-semibold">Deze pagina bestaat niet</h1>
+      <p className="mt-2 text-ink-soft">Misschien is hij verhuisd. Begin gewoon opnieuw bij de start.</p>
+      <Link href="/" className="mt-6 inline-block rounded-full bg-sea px-5 py-2.5 font-medium text-white">
+        Naar de start
+      </Link>
     </div>
   );
 }
