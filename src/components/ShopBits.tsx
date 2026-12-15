@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { amazonLink, bolLink, bolProductLink } from "@/lib/affiliate";
 import type { BolProduct } from "@/lib/bolCatalog";
-import { splitExclusions } from "@/lib/bolMatch";
+import { shortTitle, splitExclusions } from "@/lib/bolMatch";
 import { IMAGES } from "@/lib/images";
 import type { ShopCategory, ShopItem } from "@/lib/shop";
 
@@ -29,12 +29,13 @@ export function IdeaCard({ item, n, product }: { item: ShopItem; n: number; prod
   );
 }
 
-/** Idee met een echt product van bol: productfoto, titel, beoordeling en de prijs van dit moment. */
+/** Idee met een echt product van bol: productfoto, korte naam, prijs, sterren en één koopknop. Amazon als tweede optie. */
 export function ProductCard({ item, n, product, compact = false }: { item: ShopItem; n?: number; product: BolProduct; compact?: boolean }) {
   const href = bolProductLink(product.url);
+  const q = splitExclusions(item.q).query;
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-sand-200/80 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-[var(--shadow-soft)]">
-      <a href={href} target="_blank" rel="sponsored noopener noreferrer" className={`relative block bg-white ${compact ? "p-3" : "p-5"}`} tabIndex={-1} aria-hidden>
+      <a href={href} target="_blank" rel="sponsored noopener noreferrer" className={`relative block bg-white ${compact ? "p-3" : "p-4 sm:p-5"}`} tabIndex={-1} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.image!} alt="" loading="lazy" decoding="async" className="mx-auto aspect-square w-full object-contain transition duration-500 group-hover:scale-[1.04] sm:aspect-[4/3]" />
         {n !== undefined && <span className="absolute left-3 top-3 font-display text-xl font-semibold leading-none text-sand-300">{String(n).padStart(2, "0")}</span>}
@@ -43,20 +44,25 @@ export function ProductCard({ item, n, product, compact = false }: { item: ShopI
       <div className={`flex flex-1 flex-col border-t border-sand-100 ${compact ? "p-3" : "p-4 sm:p-5"}`}>
         <h3 className={`${compact ? "text-sm" : "text-base sm:text-lg"} font-semibold leading-snug`}>{item.name}</h3>
         {!compact && <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.why}</p>}
-        <p className="mt-2 line-clamp-2 text-xs text-ink-muted">{product.title}</p>
+        <p className="mt-2 line-clamp-1 text-xs text-ink-muted" title={product.title}>
+          {shortTitle(product.title)}
+        </p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <div>
-            {product.price !== null && <p className="text-lg font-semibold leading-none">{product.price.toLocaleString("nl-NL", { style: "currency", currency: "EUR" })}</p>}
-            {product.rating !== null && (
-              <p className="mt-1 text-xs text-ink-muted" aria-label={`${product.rating} van 5 sterren bij bol`}>
-                <span className="text-sun-bright">★</span> {product.rating.toLocaleString("nl-NL")}
-              </p>
-            )}
-          </div>
-          <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="shrink-0 rounded-full bg-sea px-4 py-2 text-sm font-semibold text-white transition hover:bg-sea-dark">
-            Bekijk bij bol
-          </a>
+          {product.price !== null && <p className="text-xl font-semibold leading-none">{product.price.toLocaleString("nl-NL", { style: "currency", currency: "EUR" })}</p>}
+          {product.rating !== null && (
+            <p className="text-xs text-ink-muted" aria-label={`${product.rating.toLocaleString("nl-NL")} van 5 sterren bij bol`}>
+              <span className="text-sun-bright">★</span> {product.rating.toLocaleString("nl-NL")}
+            </p>
+          )}
         </div>
+        <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="mt-3 block rounded-full bg-sea px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-sea-dark">
+          Bekijk bij bol
+        </a>
+        {!compact && (
+          <a href={amazonLink(q)} target="_blank" rel="sponsored noopener noreferrer" className="mt-2 text-center text-xs text-ink-muted transition hover:text-ink">
+            Of vergelijk bij Amazon
+          </a>
+        )}
       </div>
     </li>
   );

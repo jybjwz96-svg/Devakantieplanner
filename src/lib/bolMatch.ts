@@ -91,14 +91,53 @@ export function isOffSeason(title: string, query: string): boolean {
 }
 
 /**
- * Woorden die een product juist uitsluiten, met een ! in de zoekterm:
- * "campinglamp oplaadbaar !hoofdlamp" zoekt campinglampen, maar nooit een hoofdlamp.
+ * Extra aanwijzingen in een zoekterm:
+ * - "!woord": nooit producten met dit woord ("campinglamp !hoofdlamp").
+ * - "+woord": dit woord moet in de producttitel staan ("+tarp camping").
  */
-export function splitExclusions(raw: string): { query: string; exclude: string[] } {
+export function splitExclusions(raw: string): { query: string; exclude: string[]; must: string[] } {
   const parts = raw.split(/\s+/).filter(Boolean);
   return {
-    query: parts.filter((w) => !w.startsWith("!")).join(" "),
+    query: parts.filter((w) => !w.startsWith("!")).map((w) => w.replace(/^\+/, "")).join(" "),
     exclude: parts.filter((w) => w.startsWith("!") && w.length > 1).map((w) => plain(w.slice(1))),
+    must: parts.filter((w) => w.startsWith("+") && w.length > 1).map((w) => plain(w.slice(1))),
   };
 }
 export const isExcluded = (title: string, exclude: string[]) => exclude.some((w) => plain(title).includes(w));
+export const missesMust = (title: string, must: string[]) => must.some((w) => matchCount(title, [w]) === 0);
+
+/**
+ * Losse onderdelen en accessoires ("handdoekclips" bij "strandlaken", "uittrekker" bij "haringen").
+ * Alleen als de zoekterm er zelf niet om vraagt.
+ */
+const ACCESSORY = /\b(clips?|knijpers?|houders?|hoes|hoesje|opstap|bevestigingsset|bevestiging|reserveonderdeel|vervangings\w*|onderdelen|uittrekker|hamer|ophangset|stickers?|sleutelhanger|adapter|verloopstuk|patches|reparatieset)\b/;
+export function isAccessory(title: string, query: string): boolean {
+  const m = plain(title).match(ACCESSORY);
+  return !!m && !plain(query).includes(m[1].slice(0, 5));
+}
+
+/**
+ * De beste koop: uit de best passende, goed beoordeelde producten (de eerste drie) de voordeligste.
+ * Producten voor minder dan 40% van de middelste prijs zijn meestal een los onderdeel of rommel: die slaan we over.
+ */
+export function pickValue<T extends { price: number | null }>(ranked: T[]): T | undefined {
+  const priced = ranked.map((p) => p.price).filter((x): x is number => x !== null).sort((a, b) => a - b);
+  const median = priced.length ? priced[Math.floor(priced.length / 2)] : 0;
+  const ok = ranked.filter((p) => p.price === null || p.price >= median * 0.4);
+  const top = ok.slice(0, 3);
+  const withPrice = top.filter((p) => p.price !== null);
+  if (withPrice.length === 0) return top[0];
+  return withPrice.reduce((a, b) => (b.price! < a.price! ? b : a));
+}
+
+/** Lange bol-titels inkorten tot het herkenbare deel: "Merk Product - 20L - Zwart - ..." → "Merk Product". */
+export function shortTitle(title: string, max = 60): string {
+  const t = title.replace(/\s+/g, " ").replace(/[®™]/g, "").trim();
+  const parts = t.split(/\s[-–]\s|\s?\|\s?|\s\/\s/).map((x) => x.trim()).filter(Boolean);
+  let out = parts[0];
+  // Is het eerste stuk erg kort (alleen een merk), dan het volgende stuk erbij.
+  if (out.length < 14 && parts[1]) out = `${out} ${parts[1]}`;
+  if (out.length <= max) return out;
+  const cut = out.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 20 ? cut.lastIndexOf(" ") : max).replace(/[,\s]+$/, "")}…`;
+}
