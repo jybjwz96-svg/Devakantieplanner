@@ -48,26 +48,26 @@ export default function Home() {
           <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">Kies jouw vakantietype</h2>
           <p className="mt-2 text-ink-soft">Elk type heeft een eigen slimme paklijst en planning. Je kunt alles daarna zelf aanpassen.</p>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {TRIPS.map((t, i) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+          {TRIPS.map((t) => (
             <article
               key={t.slug}
-              className={`group relative overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${i < 2 ? "xl:col-span-1" : ""}`}
+              className="group relative overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Scene type={t.slug} label={`Illustratie ${t.name}`} className="h-full w-full transition duration-700 group-hover:scale-105" />
-                <span className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-xl shadow-sm" aria-hidden>
+                <span className="absolute left-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-base shadow-sm sm:left-3 sm:top-3 sm:h-10 sm:w-10 sm:text-xl" aria-hidden>
                   {t.emoji}
                 </span>
               </div>
-              <div className="p-4">
-                <h3 className="text-lg font-semibold">
+              <div className="p-3 sm:p-4">
+                <h3 className="text-base font-semibold sm:text-lg">
                   <Link href={`/nieuw?type=${t.slug}`} className="after:absolute after:inset-0">
                     {t.name}
                   </Link>
                 </h3>
-                <p className="mt-0.5 text-sm text-ink-soft">{t.short}</p>
-                <p className="mt-3 text-sm font-semibold text-sea transition group-hover:translate-x-1">Plan deze vakantie →</p>
+                <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">{t.short}</p>
+                <p className="mt-2 text-xs font-semibold text-sea transition group-hover:translate-x-1 sm:mt-3 sm:text-sm">Plan deze vakantie →</p>
               </div>
             </article>
           ))}
@@ -118,7 +118,7 @@ export default function Home() {
       <section className="container-page">
         <div className="relative isolate overflow-hidden rounded-[2rem] px-6 py-16 text-center text-white sm:px-12">
           <Scene type="kamperen" className="absolute inset-0 -z-10 h-full w-full" />
-          <div className="absolute inset-0 -z-10 bg-ink/45" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-sea-dark/85 via-sea-dark/50 to-sea/20" />
           <h2 className="text-3xl font-semibold sm:text-4xl">Waar gaat jouw volgende reis heen?</h2>
           <p className="mx-auto mt-3 max-w-lg text-white/90">Begin vandaag met plannen. Het is gratis en je hebt geen account nodig.</p>
           <Link href="/nieuw" className="mt-7 inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-lg font-semibold text-white shadow-[var(--shadow-lift)] transition hover:-translate-y-0.5 hover:bg-sun-dark">
@@ -169,7 +169,7 @@ function HeroPreview() {
           ))}
         </ul>
       </div>
-      <div className="absolute -bottom-6 -left-10 w-40 rotate-[-6deg] rounded-2xl bg-white p-2 shadow-[var(--shadow-lift)]">
+      <div className="absolute -bottom-20 -left-16 w-40 rotate-[-6deg] rounded-2xl bg-white p-2 shadow-[var(--shadow-lift)]">
         <div className="h-24 overflow-hidden rounded-xl">
           <Scene type="gezinsvakantie" className="h-full w-full" />
         </div>
