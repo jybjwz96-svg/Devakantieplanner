@@ -3,7 +3,7 @@ import { isAccessory, missesMust, pickValue, splitExclusions } from "../src/lib/
 
 describe("productkeuze", () => {
   it("+woord moet in de titel staan", () => {
-    expect(splitExclusions("+tarp camping !clips")).toEqual({ query: "tarp camping", exclude: ["clips"], must: ["tarp"] });
+    expect(splitExclusions("+tarp camping !clips")).toEqual({ query: "tarp camping", exclude: ["clips"], must: ["tarp"], max: null });
     expect(missesMust("Tent clips / Tarp Clips / Canvas", ["tarp"])).toBe(false);
     expect(missesMust("Xiaomi Elektrische Pomp - Caravans", ["gasdrukregelaar"])).toBe(true);
   });
@@ -35,4 +35,9 @@ import { test as t2, expect as e2 } from "vitest";
 t2("stoelhoes telt als accessoire bij campingstoel", () => {
   e2(isAcc2("Velvet Office Chair Slipcover XL - Stoelhoes", "campingstoel hoge rugleuning")).toBe(true);
   e2(isAcc2("Eurotrail Campingstoel hoge rug", "campingstoel hoge rugleuning")).toBe(false);
+});
+
+import { splitExclusions as split2 } from "../src/lib/bolMatch";
+t2("€-grens wordt gelezen en niet meegezocht", () => {
+  e2(split2("+dakzak waterdicht !hoes €90")).toEqual({ query: "dakzak waterdicht", exclude: ["hoes"], must: ["dakzak"], max: 90 });
 });

@@ -95,12 +95,15 @@ export function isOffSeason(title: string, query: string): boolean {
  * - "!woord": nooit producten met dit woord ("campinglamp !hoofdlamp").
  * - "+woord": dit woord moet in de producttitel staan ("+tarp camping").
  */
-export function splitExclusions(raw: string): { query: string; exclude: string[]; must: string[] } {
+export function splitExclusions(raw: string): { query: string; exclude: string[]; must: string[]; max: number | null } {
   const parts = raw.split(/\s+/).filter(Boolean);
+  const cap = parts.find((w) => /^€\d+$/.test(w));
   return {
-    query: parts.filter((w) => !w.startsWith("!")).map((w) => w.replace(/^\+/, "")).join(" "),
+    query: parts.filter((w) => !w.startsWith("!") && !/^€\d+$/.test(w)).map((w) => w.replace(/^\+/, "")).join(" "),
     exclude: parts.filter((w) => w.startsWith("!") && w.length > 1).map((w) => plain(w.slice(1))),
     must: parts.filter((w) => w.startsWith("+") && w.length > 1).map((w) => plain(w.slice(1))),
+    /** "€60": alleen producten tot deze prijs voorstellen */
+    max: cap ? Number(cap.slice(1)) : null,
   };
 }
 export const isExcluded = (title: string, exclude: string[]) => exclude.some((w) => plain(title).includes(w));
