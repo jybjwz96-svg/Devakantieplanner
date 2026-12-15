@@ -12,16 +12,16 @@ import "./globals.css";
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const TITLE = "De Vakantieplanners – Jouw vakantie begint hier";
+const TITLE = "De Vakantieplanner – Jouw vakantie begint hier";
 const DESCRIPTION =
   "Plan je hele vakantie op één plek: slimme paklijst per persoon, aftellen, dagplanning, boekingen, budget en samen plannen via één link. Plus handige vakantiespullen en inspiratie. Gratis en zonder account.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: "%s | De Vakantieplanners" },
+  title: { default: TITLE, template: "%s | De Vakantieplanner" },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: "De Vakantieplanners", locale: "nl_NL", type: "website" },
-  appleWebApp: { title: "Vakantieplanners", capable: true, statusBarStyle: "default" },
+  openGraph: { title: TITLE, description: DESCRIPTION, siteName: "De Vakantieplanner", locale: "nl_NL", type: "website" },
+  appleWebApp: { title: "Vakantieplanner", capable: true, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf7f0" };
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="no-print sticky top-0 z-40 border-b border-sand-200/60 bg-sand-50/90 backdrop-blur-md">
           <div className="container-page flex h-14 items-center justify-between gap-4 md:h-16">
-            <Link href="/" aria-label="De Vakantieplanners – home">
+            <Link href="/" aria-label="De Vakantieplanner – home">
               <Logo />
             </Link>
             <SiteNav />
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
           <div className="border-t border-white/10 py-5 text-center text-xs text-sand-200/60">
-            © {new Date().getFullYear()} De Vakantieplanners ·{" "}
+            © {new Date().getFullYear()} De Vakantieplanner ·{" "}
             <Link href="/privacy" className="underline hover:text-white">
               Privacy
             </Link>{" "}

@@ -84,7 +84,7 @@ export function WeatherCard({ trip, update }: { trip: Trip; update: Update }) {
     return (
       <Card className="p-6">
         <p className="text-sm font-medium text-ink-muted">Weer</p>
-        <p className="mt-2 text-sm text-ink-soft">Vul een bestemming in via &quot;Gegevens aanpassen&quot;, dan laten we hier het weer zien.</p>
+        <p className="mt-2 text-sm text-ink-soft">Vul een bestemming in via &quot;Aanpassen&quot;, dan laten we hier het weer zien.</p>
       </Card>
     );
   const days = w.tripDays.length ? w.tripDays : (w.data?.days ?? []);

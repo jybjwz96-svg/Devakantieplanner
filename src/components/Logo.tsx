@@ -9,13 +9,14 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   );
 }
 
+/** Woordmerk op één regel, goed leesbaar op een kleine telefoon: "de Vakantieplanner". */
 export function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark />
-      <span className={`font-display text-[19px] font-semibold leading-none tracking-tight ${light ? "text-white" : "text-ink"}`}>
-        <span className="font-sans text-[13px] font-medium uppercase tracking-[0.14em] opacity-70">De </span>
-        Vakantie<span className={light ? "text-sun-bright" : "text-sea"}>planners</span>
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <LogoMark className="h-8 w-8 md:h-9 md:w-9" />
+      <span className={`whitespace-nowrap font-display text-[20px] font-semibold leading-none tracking-tight md:text-[22px] ${light ? "text-white" : "text-ink"}`}>
+        <span className={`font-normal italic ${light ? "text-white/75" : "text-ink-soft"}`}>de </span>
+        Vakantie<span className={light ? "text-sun-bright" : "text-sea"}>planner</span>
       </span>
     </span>
   );

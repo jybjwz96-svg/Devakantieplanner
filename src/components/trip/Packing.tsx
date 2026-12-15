@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bar, Card, btn } from "@/components/ui";
-import { amazonLink, bolLink } from "@/lib/affiliate";
+import { bolLink } from "@/lib/affiliate";
 import { progressOf } from "@/lib/progress";
 import { newId } from "@/lib/trip";
 import { itemKey, itemPersons, visibleCategories, type Item } from "@/lib/trips";
@@ -11,10 +11,15 @@ import { WeatherTips } from "./Weather";
 
 type View = "alles" | "samen" | number;
 
-export function Packing({ trip, update, notify }: TabProps) {
+export function Packing({ trip, update, notify, intent }: TabProps) {
   const [view, setView] = useState<View>("alles");
   const [hideDone, setHideDone] = useState(false);
   const [newItem, setNewItem] = useState("");
+  const addInput = useRef<HTMLInputElement>(null);
+  // Via de snelle actie "+ Paklijst": meteen in het invulveld.
+  useEffect(() => {
+    if (intent === "toevoegen") addInput.current?.focus({ preventScroll: true });
+  }, [intent]);
   const p = progressOf(trip);
   const s = trip.settings;
   const checked = p.checked;
@@ -62,7 +67,15 @@ export function Packing({ trip, update, notify }: TabProps) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
+      {/* Iets toevoegen: altijd bovenaan, niet onder 100+ regels */}
+      <form onSubmit={addCustom} className="no-print flex gap-2">
+        <input ref={addInput} value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Iets toevoegen aan de paklijst…" aria-label="Iets toevoegen aan de paklijst" className={`${btn.input} py-2.5`} maxLength={120} enterKeyHint="done" />
+        <button type="submit" className={`${btn.sea} px-5`} disabled={!newItem.trim()}>
+          Toevoegen
+        </button>
+      </form>
+
       {/* Voor wie */}
       <div className="no-print no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
         <Chip active={view === "alles"} onClick={() => setView("alles")}>
@@ -110,6 +123,32 @@ export function Packing({ trip, update, notify }: TabProps) {
       )}
 
       <div className="columns-1 gap-5 md:columns-2 [&>*]:mb-5">
+        {(view === "alles" || view === "samen") && customRows.length > 0 && (
+          <Card className="break-inside-avoid overflow-hidden">
+            <h3 className="px-5 pt-4 text-lg font-semibold">✨ Eigen spullen</h3>
+            <ul className="mt-2 divide-y divide-sand-100">
+              {customRows
+                .filter((r) => !(hideDone && r.done))
+                .map((r) => (
+                  <li key={r.c.id} className="flex items-center gap-3 px-5 py-3">
+                    <label className="flex flex-1 cursor-pointer items-start gap-3">
+                      <Check on={r.done} onChange={() => setKeys([r.key], !r.done)} />
+                      <span className={r.done ? "text-ink-muted line-through" : ""}>{r.c.name}</span>
+                    </label>
+                    <button
+                      type="button"
+                      aria-label={`${r.c.name} verwijderen`}
+                      className="no-print text-ink-muted hover:text-sun-dark"
+                      onClick={() => update((t) => ({ ...t, custom: t.custom.filter((x) => x.id !== r.c.id), checked: t.checked.filter((k) => k !== r.key) }))}
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </Card>
+        )}
+
         {cats.map((c) => {
           const rows = hideDone ? c.rows.filter((r) => !r.done) : c.rows;
           const cDone = c.rows.filter((r) => r.done).length;
@@ -137,11 +176,8 @@ export function Packing({ trip, update, notify }: TabProps) {
                     </label>
                     {r.item.shop && !r.done && (
                       <span className="no-print ml-8 flex gap-1.5 sm:ml-0">
-                        <a href={bolLink(r.item.shop)} target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-sand-200 px-2.5 py-1 text-xs font-semibold text-[#0000a4] hover:bg-sand-50">
-                          bol
-                        </a>
-                        <a href={amazonLink(r.item.shop)} target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-sand-200 px-2.5 py-1 text-xs font-semibold hover:bg-sand-50">
-                          Amazon
+                        <a href={bolLink(r.item.shop)} target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-sand-200 px-2.5 py-1 text-xs font-semibold text-[#0000a4] hover:bg-sand-50" aria-label={`${r.item.name} bekijken bij bol`}>
+                          Koop bij bol
                         </a>
                       </span>
                     )}
@@ -152,37 +188,6 @@ export function Packing({ trip, update, notify }: TabProps) {
           );
         })}
 
-        {(view === "alles" || view === "samen") && (
-          <Card className="break-inside-avoid overflow-hidden">
-            <h3 className="px-5 pt-4 text-lg font-semibold">✨ Eigen spullen</h3>
-            <ul className="mt-2 divide-y divide-sand-100">
-              {customRows
-                .filter((r) => !(hideDone && r.done))
-                .map((r) => (
-                  <li key={r.c.id} className="flex items-center gap-3 px-5 py-3">
-                    <label className="flex flex-1 cursor-pointer items-start gap-3">
-                      <Check on={r.done} onChange={() => setKeys([r.key], !r.done)} />
-                      <span className={r.done ? "text-ink-muted line-through" : ""}>{r.c.name}</span>
-                    </label>
-                    <button
-                      type="button"
-                      aria-label={`${r.c.name} verwijderen`}
-                      className="no-print text-ink-muted hover:text-sun-dark"
-                      onClick={() => update((t) => ({ ...t, custom: t.custom.filter((x) => x.id !== r.c.id), checked: t.checked.filter((k) => k !== r.key) }))}
-                    >
-                      ×
-                    </button>
-                  </li>
-                ))}
-            </ul>
-            <form onSubmit={addCustom} className="no-print flex gap-2 p-4">
-              <input value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Iets toevoegen, bv. badmintonset" className={`${btn.input} py-2.5`} maxLength={120} />
-              <button type="submit" className={btn.sea} disabled={!newItem.trim()}>
-                +
-              </button>
-            </form>
-          </Card>
-        )}
       </div>
     </div>
   );

@@ -17,8 +17,11 @@ export function bookingWhen(b: Booking) {
   return `${a}${e}${b.time ? ` · ${b.time}` : ""}`;
 }
 
-export function Bookings({ trip, update, notify }: TabProps) {
-  const [editing, setEditing] = useState<Booking | null>(null);
+const blankBooking = (trip: Trip): Booking => ({ id: newId(10), kind: "verblijf", title: "", date: trip.start, endDate: trip.end, time: "", reference: "", address: "", cost: 0, paid: false, notes: "" });
+
+export function Bookings({ trip, update, notify, intent }: TabProps) {
+  // Via de snelle actie "+ Boeking" op het overzicht: meteen het formulier open.
+  const [editing, setEditing] = useState<Booking | null>(() => (intent === "toevoegen" ? blankBooking(trip) : null));
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const sorted = [...trip.bookings].sort((a, b) => (a.date || "9").localeCompare(b.date || "9") || a.time.localeCompare(b.time));
@@ -26,7 +29,7 @@ export function Bookings({ trip, update, notify }: TabProps) {
   const total = trip.bookings.reduce((s, b) => s + b.cost, 0);
   const open = trip.bookings.filter((b) => !b.paid && b.cost > 0).reduce((s, b) => s + b.cost, 0);
 
-  const blank = (): Booking => ({ id: newId(10), kind: "verblijf", title: "", date: trip.start, endDate: trip.end, time: "", reference: "", address: "", cost: 0, paid: false, notes: "" });
+  const blank = () => blankBooking(trip);
 
   async function addDocs(files: FileList | null, bookingId = "") {
     if (!files?.length) return;

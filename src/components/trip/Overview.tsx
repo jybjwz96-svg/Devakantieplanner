@@ -1,16 +1,18 @@
 "use client";
 
 import { Scene } from "@/components/Scene";
-import { Card, Ring } from "@/components/ui";
+import { useRef } from "react";
+import { Card } from "@/components/ui";
 import { progressOf } from "@/lib/progress";
 import { photoUrl } from "@/lib/sync";
 import { addDays, daysUntil, euro, fmtDate } from "@/lib/trip";
 import { visibleTimeline } from "@/lib/trips";
 import { bookingWhen } from "./Bookings";
 import type { TabProps } from "./TripApp";
+import { useUpload } from "./Photos";
 import { WeatherCard } from "./Weather";
 
-export function Overview({ trip, update, go, budget }: TabProps & { budget: { total: number; target: number } }) {
+export function Overview({ trip, update, go, notify, budget }: TabProps & { budget: { total: number; target: number } }) {
   const p = progressOf(trip);
   const d = daysUntil(trip.start);
 
@@ -18,54 +20,49 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
   const next = visibleTimeline(p.type, trip.settings)
     .flatMap((ph) => ph.tasks.map((t) => ({ key: `${ph.id}:${t.id}`, name: t.name, phase: ph.title, due: trip.start ? addDays(trip.start, -ph.daysBefore) : null })))
     .filter((t) => !p.checked.has(t.key))
-    .slice(0, 4);
+    .slice(0, 3);
 
   const upcoming = [...trip.activities].filter((a) => a.day >= 0).sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)).slice(0, 3);
   const toggle = (key: string) => update((t) => ({ ...t, checked: t.checked.includes(key) ? t.checked.filter((x) => x !== key) : [...t.checked, key] }));
 
-  return (
-    <div className="grid gap-5 lg:grid-cols-3">
-      {/* Aftellen */}
-      <Card className="relative overflow-hidden p-6 lg:col-span-1">
-        <p className="text-sm font-medium text-ink-muted">Aftellen</p>
-        {d === null ? (
-          <div className="mt-2">
-            <p className="font-display text-2xl font-semibold">Wanneer gaan jullie?</p>
-            <p className="mt-1 text-sm text-ink-soft">Vul de vertrekdatum in, dan tellen we af en krijg je to-do&apos;s met data.</p>
-          </div>
-        ) : d > 0 ? (
-          <div className="mt-1 flex items-end gap-3">
-            <p className="font-display text-7xl font-semibold leading-none text-sun">{d}</p>
-            <p className="pb-2 text-lg font-medium text-ink-soft">{d === 1 ? "nachtje slapen" : "nachtjes slapen"}</p>
-          </div>
-        ) : (
-          <p className="mt-2 font-display text-3xl font-semibold text-sun">{d === 0 ? "Vandaag is het zover! 🎉" : "Geniet ervan! 🌴"}</p>
-        )}
-        {trip.description && <p className="mt-4 border-t border-sand-200 pt-4 text-sm italic text-ink-soft">“{trip.description}”</p>}
-      </Card>
+  const photoInput = useRef<HTMLInputElement>(null);
+  const { upload, busy } = useUpload(trip.id, notify);
+  async function addPhotos(files: FileList | null) {
+    const added = await upload(files);
+    if (added.length) {
+      update((t) => ({ ...t, photos: [...added, ...t.photos].slice(0, 300), coverPhotoId: t.coverPhotoId || added[0].id }));
+      notify(added.length === 1 ? "Foto toegevoegd 📸" : `${added.length} foto's toegevoegd 📸`);
+    }
+    if (photoInput.current) photoInput.current.value = "";
+  }
+  const packPct = p.pack.total ? Math.round((p.pack.done / p.pack.total) * 100) : 0;
 
-      {/* Voortgang */}
-      <Card className="p-6 lg:col-span-2">
-        <p className="text-sm font-medium text-ink-muted">Voorbereiding</p>
-        <div className="mt-4 grid grid-cols-3 gap-4">
-          <button type="button" onClick={() => go("paklijst")} className="flex flex-col items-center gap-2 rounded-2xl p-2 transition hover:bg-sand-50">
-            <Ring value={p.pack.total ? p.pack.done / p.pack.total : 0}>{p.pack.total ? Math.round((p.pack.done / p.pack.total) * 100) : 0}%</Ring>
-            <span className="text-sm font-medium">Ingepakt</span>
-          </button>
-          <button type="button" onClick={() => go("regelen")} className="flex flex-col items-center gap-2 rounded-2xl p-2 transition hover:bg-sand-50">
-            <Ring value={p.tasks.total ? p.tasks.done / p.tasks.total : 0} color="var(--color-sun-bright)">
-              {p.tasks.done}/{p.tasks.total}
-            </Ring>
-            <span className="text-sm font-medium">Geregeld</span>
-          </button>
-          <button type="button" onClick={() => go("budget")} className="flex flex-col items-center gap-2 rounded-2xl p-2 transition hover:bg-sand-50">
-            <Ring value={budget.target ? budget.total / budget.target : 0} color={budget.target && budget.total > budget.target ? "#c4566b" : "#6f9a5b"}>
-              <span className="text-xs">{budget.target ? `${Math.round((budget.total / budget.target) * 100)}%` : "€"}</span>
-            </Ring>
-            <span className="text-center text-sm font-medium">{budget.total ? euro(budget.total) : "Budget"}</span>
-          </button>
+  return (
+    <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+      {/* In één oogopslag: aftellen, inpakken, regelen en budget */}
+      <Card className="p-2 lg:col-span-3">
+        <div className="grid grid-cols-4 divide-x divide-sand-100">
+          <Stat value={d === null ? "?" : d > 0 ? String(d) : "🌴"} label={d === null ? "Datum?" : d > 0 ? (d === 1 ? "nachtje" : "nachtjes") : d === 0 ? "Vandaag!" : "Geniet!"} tone="text-sun" onClick={() => (d === null ? undefined : go("kalender"))} />
+          <Stat value={`${packPct}%`} label="ingepakt" tone="text-sea" onClick={() => go("paklijst")} />
+          <Stat value={`${p.tasks.done}/${p.tasks.total}`} label="geregeld" tone="text-sun-dark" onClick={() => go("regelen")} />
+          <Stat value={budget.total ? euro(budget.total) : "€ 0"} label={budget.target ? `van ${euro(budget.target)}` : "uitgegeven"} tone={budget.target && budget.total > budget.target ? "text-[#c4566b]" : "text-ink"} onClick={() => go("budget")} />
         </div>
       </Card>
+
+      {/* Snelle acties: veelgebruikte dingen in één tik */}
+      <div className="no-print grid grid-cols-4 gap-2 lg:col-span-3">
+        <Quick emoji="🧳" label="Paklijst" onClick={() => go("paklijst", "toevoegen")} />
+        <Quick emoji="📍" label="Activiteit" onClick={() => go("dagen", "toevoegen")} />
+        <Quick emoji="📸" label={busy ? "Uploaden…" : "Foto"} onClick={() => photoInput.current?.click()} />
+        <Quick emoji="🎫" label="Boeking" onClick={() => go("boekingen", "toevoegen")} />
+        <input ref={photoInput} type="file" accept="image/*" multiple hidden onChange={(e) => addPhotos(e.target.files)} />
+      </div>
+
+      {d === null && (
+        <p className="rounded-2xl bg-sun-soft p-4 text-sm text-sun-dark lg:col-span-3">
+          Tip: vul je vertrekdatum in via <strong>Aanpassen</strong>. Dan tellen we af en zie je wanneer je wat moet regelen.
+        </p>
+      )}
 
       {/* Nog te regelen */}
       <Card className="p-6 lg:col-span-2">
@@ -98,7 +95,7 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
       {/* Foto's */}
       <Card className="overflow-hidden lg:col-span-1">
         <button type="button" onClick={() => go("fotos")} className="block w-full text-left">
-          <div className="grid h-40 grid-cols-3 gap-0.5">
+          <div className="grid h-28 grid-cols-3 gap-0.5 sm:h-36">
             {trip.photos.length ? (
               trip.photos.slice(0, 3).map((ph) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -184,13 +181,29 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
           </div>
         )}
       </Card>
-      <button type="button" onClick={() => go("inspiratie")} className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] bg-sea-soft p-5 text-left text-sea-dark transition hover:bg-sea-soft/70">
-        <span>
-          <span className="block font-semibold">Handig voor deze vakantie</span>
-          <span className="block text-sm">Spullen en ideeën die passen bij jullie reis.</span>
-        </span>
-        <span className="text-2xl" aria-hidden>›</span>
-      </button>
     </div>
+  );
+}
+
+function Stat({ value, label, tone, onClick }: { value: string; label: string; tone: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex min-w-0 flex-col items-center rounded-xl px-1 py-2.5 transition hover:bg-sand-50">
+      <span className={`max-w-full truncate font-display text-xl font-semibold leading-tight sm:text-3xl ${tone}`}>{value}</span>
+      <span className="mt-0.5 max-w-full truncate text-[11px] text-ink-muted sm:text-sm">{label}</span>
+    </button>
+  );
+}
+
+function Quick({ emoji, label, onClick }: { emoji: string; label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex flex-col items-center gap-1 rounded-2xl border border-sand-200 bg-white px-1 py-3 text-xs font-semibold text-ink-soft shadow-[var(--shadow-soft)] transition hover:border-sea hover:text-sea sm:flex-row sm:justify-center sm:gap-2 sm:text-sm">
+      <span className="text-xl leading-none" aria-hidden>
+        {emoji}
+      </span>
+      <span>
+        <span aria-hidden>+ </span>
+        {label}
+      </span>
+    </button>
   );
 }
