@@ -5,7 +5,9 @@ import { TRIPS } from "@/lib/trips";
 
 const FEATURES = [
   { emoji: "🧳", title: "Paklijst per persoon", text: "Iedereen zijn eigen lijstje, plus de gezamenlijke spullen. Past zich aan op wie er meegaan." },
-  { emoji: "⏳", title: "Aftellen tot vertrek", text: "Zie hoeveel nachtjes slapen het nog is, en wat je wanneer moet regelen." },
+  { emoji: "🗓️", title: "Kalender en aftellen", text: "Hoeveel nachtjes slapen nog? Alle to-do's, boekingen en uitjes in één kalender, ook in je eigen agenda." },
+  { emoji: "🎫", title: "Boekingen en tickets", text: "Camping, vlucht en huurauto met boekingsnummers, plus een map voor tickets en bevestigingen." },
+  { emoji: "🌦️", title: "Weer op je bestemming", text: "De verwachting voor je reisdagen, met tips voor je paklijst als er regen of hitte aankomt." },
   { emoji: "🗺️", title: "Plannen per dag", text: "Zet uitjes en activiteiten op een tijdlijn, met foto, tijd en kosten." },
   { emoji: "📸", title: "Moodboard en foto's", text: "Verzamel inspiratie en vakantiefoto's in een mooie collage." },
   { emoji: "💶", title: "Budget in de gaten", text: "Wat geef je uit aan vervoer, verblijf, eten en uitjes? Eén duidelijk overzicht." },
@@ -82,7 +84,7 @@ export default function Home() {
             <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">Meer dan een paklijst</h2>
             <p className="mt-2 text-ink-soft">Een persoonlijk reisdashboard voor elke vakantie. Zo voelt plannen al een beetje als vakantie.</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((f, i) => (
               <div key={f.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5">
                 <span className={`grid h-12 w-12 place-items-center rounded-2xl text-2xl ${["bg-sun-soft", "bg-sea-soft", "bg-sand-100"][i % 3]}`} aria-hidden>

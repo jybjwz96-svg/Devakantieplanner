@@ -1,7 +1,7 @@
 "use client";
 
 import { db } from "./sync";
-import { newId, type Photo } from "./trip";
+import { newId, type Doc, type Photo } from "./trip";
 
 const MAX = 1600;
 
@@ -36,4 +36,20 @@ export async function uploadPhoto(tripId: string, file: File): Promise<Photo> {
   const { error } = await c.storage.from("fotos").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
   if (error) throw new Error("Uploaden lukte niet. Probeer het nog eens.");
   return { id, path, caption: "", w, h };
+}
+
+const DOC_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+
+/** Ticket of bevestiging bewaren (PDF of foto, max. 10 MB). */
+export async function uploadDocument(tripId: string, file: File, bookingId = ""): Promise<Doc> {
+  if (!DOC_TYPES.includes(file.type)) throw new Error("Alleen PDF's en foto's (JPG, PNG) kunnen worden bewaard.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("Dit bestand is groter dan 10 MB.");
+  const c = db();
+  if (!c) throw new Error("Documenten toevoegen kan alleen met internet.");
+  const id = newId(16);
+  const safe = file.name.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/-+/g, "-").slice(-60) || "document";
+  const path = `${tripId}/${id}-${safe}`;
+  const { error } = await c.storage.from("documenten").upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
+  if (error) throw new Error("Uploaden lukte niet. Probeer het nog eens.");
+  return { id, path, name: file.name.slice(0, 120), size: file.size, mime: file.type, bookingId };
 }

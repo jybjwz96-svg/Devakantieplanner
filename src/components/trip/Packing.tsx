@@ -7,6 +7,7 @@ import { progressOf } from "@/lib/progress";
 import { newId } from "@/lib/trip";
 import { itemKey, itemPersons, visibleCategories, type Item } from "@/lib/trips";
 import type { TabProps } from "./TripApp";
+import { WeatherTips } from "./Weather";
 
 type View = "alles" | "samen" | number;
 
@@ -76,6 +77,8 @@ export function Packing({ trip, update, notify }: TabProps) {
           🧺 Gezamenlijk
         </Chip>
       </div>
+
+      <WeatherTips trip={trip} update={update} notify={notify} />
 
       <Card className="flex flex-wrap items-center gap-4 p-5">
         <div className="min-w-48 flex-1">

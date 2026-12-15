@@ -21,5 +21,6 @@ export function progressOf(trip: Trip) {
 export function budgetOf(trip: Trip) {
   const items = trip.budget.items.reduce((s, i) => s + i.amount, 0);
   const activities = trip.activities.reduce((s, a) => s + a.cost, 0);
-  return { items, activities, total: items + activities, target: trip.budget.target };
+  const bookings = trip.bookings.reduce((s, b) => s + b.cost, 0);
+  return { items, activities, bookings, total: items + activities + bookings, target: trip.budget.target };
 }

@@ -6,7 +6,9 @@ import { progressOf } from "@/lib/progress";
 import { photoUrl } from "@/lib/sync";
 import { addDays, daysUntil, euro, fmtDate } from "@/lib/trip";
 import { visibleTimeline } from "@/lib/trips";
+import { bookingWhen } from "./Bookings";
 import type { TabProps } from "./TripApp";
+import { WeatherCard } from "./Weather";
 
 export function Overview({ trip, update, go, budget }: TabProps & { budget: { total: number; target: number } }) {
   const p = progressOf(trip);
@@ -111,6 +113,39 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
             <p className="mt-1 text-sm text-ink-soft">{trip.photos.length ? `${trip.photos.length} foto${trip.photos.length === 1 ? "" : "'s"}` : "Verzamel inspiratie en herinneringen."}</p>
           </div>
         </button>
+      </Card>
+
+      {/* Weer */}
+      <div className="lg:col-span-2">
+        <WeatherCard trip={trip} update={update} />
+      </div>
+
+      {/* Boekingen */}
+      <Card className="p-6 lg:col-span-1">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-semibold">Boekingen</h2>
+          <button type="button" onClick={() => go("boekingen")} className="text-sm font-semibold text-sea hover:underline">
+            Alles →
+          </button>
+        </div>
+        {trip.bookings.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-soft">Camping, vlucht of huurauto geboekt? Zet het erin, met boekingsnummer en tickets.</p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {[...trip.bookings]
+              .sort((a, b) => (a.date || "9").localeCompare(b.date || "9"))
+              .slice(0, 3)
+              .map((b) => (
+                <li key={b.id} className="rounded-2xl bg-sand-50 p-3">
+                  <p className="truncate font-medium">{b.title}</p>
+                  <p className="text-xs text-ink-muted">
+                    {bookingWhen(b)}
+                    {b.reference && ` · #${b.reference}`}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        )}
       </Card>
 
       {/* Dagplanning */}

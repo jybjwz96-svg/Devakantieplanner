@@ -15,6 +15,12 @@ export default function Privacy() {
           <strong className="text-ink">Foto&apos;s.</strong> Foto&apos;s worden op je apparaat verkleind en daarna opgeslagen. Ze zijn te bekijken via hun eigen, niet te raden webadres. Zet er geen foto&apos;s in die niemand anders mag zien.
         </p>
         <p>
+          <strong className="text-ink">Documenten.</strong> Tickets en bevestigingen die je toevoegt, zijn net als foto&apos;s te openen via hun eigen, niet te raden webadres, en dus voor iedereen met de link van je vakantie. Zet er geen kopie van je paspoort of andere gevoelige papieren in.
+        </p>
+        <p>
+          <strong className="text-ink">Weer.</strong> Om het weer te tonen zoeken we je bestemming op bij OpenStreetMap (Nominatim) en halen we de verwachting op bij het Noorse weerinstituut MET Norway. Dat gaat via onze eigen server: zij krijgen alleen de plaatsnaam en de coördinaten te zien, niet wie je bent.
+        </p>
+        <p>
           <strong className="text-ink">Op je apparaat.</strong> In de opslag van je browser houden we bij welke vakanties je hebt geopend, zodat je ze terugvindt onder Mijn vakanties. We gebruiken geen tracking-cookies.
         </p>
         <p>

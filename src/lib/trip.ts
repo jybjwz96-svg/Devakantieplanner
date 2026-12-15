@@ -19,7 +19,54 @@ export interface Trip {
   notes: string;
   photos: Photo[];
   coverPhotoId: string;
+  bookings: Booking[];
+  documents: Doc[];
+  /** Plaats voor het weer (opgezocht bij de bestemming) */
+  place: Place | null;
   created: number;
+}
+
+export interface Place {
+  name: string;
+  lat: number;
+  lon: number;
+  /** Voor welke bestemmingstekst deze plaats is opgezocht */
+  query: string;
+}
+
+export const BOOKING_KINDS = [
+  { id: "verblijf", label: "Verblijf", emoji: "🏨", budget: "verblijf" },
+  { id: "vlucht", label: "Vlucht", emoji: "✈️", budget: "vervoer" },
+  { id: "vervoer", label: "Trein, bus of boot", emoji: "🚆", budget: "vervoer" },
+  { id: "huurauto", label: "Huurauto", emoji: "🚗", budget: "vervoer" },
+  { id: "ticket", label: "Tickets en uitjes", emoji: "🎟️", budget: "uitjes" },
+  { id: "verzekering", label: "Verzekering", emoji: "🛡️", budget: "overig" },
+  { id: "overig", label: "Overig", emoji: "📌", budget: "overig" },
+] as const;
+export type BookingKind = (typeof BOOKING_KINDS)[number]["id"];
+
+export interface Booking {
+  id: string;
+  kind: BookingKind;
+  title: string;
+  /** ISO-datum of leeg */
+  date: string;
+  endDate: string;
+  time: string;
+  reference: string;
+  address: string;
+  cost: number;
+  paid: boolean;
+  notes: string;
+}
+
+export interface Doc {
+  id: string;
+  path: string;
+  name: string;
+  size: number;
+  mime: string;
+  bookingId: string;
 }
 
 export interface CustomItem {
@@ -100,6 +147,9 @@ export function createTrip(type: TripType, input: Partial<Trip> = {}): Trip {
     notes: "",
     photos: [],
     coverPhotoId: "",
+    bookings: [],
+    documents: [],
+    place: null,
     created: Date.now(),
   };
 }
@@ -147,8 +197,40 @@ export function normalizeTrip(raw: unknown, id: string): Trip | null {
       str(x.id) && str(x.path) ? { id: str(x.id, 40), path: str(x.path, 200), caption: str(x.caption, 200), w: numOr(x.w, 4), h: numOr(x.h, 3) } : null,
     ),
     coverPhotoId: str(r.coverPhotoId, 40),
+    bookings: arr(r.bookings, (x) =>
+      str(x.id) && str(x.title)
+        ? {
+            id: str(x.id, 40),
+            kind: BOOKING_KINDS.find((k) => k.id === x.kind)?.id ?? "overig",
+            title: str(x.title, 120),
+            date: isoDate(x.date),
+            endDate: isoDate(x.endDate),
+            time: str(x.time, 5),
+            reference: str(x.reference, 80),
+            address: str(x.address, 200),
+            cost: Math.max(0, numOr(x.cost)),
+            paid: x.paid === true,
+            notes: str(x.notes, 1000),
+          }
+        : null,
+      200,
+    ),
+    documents: arr(r.documents, (x) =>
+      str(x.id) && str(x.path) ? { id: str(x.id, 40), path: str(x.path, 300), name: str(x.name, 120) || "Document", size: Math.max(0, numOr(x.size)), mime: str(x.mime, 60), bookingId: str(x.bookingId, 40) } : null,
+      200,
+    ),
+    place: normalizePlace(r.place),
     created: numOr(r.created, Date.now()),
   };
+}
+
+function normalizePlace(v: unknown): Place | null {
+  if (!v || typeof v !== "object") return null;
+  const p = v as Record<string, unknown>;
+  const lat = numOr(p.lat, NaN);
+  const lon = numOr(p.lon, NaN);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  return { name: str(p.name, 120), lat, lon, query: str(p.query, 120) };
 }
 
 /* ---------- datums ---------- */
@@ -176,6 +258,8 @@ export function addDays(iso: string, n: number): Date | null {
   const d = parseDate(iso);
   return d ? new Date(d.getTime() + n * DAY) : null;
 }
+
+export const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export const fmtDate = (d: Date | null, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" }) =>
   d ? d.toLocaleDateString("nl-NL", opts) : "";

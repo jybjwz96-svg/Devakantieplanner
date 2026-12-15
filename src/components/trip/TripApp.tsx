@@ -9,7 +9,9 @@ import { budgetOf, progressOf } from "@/lib/progress";
 import { forgetTrip, photoUrl, rememberTrip, useTrip, type SyncStatus } from "@/lib/sync";
 import { defaultTravelers, fmtDate, nightsFromDates, parseDate, type Trip } from "@/lib/trip";
 import { ACCOMMODATIONS, TRANSPORTS, type Settings } from "@/lib/trips";
+import { Bookings } from "./Bookings";
 import { Budget } from "./Budget";
+import { Calendar } from "./Calendar";
 import { Days } from "./Days";
 import { Notes } from "./Notes";
 import { Overview } from "./Overview";
@@ -29,7 +31,9 @@ const TABS = [
   { id: "overzicht", label: "Overzicht", emoji: "🏠" },
   { id: "paklijst", label: "Paklijst", emoji: "🧳" },
   { id: "regelen", label: "Te regelen", emoji: "✅" },
+  { id: "kalender", label: "Kalender", emoji: "🗓️" },
   { id: "dagen", label: "Dagplanning", emoji: "🗺️" },
+  { id: "boekingen", label: "Boekingen", emoji: "🎫" },
   { id: "budget", label: "Budget", emoji: "💶" },
   { id: "fotos", label: "Foto's", emoji: "📸" },
   { id: "notities", label: "Notities", emoji: "📝" },
@@ -168,7 +172,7 @@ export function TripApp({ id }: { id: string }) {
       <nav id="tabs" className="no-print sticky top-16 z-30 mt-5 scroll-mt-16 border-b border-sand-200 bg-sand-50/95 backdrop-blur">
         <div className="container-page no-scrollbar flex gap-1 overflow-x-auto py-2" role="tablist">
           {TABS.map((t) => {
-            const badge = t.id === "paklijst" ? `${p.pack.done}/${p.pack.total}` : t.id === "regelen" ? `${p.tasks.done}/${p.tasks.total}` : t.id === "fotos" && trip.photos.length ? String(trip.photos.length) : "";
+            const badge = t.id === "paklijst" ? `${p.pack.done}/${p.pack.total}` : t.id === "regelen" ? `${p.tasks.done}/${p.tasks.total}` : t.id === "fotos" && trip.photos.length ? String(trip.photos.length) : t.id === "boekingen" && trip.bookings.length ? String(trip.bookings.length) : "";
             return (
               <button
                 key={t.id}
@@ -191,7 +195,9 @@ export function TripApp({ id }: { id: string }) {
         {tab === "overzicht" && <Overview {...props} budget={budgetOf(trip)} />}
         {tab === "paklijst" && <Packing {...props} />}
         {tab === "regelen" && <Todo {...props} />}
+        {tab === "kalender" && <Calendar {...props} />}
         {tab === "dagen" && <Days {...props} />}
+        {tab === "boekingen" && <Bookings {...props} />}
         {tab === "budget" && <Budget {...props} />}
         {tab === "fotos" && <Photos {...props} />}
         {tab === "notities" && <Notes {...props} />}

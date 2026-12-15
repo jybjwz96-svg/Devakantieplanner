@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Card, Ring, btn } from "@/components/ui";
 import { budgetOf } from "@/lib/progress";
-import { BUDGET_CATEGORIES, euro, newId, type BudgetCategory } from "@/lib/trip";
+import { BOOKING_KINDS, BUDGET_CATEGORIES, euro, newId, type BudgetCategory } from "@/lib/trip";
 import type { TabProps } from "./TripApp";
 
 const parseAmount = (v: string) => {
@@ -22,11 +22,14 @@ export function Budget({ trip, update, notify }: TabProps) {
 
   const perCat = BUDGET_CATEGORIES.map((c) => ({
     ...c,
-    total: trip.budget.items.filter((i) => i.category === c.id).reduce((s, i) => s + i.amount, 0) + (c.id === "uitjes" ? b.activities : 0),
+    total:
+      trip.budget.items.filter((i) => i.category === c.id).reduce((s, i) => s + i.amount, 0) +
+      (c.id === "uitjes" ? b.activities : 0) +
+      trip.bookings.filter((bk) => BOOKING_KINDS.find((k) => k.id === bk.kind)?.budget === c.id).reduce((s, bk) => s + bk.cost, 0),
   }));
   const max = Math.max(1, ...perCat.map((c) => c.total));
   const pp = trip.travelers.length ? b.total / trip.travelers.length : 0;
-  const paid = trip.budget.items.filter((i) => i.paid).reduce((s, i) => s + i.amount, 0);
+  const paid = trip.budget.items.filter((i) => i.paid).reduce((s, i) => s + i.amount, 0) + trip.bookings.filter((bk) => bk.paid).reduce((s, bk) => s + bk.cost, 0);
 
   function add(e: React.FormEvent) {
     e.preventDefault();
@@ -98,7 +101,11 @@ export function Budget({ trip, update, notify }: TabProps) {
               </li>
             ))}
           </ul>
-          {b.activities > 0 && <p className="mt-3 text-xs text-ink-muted">Inclusief {euro(b.activities)} aan activiteiten uit de dagplanning.</p>}
+          {(b.activities > 0 || b.bookings > 0) && (
+            <p className="mt-3 text-xs text-ink-muted">
+              Inclusief {[b.bookings > 0 && `${euro(b.bookings)} aan boekingen`, b.activities > 0 && `${euro(b.activities)} aan uitjes uit de dagplanning`].filter(Boolean).join(" en ")}.
+            </p>
+          )}
         </Card>
       </div>
 

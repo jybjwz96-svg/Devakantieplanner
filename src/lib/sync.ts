@@ -18,6 +18,8 @@ export function db(): SupabaseClient | null {
 }
 
 export const photoUrl = (path: string) => `${URL_}/storage/v1/object/public/fotos/${path}`;
+export const docUrl = (path: string, download?: string) =>
+  `${URL_}/storage/v1/object/public/documenten/${path}${download ? `?download=${encodeURIComponent(download)}` : ""}`;
 
 /* ---------- database ---------- */
 

@@ -77,3 +77,15 @@ describe("vakantie", () => {
     expect(normalizeTrip({ type: "onbekend", settings: { adults: "x" }, photos: [{ id: 1 }], checked: [1, "a"] }, "abc")).toMatchObject({ type: "kamperen", checked: ["a"], photos: [] });
   });
 });
+
+import { weatherTips } from "@/lib/weather";
+describe("weertips", () => {
+  it("geeft tips bij regen, hitte en kou", () => {
+    const tips = weatherTips([
+      { date: "2027-07-12", max: 31, min: 18, rain: 4, symbol: "rain" },
+      { date: "2027-07-13", max: 26, min: 8, rain: 0, symbol: "clearsky" },
+    ]).map((t) => t.item);
+    expect(tips).toEqual(["Paraplu", "Extra zonnebrand (factor 50)", "Mini-ventilator", "Extra warme trui"]);
+    expect(weatherTips([])).toEqual([]);
+  });
+});
