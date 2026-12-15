@@ -88,7 +88,7 @@ export const SHOP: ShopCategory[] = [
           { name: "Zelfopblazend matje", why: "Veel beter slapen dan op een dun matje, zonder pomp.", q: "+zelfopblazend matje" },
           { name: "Opvouwbare afwasteil", why: "Neemt bijna geen ruimte in en is handig voor de afwas en de was.", q: "+afwasteil opvouwbaar" },
           { name: "Kabelhaspel met CEE-stekker", why: "Op de meeste Europese campings nodig voor stroom bij je plek.", q: "+cee kabel camping" },
-          { name: "Campingstoel met hoge rug", why: "Lekker zitten tijdens lange avonden bij de tent.", q: "+campingstoel hoge rug !tuinstoel !strandstoel !ligstoel !houten" },
+          { name: "Campingstoel met hoge rug", why: "Lekker zitten tijdens lange avonden bij de tent.", q: "+campingstoel hoge rugleuning !hoes !strandstoel !ligstoel !houten" },
           { name: "Waterzak met kraantje", why: "Geen gesjouw naar de kraan voor elke pan water.", q: "waterzak met kraan camping" },
           { name: "Stevige haringen", why: "De standaard haringen buigen snel; deze houden de tent op z'n plek.", label: "Slim", q: "+haringen tent staal" },
         ],
