@@ -61,19 +61,19 @@ export function NewTrip() {
   }
 
   return (
-    <form onSubmit={submit} className="pb-28">
+    <form onSubmit={submit} className="pb-44 md:pb-28">
       <div className="relative isolate overflow-hidden">
         <Scene type={slug} priority className="absolute inset-0 -z-10 h-full w-full transition-opacity" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 to-ink/60" />
-        <div className="container-page py-12 text-white sm:py-16">
+        <div className="container-page py-8 text-white sm:py-12">
           <p className="text-sm font-semibold uppercase tracking-wider text-sun-bright">Nieuwe vakantie</p>
-          <h1 className="mt-1 text-4xl font-semibold sm:text-5xl">Waar gaan jullie heen?</h1>
-          <p className="mt-2 max-w-lg text-white/90">Vul in wat je al weet. Alles kun je later nog aanpassen.</p>
+          <h1 className="mt-1 text-3xl font-semibold sm:text-5xl">Waar gaan jullie heen?</h1>
+          <p className="mt-2 max-w-lg text-white/90">Vier dingen invullen en je bent klaar. De rest kan later.</p>
         </div>
       </div>
 
       <div className="container-page -mt-6 space-y-6">
-        <Section title="Wat voor vakantie?">
+        <Section title="1. Wat voor vakantie?">
           <div className="no-scrollbar -mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
             {TRIPS.map((t) => (
               <button
@@ -90,14 +90,13 @@ export function NewTrip() {
           </div>
         </Section>
 
-        <Section title="De basis">
+        <Section title="2. Waar en wanneer?">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Bestemming">
-              <input className={btn.input} value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Bijvoorbeeld: Ardèche, Frankrijk" maxLength={120} />
-            </Field>
-            <Field label="Naam van de vakantie">
-              <input className={btn.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={destination ? `${type.name} ${destination}` : `Onze ${type.name.toLowerCase()}`} maxLength={120} />
-            </Field>
+            <div className="sm:col-span-2">
+              <Field label="Bestemming">
+                <input className={btn.input} value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Bijvoorbeeld: Ardèche, Frankrijk" maxLength={120} />
+              </Field>
+            </div>
             <Field label="Vertrek">
               <input type="date" className={btn.input} value={start} onChange={(e) => setStart(e.target.value)} />
             </Field>
@@ -116,20 +115,32 @@ export function NewTrip() {
           ) : null}
         </Section>
 
-        <Section title="Wie gaan er mee?">
-          <div className="grid gap-5 sm:grid-cols-3">
+        <Section title="3. Wie gaan er mee?">
+          <div className="grid gap-5 sm:grid-cols-2">
             <Stepper label="Volwassenen" value={s.adults} min={1} max={12} onChange={(v) => set("adults", v)} />
             <Stepper label="Kinderen" value={s.kids} min={0} max={10} onChange={(v) => set("kids", v)} />
-            {!datedNights && <Stepper label="Nachten" value={s.nights} min={1} max={90} onChange={(v) => set("nights", v)} hint="Of vul hierboven de data in" />}
-          </div>
-          <div className="mt-5">
-            <Choice active={s.dog} onClick={() => set("dog", !s.dog)}>
-              🐶 De hond gaat mee {s.dog && "✓"}
-            </Choice>
           </div>
         </Section>
 
-        <Section title="Hoe reizen jullie en waar slapen jullie?">
+        <details className="group rounded-[var(--radius-card)] border border-sand-200/80 bg-white shadow-[var(--shadow-soft)]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 sm:p-6">
+            <span>
+              <span className="block text-lg font-semibold">Meer opties</span>
+              <span className="block text-sm text-ink-soft">
+                Naam, vervoer, verblijf, hond{!datedNights && ", aantal nachten"}. Al ingevuld voor een {type.name.toLowerCase()}.
+              </span>
+            </span>
+            <span className="text-2xl text-sea transition group-open:rotate-90" aria-hidden>›</span>
+          </summary>
+          <div className="space-y-5 border-t border-sand-100 p-5 sm:p-6">
+          <Field label="Naam van de vakantie">
+            <input className={btn.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={destination ? `${type.name} ${destination}` : `Onze ${type.name.toLowerCase()}`} maxLength={120} />
+          </Field>
+          {!datedNights && <Stepper label="Nachten" value={s.nights} min={1} max={90} onChange={(v) => set("nights", v)} hint="Of vul hierboven de data in" />}
+          <Choice active={s.dog} onClick={() => set("dog", !s.dog)}>
+            🐶 De hond gaat mee {s.dog && "✓"}
+          </Choice>
+          <div>
           <p className="mb-2 text-sm font-medium text-ink-soft">Vervoer</p>
           <div className="grid grid-cols-3 gap-2">
             {TRANSPORTS.map((t) => (
@@ -148,11 +159,11 @@ export function NewTrip() {
               </Choice>
             ))}
           </div>
-        </Section>
-
-        <Section title="Iets over deze vakantie? (mag leeg blijven)">
-          <textarea className={`${btn.input} min-h-24`} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Bijvoorbeeld: eindelijk weer naar de Ardèche, dit keer met opa en oma!" maxLength={1000} />
-        </Section>
+          <Field label="Iets over deze vakantie?">
+            <textarea className={`${btn.input} min-h-24`} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Bijvoorbeeld: eindelijk weer naar de Ardèche, dit keer met opa en oma!" maxLength={1000} />
+          </Field>
+          </div>
+        </details>
 
         {error && (
           <p className="text-sm font-medium text-sun-dark" role="alert">
@@ -161,7 +172,7 @@ export function NewTrip() {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-sand-50/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t md:bottom-0 border-sand-200 bg-sand-50/95 backdrop-blur">
         <div className="container-page flex items-center justify-between gap-4 py-3">
           <p className="hidden text-sm text-ink-soft sm:block">
             {type.emoji} {type.name} · {s.adults + s.kids} {s.adults + s.kids === 1 ? "persoon" : "personen"} · {datedNights ?? s.nights} nachten

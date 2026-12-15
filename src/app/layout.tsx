@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Fraunces, Inter } from "next/font/google";
 import { Logo } from "@/components/Logo";
-import { SiteNav } from "@/components/SiteNav";
+import { BottomNav, SiteNav } from "@/components/SiteNav";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { SHOP } from "@/lib/shop";
 import { SITE_URL } from "@/lib/site";
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Naar de inhoud
         </a>
         <header className="no-print sticky top-0 z-40 border-b border-sand-200/60 bg-sand-50/90 backdrop-blur-md">
-          <div className="container-page flex h-16 items-center justify-between gap-4">
+          <div className="container-page flex h-14 items-center justify-between gap-4 md:h-16">
             <Link href="/" aria-label="De Vakantieplanners – home">
               <Logo />
             </Link>
@@ -47,12 +47,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="inhoud" className="flex-1">
           {children}
         </main>
-        <footer className="no-print mt-24 bg-ink text-sand-100">
+        <footer className="no-print mt-24 bg-ink pb-16 text-sand-100 md:pb-0">
           <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
             <div className="space-y-3">
-              <p className="font-display text-2xl font-semibold">
-                De <span className="text-sun-bright">Vakantieplanners</span>
-              </p>
+              <Logo light />
               <p className="max-w-xs text-sm leading-relaxed text-sand-200/80">Van de eerste vakantiekriebels tot de laatste ingepakte koffer. Gratis, zonder account.</p>
               <Link href="/nieuw" className="inline-block rounded-full bg-sun px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sun-dark">
                 Plan je vakantie
@@ -76,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </a>
           </div>
         </footer>
+        <BottomNav />
       </body>
     </html>
   );

@@ -184,6 +184,13 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
           </div>
         )}
       </Card>
+      <button type="button" onClick={() => go("inspiratie")} className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] bg-sea-soft p-5 text-left text-sea-dark transition hover:bg-sea-soft/70">
+        <span>
+          <span className="block font-semibold">Handig voor deze vakantie</span>
+          <span className="block text-sm">Spullen en ideeën die passen bij jullie reis.</span>
+        </span>
+        <span className="text-2xl" aria-hidden>›</span>
+      </button>
     </div>
   );
 }

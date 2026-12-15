@@ -9,7 +9,7 @@ import { PREFIXES, dupKey, isMedia, isOffSeason, keyWords, matchCount, required,
  *   BOL_CLIENT_SECRET  bijbehorend secret ("Toon secret")
  * Zonder die twee doet de site wat hij altijd deed: een gewone zoeklink naar bol.
  *
- * Nooit prijzen tonen (die veranderen te vaak); wel foto, titel en sterren.
+ * Foto, titel, sterren en de prijs van dit moment (de pagina's verversen elk uur en tonen wanneer de prijs is opgehaald).
  */
 export interface BolProduct {
   title: string;
@@ -17,6 +17,8 @@ export interface BolProduct {
   image: string | null;
   /** Gemiddelde beoordeling op een schaal van 0 tot 5, of null als er (nog) geen is. */
   rating: number | null;
+  /** Prijs bij bol op het moment van ophalen, of null */
+  price: number | null;
 }
 
 interface ApiProduct {
@@ -83,7 +85,7 @@ export function pickBest(items: ApiProduct[], query: string, max = 4, voordelig 
     if (key) seen.add(key);
     if (typeof p.offer?.price === "number" && p.offer.price > 0) price.set(p.url, p.offer.price);
     score.set(p.url, matchCount(p.title, words));
-    products.push({ title: p.title, url: p.url, image: p.image?.url ?? null, rating: normalizeRating(p.rating) });
+    products.push({ title: p.title, url: p.url, image: p.image?.url ?? null, rating: normalizeRating(p.rating), price: typeof p.offer?.price === "number" && p.offer.price > 0 ? p.offer.price : null });
   }
   const relevant = products.filter((p) => score.get(p.url)! >= need);
   // strict: nooit producten die niet over de zoekterm gaan (dan liever niets of een bredere zoekterm)
@@ -155,7 +157,8 @@ export function queryVariants(query: string): string[] {
 }
 
 const cache = new Map<string, { at: number; products: BolProduct[] }>();
-const DAY = 24 * 60 * 60 * 1000;
+/** Een uur bewaren: prijzen mogen niet lang oud zijn. */
+const DAY = 60 * 60 * 1000;
 
 /** Hoeveel producten de server teruggeeft: genoeg om op de pagina dubbele te kunnen overslaan. */
 const RETURN = 8;
@@ -200,20 +203,26 @@ async function searchBol(query: string, voordelig: boolean, match: string): Prom
     "page-size": "50",
     "include-image": "true",
     "include-rating": "true",
-    ...(voordelig ? { "include-offer": "true" } : {}),
+    "include-offer": "true",
   });
-  const res = await fetch(`${API}?${params}`, {
-    headers: { Authorization: `Bearer ${await getToken()}`, Accept: "application/json", "Accept-Language": "nl-NL" },
-    next: { revalidate: 86400 },
-  });
-  if (res.status === 401) token = null;
-  if (!res.ok) throw new Error(`bol zoeken: ${res.status}`);
+  // bol begrenst het aantal verzoeken: bij "te veel" even wachten en opnieuw proberen.
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    res = await fetch(`${API}?${params}`, {
+      headers: { Authorization: `Bearer ${await getToken()}`, Accept: "application/json", "Accept-Language": "nl-NL" },
+      next: { revalidate: 3600 },
+    });
+    if (res.status === 401) token = null;
+    if (res.status !== 429 && res.status !== 401) break;
+    await new Promise((r) => setTimeout(r, 800 * (attempt + 1) + Math.random() * 400));
+  }
+  if (!res || !res.ok) throw new Error(`bol zoeken: ${res?.status}`);
   const data = (await res.json()) as { results?: ApiProduct[] };
   return pickBest(data.results ?? [], query, RETURN, voordelig, true, match);
 }
 
 /**
- * Het beste bol-product per zoekterm, voor de vakantiewinkel. Maximaal 4 tegelijk naar bol,
+ * Het beste bol-product per zoekterm, voor de vakantiewinkel. Maximaal 2 tegelijk naar bol,
  * en een fout bij één product maakt de pagina nooit kapot (dan gewoon zonder foto).
  */
 export async function topProducts(queries: string[]): Promise<Map<string, BolProduct>> {
@@ -236,6 +245,6 @@ export async function topProducts(queries: string[]): Promise<Map<string, BolPro
       }
     }
   }
-  await Promise.all([worker(), worker(), worker(), worker()]);
+  await Promise.all([worker(), worker()]);
   return out;
 }

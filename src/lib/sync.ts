@@ -90,6 +90,16 @@ export function myTrips(): TripSummary[] {
   return Array.isArray(list) ? list.filter((t) => t && typeof t.id === "string").sort((a, b) => (a.start || "9").localeCompare(b.start || "9")) : [];
 }
 
+/** De vakantie waar je nu mee bezig bent: de eerstvolgende (of lopende) reis, anders de laatst geopende. */
+export function currentTrip(): TripSummary | null {
+  const list = myTrips();
+  if (list.length === 0) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const coming = list.filter((t) => t.start && (t.end || t.start) >= today);
+  if (coming.length) return coming[0];
+  return [...list].sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0))[0];
+}
+
 export function rememberTrip(trip: Trip, progress: number) {
   const cover = trip.photos.find((p) => p.id === trip.coverPhotoId) ?? null;
   const summary: TripSummary = {

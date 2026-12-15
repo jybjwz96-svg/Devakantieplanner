@@ -1,14 +1,21 @@
-export function Logo({ className = "" }: { className?: string }) {
+/** Beeldmerk: een V die ook een vinkje is (vakantie + afvinken), met de zon aan het eind. */
+export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={`shrink-0 ${className}`} aria-hidden>
+      <rect width="100" height="100" rx="26" fill="#145f73" />
+      <path d="M25 51 L43 70 L66 40" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="75" cy="29" r="9.5" fill="#f0a24a" />
+    </svg>
+  );
+}
+
+export function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 100 100" className="h-8 w-8 shrink-0" aria-hidden>
-        <circle cx="50" cy="50" r="50" fill="#145f73" />
-        <circle cx="50" cy="44" r="17" fill="#f0a24a" />
-        <path d="M8 64q10-8 21 0t21 0 21 0 21 0V100H8Z" fill="#fbf7f0" />
-        <path d="M8 76q10-8 21 0t21 0 21 0 21 0" fill="none" stroke="#dcc7a6" strokeWidth="4" />
-      </svg>
-      <span className="font-display text-lg font-semibold tracking-tight text-ink">
-        De <span className="text-sea">Vakantieplanners</span>
+      <LogoMark />
+      <span className={`font-display text-[19px] font-semibold leading-none tracking-tight ${light ? "text-white" : "text-ink"}`}>
+        <span className="font-sans text-[13px] font-medium uppercase tracking-[0.14em] opacity-70">De </span>
+        Vakantie<span className={light ? "text-sun-bright" : "text-sea"}>planners</span>
       </span>
     </span>
   );

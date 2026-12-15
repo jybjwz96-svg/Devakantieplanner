@@ -12,8 +12,8 @@ import { tripTypeBySlug } from "@/lib/trips";
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
-/** Productfoto's van bol één keer per dag vernieuwen. */
-export const revalidate = 86400;
+/** Producten en prijzen van bol elk uur vernieuwen. */
+export const revalidate = 3600;
 export function generateStaticParams() {
   return SHOP.map((c) => ({ slug: c.slug }));
 }
@@ -29,6 +29,7 @@ export default async function Category({ params }: Props) {
   if (!c) notFound();
   const others = SHOP.filter((x) => x.slug !== c.slug).slice(0, 2);
   const products = await topProducts(c.sections.flatMap((s) => s.items.map((i) => i.q)));
+  const checked = new Date().toLocaleString("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return (
     <>
       <section className="relative isolate overflow-hidden">
@@ -86,7 +87,10 @@ export default async function Category({ params }: Props) {
             <CategoryCard key={o.slug} c={o} />
           ))}
         </div>
-        <p className="mt-10 max-w-2xl text-sm text-ink-muted">{AFFILIATE_DISCLAIMER}</p>
+        <p className="mt-10 max-w-2xl text-sm text-ink-muted">
+          {products.size > 0 && <>Prijzen en beoordelingen van bol, opgehaald op {checked}. De actuele prijs zie je bij bol. </>}
+          {AFFILIATE_DISCLAIMER}
+        </p>
       </section>
     </>
   );

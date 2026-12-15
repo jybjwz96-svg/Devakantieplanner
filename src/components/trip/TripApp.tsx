@@ -13,6 +13,7 @@ import { Bookings } from "./Bookings";
 import { Budget } from "./Budget";
 import { Calendar } from "./Calendar";
 import { Days } from "./Days";
+import { Inspiration } from "./Inspiration";
 import { Notes } from "./Notes";
 import { Overview } from "./Overview";
 import { Packing } from "./Packing";
@@ -28,15 +29,16 @@ export interface TabProps {
 }
 
 const TABS = [
-  { id: "overzicht", label: "Overzicht", emoji: "🏠" },
-  { id: "paklijst", label: "Paklijst", emoji: "🧳" },
-  { id: "regelen", label: "Te regelen", emoji: "✅" },
-  { id: "kalender", label: "Kalender", emoji: "🗓️" },
-  { id: "dagen", label: "Dagplanning", emoji: "🗺️" },
-  { id: "boekingen", label: "Boekingen", emoji: "🎫" },
-  { id: "budget", label: "Budget", emoji: "💶" },
-  { id: "fotos", label: "Foto's", emoji: "📸" },
-  { id: "notities", label: "Notities", emoji: "📝" },
+  { id: "overzicht", label: "Overzicht" },
+  { id: "paklijst", label: "Paklijst" },
+  { id: "regelen", label: "Te regelen" },
+  { id: "dagen", label: "Dagplanning" },
+  { id: "fotos", label: "Foto's" },
+  { id: "boekingen", label: "Boekingen" },
+  { id: "budget", label: "Budget" },
+  { id: "notities", label: "Notities" },
+  { id: "inspiratie", label: "Inspiratie" },
+  { id: "kalender", label: "Kalender" },
 ] as const;
 export type TabId = (typeof TABS)[number]["id"];
 
@@ -133,16 +135,16 @@ export function TripApp({ id }: { id: string }) {
           <Scene type={trip.type} priority className="absolute inset-0 -z-10 h-full w-full" />
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
-        <div className="container-page flex min-h-[300px] flex-col justify-end pb-7 pt-16 text-white sm:min-h-[360px]">
+        <div className="container-page flex min-h-[230px] flex-col justify-end pb-5 pt-10 text-white sm:min-h-[320px] sm:pb-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-ink">{countdownText(trip.start, trip.end)}</span>
             <SyncPill status={status} />
           </div>
-          <h1 className="mt-3 text-4xl font-semibold drop-shadow-sm sm:text-5xl">{trip.name}</h1>
+          <h1 className="mt-3 text-3xl font-semibold drop-shadow-sm sm:text-5xl">{trip.name}</h1>
           <p className="mt-1 text-white/90">
             {[trip.destination, dates, `${trip.travelers.length} ${trip.travelers.length === 1 ? "persoon" : "personen"}`].filter(Boolean).join("  ·  ")}
           </p>
-          <div className="no-print mt-5 flex flex-wrap gap-2">
+          <div className="no-print mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sun-dark">
               Samen plannen
             </button>
@@ -169,7 +171,7 @@ export function TripApp({ id }: { id: string }) {
       )}
 
       {/* Tabs */}
-      <nav id="tabs" className="no-print sticky top-16 z-30 mt-5 scroll-mt-16 border-b border-sand-200 bg-sand-50/95 backdrop-blur">
+      <nav id="tabs" className="no-print sticky top-14 z-30 mt-3 scroll-mt-14 border-b md:top-16 md:scroll-mt-16 border-sand-200 bg-sand-50/95 backdrop-blur">
         <div className="container-page no-scrollbar flex gap-1 overflow-x-auto py-2" role="tablist">
           {TABS.map((t) => {
             const badge = t.id === "paklijst" ? `${p.pack.done}/${p.pack.total}` : t.id === "regelen" ? `${p.tasks.done}/${p.tasks.total}` : t.id === "fotos" && trip.photos.length ? String(trip.photos.length) : t.id === "boekingen" && trip.bookings.length ? String(trip.bookings.length) : "";
@@ -179,8 +181,11 @@ export function TripApp({ id }: { id: string }) {
                 type="button"
                 role="tab"
                 aria-selected={tab === t.id}
-                onClick={() => setTab(t.id)}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${tab === t.id ? "bg-ink text-white" : "text-ink-soft hover:bg-sand-100"}`}
+                onClick={(e) => {
+                  setTab(t.id);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }}
+                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${tab === t.id ? "bg-ink text-white" : "text-ink-soft hover:bg-sand-100"}`}
               >
                 {t.label}
                 {badge && <span className={`rounded-full px-1.5 text-xs ${tab === t.id ? "bg-white/20" : "bg-sand-200"}`}>{badge}</span>}
@@ -198,6 +203,7 @@ export function TripApp({ id }: { id: string }) {
         {tab === "dagen" && <Days {...props} />}
         {tab === "boekingen" && <Bookings {...props} />}
         {tab === "budget" && <Budget {...props} />}
+        {tab === "inspiratie" && <Inspiration {...props} />}
         {tab === "fotos" && <Photos {...props} />}
         {tab === "notities" && <Notes {...props} />}
       </div>
@@ -205,7 +211,7 @@ export function TripApp({ id }: { id: string }) {
       {editing && <EditSheet trip={trip} update={update} onClose={() => setEditing(false)} notify={notify} />}
 
       {toast && (
-        <div role="status" className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+        <div role="status" className="fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6">
           <p className="animate-pop rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-[var(--shadow-lift)]">{toast}</p>
         </div>
       )}
