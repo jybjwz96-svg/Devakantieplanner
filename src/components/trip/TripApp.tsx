@@ -140,14 +140,14 @@ export function TripApp({ id }: { id: string }) {
           </div>
           <h1 className="mt-3 text-4xl font-semibold drop-shadow-sm sm:text-5xl">{trip.name}</h1>
           <p className="mt-1 text-white/90">
-            {[trip.destination && `📍 ${trip.destination}`, `🗓️ ${dates}`, `👥 ${trip.travelers.length} ${trip.travelers.length === 1 ? "persoon" : "personen"}`].filter(Boolean).join("   ")}
+            {[trip.destination, dates, `${trip.travelers.length} ${trip.travelers.length === 1 ? "persoon" : "personen"}`].filter(Boolean).join("  ·  ")}
           </p>
           <div className="no-print mt-5 flex flex-wrap gap-2">
             <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full bg-sun px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sun-dark">
-              👫 Samen plannen
+              Samen plannen
             </button>
             <button type="button" onClick={() => setEditing(true)} className="inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-semibold backdrop-blur transition hover:bg-white/25">
-              ✏️ Gegevens aanpassen
+              Gegevens aanpassen
             </button>
           </div>
         </div>
@@ -182,7 +182,6 @@ export function TripApp({ id }: { id: string }) {
                 onClick={() => setTab(t.id)}
                 className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${tab === t.id ? "bg-ink text-white" : "text-ink-soft hover:bg-sand-100"}`}
               >
-                <span aria-hidden>{t.emoji}</span>
                 {t.label}
                 {badge && <span className={`rounded-full px-1.5 text-xs ${tab === t.id ? "bg-white/20" : "bg-sand-200"}`}>{badge}</span>}
               </button>
