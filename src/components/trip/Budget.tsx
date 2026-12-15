@@ -156,7 +156,7 @@ export function Budget({ trip, update, notify }: TabProps) {
                         type="checkbox"
                         checked={i.paid}
                         onChange={() => update((t) => ({ ...t, budget: { ...t.budget, items: t.budget.items.map((x) => (x.id === i.id ? { ...x, paid: !x.paid } : x)) } }))}
-                        className="accent-[#1d6a85]"
+                        className="accent-[#145f73]"
                       />
                       {i.paid ? "Betaald" : "Nog betalen"}
                     </label>

@@ -118,7 +118,7 @@ function ActivityCard({ a, trip, onClick, compact }: { a: Activity; trip: Trip; 
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photoUrl(ph.path)} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
         ) : (
-          <Scene type={trip.type} className="h-full w-full opacity-80" />
+          <Scene type={trip.type} className="h-full w-full" />
         )}
         {a.time && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold">🕐 {a.time}</span>}
         {a.cost > 0 && <span className="absolute right-2 top-2 rounded-full bg-ink/75 px-2.5 py-0.5 text-xs font-semibold text-white">{euro(a.cost)}</span>}

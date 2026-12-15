@@ -86,7 +86,7 @@ export interface Activity {
 }
 
 export const BUDGET_CATEGORIES = [
-  { id: "vervoer", label: "Vervoer", emoji: "🚗", color: "#1d6a85" },
+  { id: "vervoer", label: "Vervoer", emoji: "🚗", color: "#145f73" },
   { id: "verblijf", label: "Verblijf", emoji: "🏡", color: "#e08a3c" },
   { id: "eten", label: "Eten en drinken", emoji: "🍽️", color: "#6f9a5b" },
   { id: "uitjes", label: "Uitjes", emoji: "🎡", color: "#c4566b" },

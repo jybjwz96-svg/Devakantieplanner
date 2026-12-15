@@ -27,13 +27,13 @@ export function TripCard({ t }: { t: TripSummary }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photoUrl(t.coverPath)} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         ) : (
-          <Scene type={t.type} className="h-full w-full transition duration-700 group-hover:scale-105" />
+          <Scene type={t.type} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full transition duration-700 group-hover:scale-105" />
         )}
         <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm">{countdownText(t.start, t.end)}</span>
       </div>
       <div className="p-4">
         <p className="text-xs font-medium text-ink-muted">
-          {type?.emoji} {type?.name}
+          {type?.name}
         </p>
         <h3 className="mt-0.5 font-display text-lg font-semibold group-hover:text-sea">{t.name}</h3>
         <p className="text-sm text-ink-soft">{[t.destination, dates].filter(Boolean).join(" · ") || "Nog geen bestemming"}</p>

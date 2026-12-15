@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LegacyImport } from "@/components/LegacyImport";
 import { Scene } from "@/components/Scene";
+import { CategoryCard } from "@/components/ShopBits";
+import { shopForType } from "@/lib/shop";
 import { TRIPS, tripTypeBySlug, visibleCategories, visibleTimeline } from "@/lib/trips";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,12 +35,10 @@ export default async function TypePage({ params }: Props) {
     <>
       <LegacyImport slug={type.slug} />
       <section className="relative isolate overflow-hidden">
-        <Scene type={type.slug} label={`Illustratie ${type.name}`} className="absolute inset-0 -z-10 h-full w-full" />
+        <Scene type={type.slug} label={type.name} priority className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 via-ink/35 to-transparent" />
         <div className="container-page py-20 text-white sm:py-28">
-          <p className="text-4xl" aria-hidden>
-            {type.emoji}
-          </p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun-bright">{type.name}</p>
           <h1 className="mt-3 max-w-2xl text-4xl font-semibold sm:text-5xl">Paklijst {type.name.toLowerCase()}</h1>
           <p className="mt-3 max-w-xl text-lg text-white/90">{type.intro}</p>
           <Link href={`/nieuw?type=${type.slug}`} className="mt-7 inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-lg font-semibold text-white shadow-[var(--shadow-lift)] transition hover:-translate-y-0.5 hover:bg-sun-dark">
@@ -91,7 +91,19 @@ export default async function TypePage({ params }: Props) {
             </div>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        {shopForType(type.slug).length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-semibold sm:text-3xl">Handig voor deze vakantie</h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {shopForType(type.slug)
+                .slice(0, 3)
+                .map((c) => (
+                  <CategoryCard key={c.slug} c={c} />
+                ))}
+            </div>
+          </div>
+        )}
+        <div className="mt-12 text-center">
           <Link href={`/nieuw?type=${type.slug}`} className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 font-semibold text-white shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:bg-sun-dark">
             Start jouw {type.name.toLowerCase()} →
           </Link>

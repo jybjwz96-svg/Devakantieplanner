@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/mijn-planning", destination: "/mijn-vakanties", permanent: true }];
   },
-  images: { remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }] },
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }, { protocol: "https", hostname: "images.pexels.com" }] },
   turbopack: { root: path.resolve(__dirname) },
 };
 

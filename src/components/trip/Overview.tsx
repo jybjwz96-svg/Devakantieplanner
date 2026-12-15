@@ -83,7 +83,7 @@ export function Overview({ trip, update, go, budget }: TabProps & { budget: { to
               const late = t.due ? t.due.getTime() < new Date().setHours(0, 0, 0, 0) : false;
               return (
                 <li key={t.key} className="flex items-start gap-3 py-3">
-                  <input type="checkbox" checked={false} onChange={() => toggle(t.key)} aria-label={t.name} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1d6a85]" />
+                  <input type="checkbox" checked={false} onChange={() => toggle(t.key)} aria-label={t.name} className="mt-0.5 h-5 w-5 shrink-0 accent-[#145f73]" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{t.name}</p>
                     <p className={`text-xs ${late ? "font-semibold text-sun-dark" : "text-ink-muted"}`}>{t.due ? `${late ? "Had al gemoeten: " : "Vóór "}${fmtDate(t.due)}` : t.phase}</p>

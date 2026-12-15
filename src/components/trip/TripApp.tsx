@@ -130,7 +130,7 @@ export function TripApp({ id }: { id: string }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photoUrl(cover.path)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         ) : (
-          <Scene type={trip.type} className="absolute inset-0 -z-10 h-full w-full" />
+          <Scene type={trip.type} priority className="absolute inset-0 -z-10 h-full w-full" />
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
         <div className="container-page flex min-h-[300px] flex-col justify-end pb-7 pt-16 text-white sm:min-h-[360px]">

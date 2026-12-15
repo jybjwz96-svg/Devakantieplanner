@@ -63,7 +63,7 @@ export function NewTrip() {
   return (
     <form onSubmit={submit} className="pb-28">
       <div className="relative isolate overflow-hidden">
-        <Scene type={slug} className="absolute inset-0 -z-10 h-full w-full transition-opacity" />
+        <Scene type={slug} priority className="absolute inset-0 -z-10 h-full w-full transition-opacity" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 to-ink/60" />
         <div className="container-page py-12 text-white sm:py-16">
           <p className="text-sm font-semibold uppercase tracking-wider text-sun-bright">Nieuwe vakantie</p>
@@ -83,10 +83,8 @@ export function NewTrip() {
                 onClick={() => pickType(t.slug)}
                 className={`w-36 shrink-0 snap-start overflow-hidden rounded-2xl border-2 bg-white text-left transition ${slug === t.slug ? "border-sea shadow-[var(--shadow-soft)]" : "border-transparent opacity-80 hover:opacity-100"}`}
               >
-                <Scene type={t.slug} className="h-20 w-full" />
-                <span className="block px-3 py-2 text-sm font-semibold">
-                  {t.emoji} {t.name}
-                </span>
+                <Scene type={t.slug} sizes="144px" className="h-24 w-full" />
+                <span className="block px-3 py-2 text-sm font-semibold">{t.name}</span>
               </button>
             ))}
           </div>

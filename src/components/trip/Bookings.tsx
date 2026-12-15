@@ -332,7 +332,7 @@ function BookingEditor({
               <input inputMode="decimal" className={btn.input} value={cost} onChange={(e) => setCost(e.target.value)} placeholder="0" />
             </label>
             <label className="flex cursor-pointer items-center gap-2 pb-3 text-sm">
-              <input type="checkbox" checked={b.paid} onChange={() => setB({ ...b, paid: !b.paid })} className="h-5 w-5 accent-[#1d6a85]" />
+              <input type="checkbox" checked={b.paid} onChange={() => setB({ ...b, paid: !b.paid })} className="h-5 w-5 accent-[#145f73]" />
               Al betaald
             </label>
           </div>
