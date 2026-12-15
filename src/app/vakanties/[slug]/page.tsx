@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LegacyImport } from "@/components/LegacyImport";
 import { Scene } from "@/components/Scene";
 import { CategoryCard } from "@/components/ShopBits";
+import { guidesForType } from "@/lib/guides";
 import { shopForType } from "@/lib/shop";
 import { TRIPS, tripTypeBySlug, visibleCategories, visibleTimeline } from "@/lib/trips";
 
@@ -101,6 +102,20 @@ export default async function TypePage({ params }: Props) {
                   <CategoryCard key={c.slug} c={c} />
                 ))}
             </div>
+          </div>
+        )}
+        {guidesForType(type.slug).length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-semibold sm:text-3xl">Gidsen</h2>
+            <ul className="mt-5 grid gap-3 md:grid-cols-2">
+              {guidesForType(type.slug).map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/gidsen/${g.slug}`} className="block rounded-2xl border border-sand-200 bg-white p-4 font-semibold transition hover:border-sea hover:text-sea">
+                    {g.title} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
         <div className="mt-12 text-center">

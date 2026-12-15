@@ -4,6 +4,7 @@ import { ForYourTrip } from "@/components/ForYourTrip";
 import { IconArrow } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
 import { WarmPlaces } from "@/components/WarmPlaces";
+import { GUIDES } from "@/lib/guides";
 import { IMAGES, typeImage } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
 import { TRIPS } from "@/lib/trips";
@@ -44,6 +45,25 @@ export default function Inspiratie() {
       </section>
 
       <WarmPlaces className="pt-14" />
+
+      <section className="container-page pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-3xl font-semibold">Gidsen</h2>
+          <Link href="/gidsen" className="inline-flex items-center gap-1.5 font-semibold text-sea hover:text-sea-dark">
+            Alle gidsen <IconArrow />
+          </Link>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+          {GUIDES.slice(0, 6).map((g) => (
+            <li key={g.slug} className="w-[75%] shrink-0 snap-start md:w-auto">
+              <Link href={`/gidsen/${g.slug}`} className="group block h-full overflow-hidden rounded-[var(--radius-card)] border border-sand-200 bg-white transition hover:shadow-[var(--shadow-soft)]">
+                <Photo img={IMAGES[g.image]} sizes="(min-width: 768px) 33vw, 75vw" className="aspect-[16/9] w-full" />
+                <span className="block p-4 font-semibold leading-snug group-hover:text-sea">{g.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="container-page pt-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
