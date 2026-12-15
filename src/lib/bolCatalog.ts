@@ -1,5 +1,5 @@
 import "server-only";
-import { PREFIXES, dupKey, isMedia, isOffSeason, keyWords, matchCount, required, splitStyled } from "@/lib/bolMatch";
+import { PREFIXES, dupKey, isExcluded, isMedia, isOffSeason, keyWords, matchCount, required, splitExclusions, splitStyled } from "@/lib/bolMatch";
 
 /**
  * Beste producten van bol via de bol Marketing Catalog API (voor partners).
@@ -171,8 +171,9 @@ const RETURN = 8;
  * van een thema niet allemaal dezelfde producten.
  */
 export async function bestBolProducts(rawQuery: string, voordelig = false): Promise<BolProduct[]> {
-  const { style, base } = splitStyled(rawQuery);
-  const key = `${voordelig ? "voordelig:" : ""}${style.toLowerCase()}|${base.toLowerCase()}`;
+  const { query: withoutExclusions, exclude } = splitExclusions(rawQuery);
+  const { style, base } = splitStyled(withoutExclusions);
+  const key = `${voordelig ? "voordelig:" : ""}${style.toLowerCase()}|${base.toLowerCase()}|${exclude.join(",")}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < DAY) return hit.products;
 
@@ -182,6 +183,7 @@ export async function bestBolProducts(rawQuery: string, voordelig = false): Prom
   for (const variant of variants) {
     const found = await searchBol(variant, voordelig, base);
     for (const p of found) {
+      if (isExcluded(p.title, exclude)) continue;
       const k = dupKey(p.title) || p.url;
       if (keys.has(k)) continue;
       keys.add(k);
@@ -233,7 +235,8 @@ export async function topProducts(queries: string[]): Promise<Map<string, BolPro
   async function worker() {
     for (let q = todo.shift(); q !== undefined; q = todo.shift()) {
       try {
-        const list = await bestBolProducts(q);
+        // Voordelig: uit de goed beoordeelde, passende producten de goedkoopste helft, goedkoopste eerst.
+        const list = await bestBolProducts(q, true);
         // Niet twee keer hetzelfde product op één pagina.
         const pick = list.find((p) => p.image && !used.has(p.url));
         if (pick) {

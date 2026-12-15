@@ -81,7 +81,7 @@ export const SHOP: ShopCategory[] = [
         title: "7 handige spullen voor jouw volgende kampeervakantie",
         intro: "Klein in de auto, groot verschil op de camping.",
         items: [
-          { name: "Oplaadbare campinglamp", why: "Licht in de tent en op tafel, vaak ook bruikbaar als powerbank.", label: "Favoriet", q: "campinglamp oplaadbaar" },
+          { name: "Oplaadbare campinglamp", why: "Licht in de tent en op tafel, vaak ook bruikbaar als powerbank.", label: "Favoriet", q: "campinglamp oplaadbaar !hoofdlamp" },
           { name: "Zelfopblazend matje", why: "Veel beter slapen dan op een dun matje, zonder pomp.", q: "zelfopblazende matras" },
           { name: "Opvouwbare afwasteil", why: "Neemt bijna geen ruimte in en is handig voor de afwas en de was.", q: "opvouwbare afwasteil" },
           { name: "Kabelhaspel met CEE-stekker", why: "Op de meeste Europese campings nodig voor stroom bij je plek.", q: "cee kabelhaspel camping" },

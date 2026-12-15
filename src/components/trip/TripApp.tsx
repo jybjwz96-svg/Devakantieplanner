@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/DateField";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Scene } from "@/components/Scene";
@@ -396,22 +397,22 @@ function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Upda
             ×
           </button>
         </div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label className="block sm:col-span-2">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <label className="col-span-2 block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Naam</span>
             <input className={btn.input} value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} maxLength={120} />
           </label>
-          <label className="block sm:col-span-2">
+          <label className="col-span-2 block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Bestemming</span>
             <input className={btn.input} value={d.destination} onChange={(e) => setD({ ...d, destination: e.target.value })} maxLength={120} />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Vertrek</span>
-            <input type="date" className={btn.input} value={d.start} onChange={(e) => setD({ ...d, start: e.target.value })} />
+            <DateField label="Vertrek" value={d.start} onChange={(v) => setD((x) => ({ ...x, start: v }))} />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Terug</span>
-            <input type="date" className={btn.input} value={d.end} min={d.start || undefined} onChange={(e) => setD({ ...d, end: e.target.value })} />
+            <DateField label="Terug" value={d.end} after={d.start} onChange={(v) => setD((x) => ({ ...x, end: v }))} />
           </label>
         </div>
         {dateError && <p className="mt-2 text-sm font-medium text-sun-dark">{dateError}</p>}

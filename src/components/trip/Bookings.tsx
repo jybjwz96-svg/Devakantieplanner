@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/DateField";
 import { useEffect, useRef, useState } from "react";
 import { Card, Empty, btn } from "@/components/ui";
 import { uploadDocument } from "@/lib/photos";
@@ -308,11 +309,11 @@ function BookingEditor({
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className={field}>{b.kind === "verblijf" ? "Inchecken" : "Datum"}</span>
-              <input type="date" className={btn.input} value={b.date} onChange={(e) => setB({ ...b, date: e.target.value })} />
+              <DateField label="Datum" value={b.date} onChange={(v) => setB((x) => ({ ...x, date: v }))} />
             </label>
             <label className="block">
               <span className={field}>{b.kind === "verblijf" ? "Uitchecken" : "Tot (optioneel)"}</span>
-              <input type="date" className={btn.input} value={b.endDate} min={b.date || undefined} onChange={(e) => setB({ ...b, endDate: e.target.value })} />
+              <DateField label="Tot" value={b.endDate} after={b.date} onChange={(v) => setB((x) => ({ ...x, endDate: v }))} />
             </label>
           </div>
           <div className="grid grid-cols-[1fr_7rem] gap-3">
