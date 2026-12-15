@@ -88,7 +88,7 @@ export const SHOP: ShopCategory[] = [
           { name: "Zelfopblazend matje", why: "Veel beter slapen dan op een dun matje, zonder pomp.", q: "+zelfopblazend matje" },
           { name: "Opvouwbare afwasteil", why: "Neemt bijna geen ruimte in en is handig voor de afwas en de was.", q: "+afwasteil opvouwbaar" },
           { name: "Kabelhaspel met CEE-stekker", why: "Op de meeste Europese campings nodig voor stroom bij je plek.", q: "+cee kabel camping" },
-          { name: "Campingstoel met hoge rug", why: "Lekker zitten tijdens lange avonden bij de tent.", q: "+campingstoel hoge rug !tuinstoel" },
+          { name: "Campingstoel met hoge rug", why: "Lekker zitten tijdens lange avonden bij de tent.", q: "+campingstoel hoge rug !tuinstoel !strandstoel !ligstoel !houten" },
           { name: "Waterzak met kraantje", why: "Geen gesjouw naar de kraan voor elke pan water.", q: "waterzak met kraan camping" },
           { name: "Stevige haringen", why: "De standaard haringen buigen snel; deze houden de tent op z'n plek.", label: "Slim", q: "+haringen tent staal" },
         ],
@@ -137,7 +137,7 @@ export const SHOP: ShopCategory[] = [
         title: "Als het regent",
         intro: "Een bui hoort erbij. Hiermee blijft het gezellig.",
         items: [
-          { name: "Tarp of schaduwdoek", why: "Droog zitten bij regen en schaduw bij zon.", label: "Favoriet", q: "+tarp camping !scheerlijn !touw" },
+          { name: "Tarp of schaduwdoek", why: "Droog zitten bij regen en schaduw bij zon.", label: "Favoriet", q: "+tarp camping !scheerlijn !touw !haken !houder" },
           { name: "Regenponcho", why: "Past over je rugzak en neemt bijna geen ruimte in.", q: "regenponcho" },
           { name: "Droogrek voor de camping", why: "Natte handdoeken en zwemkleding snel droog.", q: "+droogrek camping !afwas !afdruip" },
           { name: "Tentreparatieset", why: "Een scheurtje of kapotte stok snel gemaakt.", q: "tent reparatieset" },
@@ -150,7 +150,7 @@ export const SHOP: ShopCategory[] = [
         intro: "Zo wordt de camping voor de kinderen het mooiste avontuur.",
         items: [
           { name: "Kindercampingstoel", why: "Een eigen stoeltje bij het kampvuur.", q: "kinder campingstoel" },
-          { name: "Zaklamp voor kinderen", why: "Zelf in het donker naar de tent of het toilet.", q: "+zaklamp kinderen !militair !tactisch" },
+          { name: "Zaklamp voor kinderen", why: "Zelf in het donker naar de tent of het toilet.", q: "+zaklamp kinderen !militair !tactisch !walkie" },
           { name: "Kinderslaapzak", why: "Past beter dan een grote slaapzak, dus lekker warm.", q: "kinderslaapzak" },
           { name: "Buitenspeelgoed", why: "Frisbee, badminton of jeu de boules: urenlang spelen op het veld.", q: "buitenspeelgoed set" },
         ],
