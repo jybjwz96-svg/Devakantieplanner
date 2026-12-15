@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { CategoryCard, IdeaCard } from "@/components/ShopBits";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
+import { topProducts } from "@/lib/bolCatalog";
 import { IMAGES } from "@/lib/images";
 import { SHOP, shopBySlug } from "@/lib/shop";
 import { tripTypeBySlug } from "@/lib/trips";
@@ -11,6 +12,8 @@ import { tripTypeBySlug } from "@/lib/trips";
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+/** Productfoto's van bol één keer per dag vernieuwen. */
+export const revalidate = 86400;
 export function generateStaticParams() {
   return SHOP.map((c) => ({ slug: c.slug }));
 }
@@ -25,6 +28,7 @@ export default async function Category({ params }: Props) {
   const c = shopBySlug((await params).slug);
   if (!c) notFound();
   const others = SHOP.filter((x) => x.slug !== c.slug).slice(0, 2);
+  const products = await topProducts(c.sections.flatMap((s) => s.items.map((i) => i.q)));
   return (
     <>
       <section className="relative isolate overflow-hidden">
@@ -57,7 +61,7 @@ export default async function Category({ params }: Props) {
           </div>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {s.items.map((item, i) => (
-              <IdeaCard key={item.name} item={item} n={i + 1} />
+              <IdeaCard key={item.name} item={item} n={i + 1} product={products.get(item.q)} />
             ))}
           </ul>
         </section>

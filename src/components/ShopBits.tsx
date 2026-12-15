@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { amazonLink, bolLink } from "@/lib/affiliate";
+import { amazonLink, bolLink, bolProductLink } from "@/lib/affiliate";
+import type { BolProduct } from "@/lib/bolCatalog";
 import { IMAGES } from "@/lib/images";
 import type { ShopCategory, ShopItem } from "@/lib/shop";
 
 /** Eén productidee: rustig gepresenteerd, met een subtiele link naar bol en Amazon. */
-export function IdeaCard({ item, n }: { item: ShopItem; n: number }) {
+export function IdeaCard({ item, n, product }: { item: ShopItem; n: number; product?: BolProduct }) {
+  if (product) return <ProductCard item={item} n={n} product={product} />;
   return (
     <li className="group relative flex flex-col rounded-[var(--radius-card)] border border-sand-200/80 bg-white p-4 transition duration-300 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-[var(--shadow-soft)] sm:p-5">
       <div className="flex items-baseline gap-3">
@@ -21,6 +23,44 @@ export function IdeaCard({ item, n }: { item: ShopItem; n: number }) {
         <a href={amazonLink(item.q)} target="_blank" rel="sponsored noopener noreferrer" className="text-ink-muted transition hover:text-ink">
           Amazon
         </a>
+      </div>
+    </li>
+  );
+}
+
+/** Idee met een echt product van bol: productfoto, titel en beoordeling (geen prijs: die verandert te vaak). */
+function ProductCard({ item, n, product }: { item: ShopItem; n: number; product: BolProduct }) {
+  const href = bolProductLink(product.url);
+  return (
+    <li className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-sand-200/80 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-[var(--shadow-soft)]">
+      <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="relative block bg-white p-6" tabIndex={-1} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={product.image!} alt="" loading="lazy" decoding="async" className="mx-auto aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-[1.04]" />
+        <span className="absolute left-4 top-4 font-display text-2xl font-semibold leading-none text-sand-300">{String(n).padStart(2, "0")}</span>
+        {item.label && <span className="absolute right-4 top-4 rounded-full bg-sea-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-sea-dark">{item.label}</span>}
+      </a>
+      <div className="flex flex-1 flex-col border-t border-sand-100 p-5">
+        <h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.why}</p>
+        <p className="mt-3 line-clamp-2 flex-1 text-xs text-ink-muted">
+          Bijvoorbeeld: {product.title}
+          {product.rating !== null && (
+            <span className="ml-1 whitespace-nowrap font-medium text-ink-soft" aria-label={`${product.rating} van 5 sterren bij bol`}>
+              · ★ {product.rating.toLocaleString("nl-NL")}
+            </span>
+          )}
+        </p>
+        <div className="mt-4 flex items-center gap-4 text-sm">
+          <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="font-semibold text-sea transition hover:text-sea-dark">
+            Bekijk product <span aria-hidden>→</span>
+          </a>
+          <a href={bolLink(item.q)} target="_blank" rel="sponsored noopener noreferrer" className="text-ink-muted transition hover:text-ink">
+            Meer bij bol
+          </a>
+          <a href={amazonLink(item.q)} target="_blank" rel="sponsored noopener noreferrer" className="text-ink-muted transition hover:text-ink">
+            Amazon
+          </a>
+        </div>
       </div>
     </li>
   );

@@ -19,3 +19,9 @@ export function bolLink(q: string): string {
 export function amazonLink(q: string): string {
   return `https://www.amazon.nl/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMAZON_PARTNER_TAG)}`;
 }
+
+/** Partnerlink naar een specifiek bol-product. */
+export function bolProductLink(productUrl: string): string {
+  if (productUrl.startsWith("https://partner.bol.com/")) return productUrl;
+  return `https://partner.bol.com/click/click?p=2&t=url&s=${BOL_SITE_ID}&f=TXL&url=${encodeURIComponent(productUrl)}&name=DeVakantieplanners`;
+}
