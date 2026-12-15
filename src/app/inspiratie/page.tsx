@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ForYourTrip } from "@/components/ForYourTrip";
 import { IconArrow } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
+import { WarmPlaces } from "@/components/WarmPlaces";
 import { IMAGES, typeImage } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
 import { TRIPS } from "@/lib/trips";
@@ -41,6 +42,8 @@ export default function Inspiratie() {
           ))}
         </ul>
       </section>
+
+      <WarmPlaces className="pt-14" />
 
       <section className="container-page pt-16">
         <div className="flex flex-wrap items-end justify-between gap-3">

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // Bestemming omzetten naar coördinaten via OpenStreetMap Nominatim.
 // Volgens hun gebruiksregels: herkenbare User-Agent, weinig verzoeken (eenmalig per bestemming, en gecachet),
 // en naamsvermelding van OpenStreetMap op de site.
-const UA = "DeVakantieplanners/1.0 (+https://devakantieplanner.nl)";
+const UA = "DeVakantieplanner/1.0 (+https://devakantieplanner.nl)";
 
 export const revalidate = 86400;
 

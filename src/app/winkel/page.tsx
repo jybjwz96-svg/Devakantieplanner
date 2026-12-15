@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { ForYourTrip } from "@/components/ForYourTrip";
 import { CategoryCard } from "@/components/ShopBits";
+import { SearchBox } from "@/components/ShopSearch";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { IMAGES } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
@@ -23,7 +24,8 @@ export default function Winkel() {
         <div className="container-page py-12 text-white sm:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun-bright">Vakantiewinkel</p>
           <h1 className="mt-3 max-w-2xl text-4xl font-semibold leading-tight sm:text-6xl">Handige spullen voor een zorgeloze vakantie</h1>
-          <p className="mt-4 max-w-xl text-lg text-white/90">Geen eindeloze webshop, maar lijstjes met spullen die het verschil maken. Gekozen met de paklijsten van onze planner in gedachten.</p>
+          <p className="mt-3 max-w-xl text-lg text-white/90">Lijstjes met spullen die het verschil maken. Of zoek zelf wat je nodig hebt.</p>
+          <SearchBox className="mt-6 max-w-xl" />
         </div>
       </section>
 
