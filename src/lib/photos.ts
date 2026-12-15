@@ -7,7 +7,12 @@ const MAX = 1600;
 
 /** Foto verkleinen op het apparaat zelf (snel uploaden, weinig opslag) en als JPEG teruggeven. */
 async function shrink(file: File): Promise<{ blob: Blob; w: number; h: number }> {
-  const bitmap = await createImageBitmap(file);
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("Deze foto kan niet worden geopend. Probeer een JPG of PNG.");
+  }
   const scale = Math.min(1, MAX / Math.max(bitmap.width, bitmap.height));
   const w = Math.round(bitmap.width * scale);
   const h = Math.round(bitmap.height * scale);
