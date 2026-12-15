@@ -84,7 +84,7 @@ export const SHOP: ShopCategory[] = [
         title: "7 handige spullen voor jouw volgende kampeervakantie",
         intro: "Klein in de auto, groot verschil op de camping.",
         items: [
-          { name: "Oplaadbare campinglamp", why: "Licht in de tent en op tafel, vaak ook bruikbaar als powerbank.", label: "Favoriet", q: "campinglamp oplaadbaar !hoofdlamp" },
+          { name: "Oplaadbare campinglamp", why: "Licht in de tent en op tafel, vaak ook bruikbaar als powerbank.", label: "Favoriet", q: "lantaarn camping oplaadbaar !hoofdlamp !zaklamp !ventilator" },
           { name: "Zelfopblazend matje", why: "Veel beter slapen dan op een dun matje, zonder pomp.", q: "zelfopblazende matras" },
           { name: "Opvouwbare afwasteil", why: "Neemt bijna geen ruimte in en is handig voor de afwas en de was.", q: "opvouwbare afwasteil" },
           { name: "Kabelhaspel met CEE-stekker", why: "Op de meeste Europese campings nodig voor stroom bij je plek.", q: "cee kabelhaspel camping" },
@@ -112,7 +112,7 @@ export const SHOP: ShopCategory[] = [
         title: "Koken op de camping",
         intro: "Lekker eten bij de tent, zonder gedoe.",
         items: [
-          { name: "Tweepits kooktoestel", why: "Pasta en saus tegelijk: koken zoals thuis.", q: "kooktoestel 2 pits camping" },
+          { name: "Campingkooktoestel", why: "Warm eten bij de tent. Met twee pitten maak je pasta en saus tegelijk.", q: "kooktoestel camping" },
           { name: "Elektrische koelbox (12V en 230V)", why: "In de auto én op de camping koud, zonder koelelementen te wisselen.", label: "Slim", q: "elektrische koelbox 12v 230v" },
           { name: "Stapelbare pannenset", why: "Alles past in elkaar en neemt weinig ruimte in.", q: "pannenset camping" },
           { name: "Opvouwbare campingtafel", why: "Stevig genoeg om op te koken en te eten, plat mee te nemen.", q: "campingtafel opvouwbaar" },
