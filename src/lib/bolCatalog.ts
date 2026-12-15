@@ -238,7 +238,8 @@ export async function topProducts(queries: string[]): Promise<Map<string, BolPro
         // Best passend en goed beoordeeld eerst; daaruit de voordeligste van de top 3 (geen losse onderdelen).
         const list = await bestBolProducts(q);
         // Niet twee keer hetzelfde product op één pagina.
-        const pick = pickValue(list.filter((p) => p.image && !used.has(p.url)));
+        const { max } = splitExclusions(q);
+        const pick = pickValue(list.filter((p) => p.image && !used.has(p.url) && (max === null || (p.price !== null && p.price <= max))));
         if (pick) {
           used.add(pick.url);
           out.set(q, pick);
