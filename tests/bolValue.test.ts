@@ -29,3 +29,10 @@ describe("korte titels", () => {
     expect(shortTitle("Camping lamp | Tent hang lamp |Oplaadbare LED")).toBe("Camping lamp Tent hang lamp");
   });
 });
+
+import { isAccessory as isAcc2 } from "../src/lib/bolMatch";
+import { test as t2, expect as e2 } from "vitest";
+t2("stoelhoes telt als accessoire bij campingstoel", () => {
+  e2(isAcc2("Velvet Office Chair Slipcover XL - Stoelhoes", "campingstoel hoge rugleuning")).toBe(true);
+  e2(isAcc2("Eurotrail Campingstoel hoge rug", "campingstoel hoge rugleuning")).toBe(false);
+});

@@ -110,7 +110,7 @@ export const missesMust = (title: string, must: string[]) => must.some((w) => ma
  * Losse onderdelen en accessoires ("handdoekclips" bij "strandlaken", "uittrekker" bij "haringen").
  * Alleen als de zoekterm er zelf niet om vraagt.
  */
-const ACCESSORY = /\b(clips?|knijpers?|houders?|hoes|hoesje|opstap|bevestigingsset|bevestiging|reserveonderdeel|vervangings\w*|onderdelen|uittrekker|hamer|ophangset|stickers?|sleutelhanger|adapter|verloopstuk|patches|reparatieset)\b/;
+const ACCESSORY = /\b(clips?|knijpers?|houders?|hoes|hoesje|hoezen|stoelhoes|slipcover|opstap|bevestigingsset|bevestiging|reserveonderdeel|vervangings\w*|onderdelen|uittrekker|hamer|ophangset|stickers?|sleutelhanger|adapter|verloopstuk|patches|reparatieset)\b/;
 export function isAccessory(title: string, query: string): boolean {
   const m = plain(title).match(ACCESSORY);
   return !!m && !plain(query).includes(m[1].slice(0, 5));
