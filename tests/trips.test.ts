@@ -89,3 +89,22 @@ describe("weertips", () => {
     expect(weatherTips([])).toEqual([]);
   });
 });
+
+import { IMAGES, typeImage } from "@/lib/images";
+import { SHOP } from "@/lib/shop";
+describe("vakantiewinkel en foto's", () => {
+  it("heeft unieke categorieën en lijstjes, met bestaande foto's en types", () => {
+    const slugs = SHOP.map((c) => c.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const ids = SHOP.flatMap((c) => c.sections.map((s) => s.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const c of SHOP) {
+      expect(IMAGES[c.image]).toBeTruthy();
+      for (const t of c.types) expect(tripTypeBySlug(t)).toBeTruthy();
+      for (const s of c.sections) for (const i of s.items) expect(i.q.length).toBeGreaterThan(2);
+    }
+  });
+  it("heeft voor elk vakantietype een eigen foto", () => {
+    for (const t of TRIPS) expect(typeImage(t.slug)).not.toBe(IMAGES.hero);
+  });
+});

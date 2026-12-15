@@ -59,21 +59,21 @@ export default function Home() {
 
       {/* Vakantietypes */}
       <section id="types" className="scroll-mt-20 pt-20">
-        <div className="container-page max-w-2xl sm:max-w-none">
+        <div className="container-page">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun">Kies jouw vakantietype</p>
           <h2 className="mt-2 text-4xl font-semibold leading-tight sm:text-5xl">Waar gaat de reis naartoe?</h2>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">Elk type krijgt een eigen slimme paklijst, planning en tips. Alles kun je daarna zelf aanpassen.</p>
         </div>
-        <div className="no-scrollbar mx-auto mt-10 flex max-w-[72rem] snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5">
+        <div className="no-scrollbar mx-auto mt-10 flex max-w-[72rem] snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5">
           {TRIPS.map((t) => (
             <Link key={t.slug} href={`/nieuw?type=${t.slug}`} className="group relative block w-[78%] shrink-0 snap-center overflow-hidden rounded-[1.5rem] bg-ink shadow-[var(--shadow-soft)] sm:w-auto">
               <Photo img={typeImage(t.slug)} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 78vw" className="aspect-[3/4] w-full transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <h3 className="font-display text-2xl font-semibold leading-tight">{t.name}</h3>
-                <p className="mt-1 text-sm text-white/85">{t.short}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink transition group-hover:bg-sun group-hover:text-white">
-                  Plan deze vakantie <IconArrow />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white lg:p-4">
+                <h3 className="font-display text-2xl font-semibold leading-tight lg:text-[1.2rem]">{t.name}</h3>
+                <p className="mt-1 text-sm text-white/85 lg:text-xs">{t.short}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-ink transition group-hover:bg-sun group-hover:text-white lg:mt-3 lg:px-3 lg:py-1.5 lg:text-xs">
+                  Plannen <IconArrow className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>
@@ -221,7 +221,7 @@ function HeroPreview() {
           ))}
         </ul>
       </div>
-      <div className="absolute -bottom-16 -left-20 w-44 -rotate-6 rounded-2xl bg-white p-2 text-ink shadow-[var(--shadow-lift)]">
+      <div className="absolute -bottom-20 -right-10 w-40 rotate-6 rounded-2xl bg-white p-2 text-ink shadow-[var(--shadow-lift)]">
         <Photo img={IMAGES.strandvakantie} sizes="176px" className="aspect-[4/3] w-full rounded-xl" alt="" />
         <p className="mt-1.5 flex items-center gap-1 px-1 text-xs font-semibold">
           <IconCamera className="h-3.5 w-3.5" />
