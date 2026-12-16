@@ -156,7 +156,7 @@ export function NewTrip() {
           </summary>
           <div className="space-y-5 border-t border-sand-100 p-5 sm:p-6">
           <Field label="Naam van de vakantie">
-            <input className={btn.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={destination ? `${type.name} ${destination}` : `Onze ${type.name.toLowerCase()}`} maxLength={120} />
+            <input className={btn.input} value={name} onChange={(e) => setName(e.target.value)} placeholder={destination ? `${type.name} ${destination}` : type.name} maxLength={120} />
           </Field>
           {!datedNights && <Stepper label="Nachten" value={s.nights} min={1} max={90} onChange={(v) => set("nights", v)} hint="Of vul hierboven de data in" />}
           <Choice active={s.dog} onClick={() => set("dog", !s.dog)}>

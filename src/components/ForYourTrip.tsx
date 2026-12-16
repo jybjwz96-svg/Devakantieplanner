@@ -37,7 +37,7 @@ export function ForYourTrip({ mode }: { mode: "winkel" | "inspiratie" }) {
           </div>
         </div>
         {cats.length > 0 && (
-          <div className="no-scrollbar -mx-5 mt-5 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 [&>*]:w-[62%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+          <div className="no-scrollbar -mx-5 mt-5 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 [&>*]:w-[75%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
             {cats.map((c) => (
               <CategoryCard key={c.slug} c={c} />
             ))}

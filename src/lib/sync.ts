@@ -2,7 +2,8 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { normalizeTrip, type Trip } from "./trip";
+import { defaultName, normalizeTrip, type Trip } from "./trip";
+import { tripTypeBySlug } from "./trips";
 
 /* ---------- verbinding ---------- */
 
@@ -87,7 +88,7 @@ export function cachedTrip(id: string): { trip: Trip; version: number } | null {
 
 export function myTrips(): TripSummary[] {
   const list = readJson<TripSummary[]>(INDEX);
-  return Array.isArray(list) ? list.filter((t) => t && typeof t.id === "string").sort((a, b) => (a.start || "9").localeCompare(b.start || "9")) : [];
+  return Array.isArray(list) ? list.filter((t) => t && typeof t.id === "string").map((t) => ({ ...t, name: defaultName(t.name ?? "", tripTypeBySlug(t.type)?.name ?? t.name ?? "") })).sort((a, b) => (a.start || "9").localeCompare(b.start || "9")) : [];
 }
 
 /** De vakantie waar je nu mee bezig bent: de eerstvolgende (of lopende) reis, anders de laatst geopende. */

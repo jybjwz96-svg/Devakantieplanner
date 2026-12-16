@@ -128,12 +128,17 @@ export function defaultTravelers(s: Settings, existing: string[] = [], oldAdults
   ];
 }
 
+/** Lege of oude automatische naam ("Onze …") → de soort vakantie, bijv. "Weekendje weg". Eigen namen blijven staan. */
+export function defaultName(name: string, typeName: string): string {
+  return !name || name === `Onze ${typeName.toLowerCase()}` ? typeName : name;
+}
+
 export function createTrip(type: TripType, input: Partial<Trip> = {}): Trip {
   const settings = cleanSettings(input.settings, type.defaults);
   return {
     id: newId(),
     type: type.slug,
-    name: input.name?.trim() || `Onze ${type.name.toLowerCase()}`,
+    name: input.name?.trim() || type.name,
     destination: input.destination?.trim() ?? "",
     start: input.start ?? "",
     end: input.end ?? "",
@@ -171,7 +176,8 @@ export function normalizeTrip(raw: unknown, id: string): Trip | null {
   return {
     id,
     type: type.slug,
-    name: str(r.name, 120) || `Onze ${type.name.toLowerCase()}`,
+    // Oude standaardnaam ("Onze weekendje weg") wordt gewoon de soort vakantie
+    name: defaultName(str(r.name, 120), type.name),
     destination: str(r.destination, 120),
     start: isoDate(r.start),
     end: isoDate(r.end),
