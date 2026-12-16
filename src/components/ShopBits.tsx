@@ -71,13 +71,14 @@ export function ProductCard({ item, n, product, compact = false }: { item: ShopI
 /** Grote fotokaart voor een winkelcategorie. */
 export function CategoryCard({ c, size = "md" }: { c: ShopCategory; size?: "md" | "lg" }) {
   return (
-    <Link href={`/winkel/${c.slug}`} className="group relative block overflow-hidden rounded-[var(--radius-card)] bg-ink shadow-[var(--shadow-soft)]">
-      <Photo img={IMAGES[c.image]} sizes="(min-width: 1024px) 40vw, 90vw" className={`w-full opacity-90 transition duration-700 group-hover:scale-105 ${size === "lg" ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3]"}`} />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-        <h3 className="font-display text-2xl font-semibold">{c.title}</h3>
+    // De foto vult de kaart; lange titels maken de kaart hoger in plaats van over de rand te vallen.
+    <Link href={`/winkel/${c.slug}`} className={`group relative flex flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-ink shadow-[var(--shadow-soft)] ${size === "lg" ? "min-h-64 sm:aspect-[16/10]" : "min-h-64 sm:min-h-0 sm:aspect-[4/3]"}`}>
+      <Photo img={IMAGES[c.image]} sizes="(min-width: 1024px) 40vw, 90vw" className="absolute inset-0 h-full w-full opacity-90 transition duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+      <div className="relative p-4 pt-10 text-white sm:p-6">
+        <h3 className="font-display text-xl font-semibold leading-tight sm:text-2xl">{c.title}</h3>
         <p className="mt-1 text-sm text-white/85">{c.short}</p>
-        <p className="mt-3 text-sm font-semibold text-sun-bright transition group-hover:translate-x-1">Ontdek <span aria-hidden>→</span></p>
+        <p className="mt-2 text-sm font-semibold text-sun-bright transition group-hover:translate-x-1 sm:mt-3">Ontdek <span aria-hidden>→</span></p>
       </div>
     </Link>
   );
