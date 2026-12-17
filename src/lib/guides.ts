@@ -221,7 +221,7 @@ export const GUIDES: Guide[] = [
     ],
     shop: ["camping"],
     gear: [
-      { name: "Tarp", why: "Een droge plek buiten de tent om te koken en te zitten.", q: "+tarp camping" },
+      { name: "Tarp", why: "Een droge plek buiten de tent om te koken en te zitten.", q: "+tarp camping !scheerlijn !touw !haken !houder" },
       { name: "Regenponcho", why: "Snel aan en uit tussen tent en toiletgebouw.", q: "regenponcho" },
       { name: "Impregneerspray", why: "Houdt tentdoek en jassen langer waterdicht.", q: "+impregneerspray tent" },
       { name: "Waterdichte opbergzakken", why: "Kleding en slaapzakken blijven gegarandeerd droog.", q: "drybag set" },
@@ -489,7 +489,7 @@ export const GUIDES: Guide[] = [
     ],
     shop: ["camping"],
     gear: [
-      { name: "Tarp", why: "Een droge plek buiten de tent om te zitten en te koken.", q: "+tarp camping" },
+      { name: "Tarp", why: "Een droge plek buiten de tent om te zitten en te koken.", q: "+tarp camping !scheerlijn !touw !haken !houder" },
       { name: "Extra stalen haringen", why: "Houden ook in harde of steenachtige grond.", q: "+haringen tent staal" },
       { name: "Haringtrekker en hamer", why: "Opzetten en afbreken gaat een stuk sneller.", q: "+tenthamer haringtrekker" },
       { name: "Impregneerspray", why: "Houdt een oudere tent weer waterdicht.", q: "+impregneerspray tent" },
@@ -547,7 +547,7 @@ export const GUIDES: Guide[] = [
       { name: "Zelfopblazende slaapmat", why: "Isoleert goed en rolt klein op.", q: "+slaapmat zelfopblazend !kussen" },
       { name: "Veldbed", why: "Los van de koude grond, met ruimte eronder.", q: "veldbed camping" },
       { name: "Opblaasbaar kussen", why: "Klein mee te nemen, toch goed liggen.", q: "opblaasbaar kussen camping" },
-      { name: "Oordopjes en slaapmasker", why: "Stil en donker, ook als de camping vroeg wakker wordt.", q: "slaapmasker oordopjes set" },
+      { name: "Oordopjes en slaapmasker", why: "Stil en donker, ook als de camping vroeg wakker wordt.", q: "+slaapmasker oordopjes !nekkussen !kussen" },
     ],
   },
 ];
