@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ForYourTrip } from "@/components/ForYourTrip";
 import { IconArrow } from "@/components/Icons";
@@ -9,11 +10,12 @@ import { IMAGES, typeImage } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
 import { TRIPS } from "@/lib/trips";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Inspiratie: tips en paklijsten per soort vakantie",
   description: "Kamperen, strand, wintersport, roadtrip of stedentrip: per soort vakantie een complete paklijst, wat je wanneer regelt en handige spullen.",
-  alternates: { canonical: "/inspiratie" },
-};
+  path: "/inspiratie",
+  image: IMAGES.heroAlt,
+});
 
 export default function Inspiratie() {
   const lists = SHOP.flatMap((c) => c.sections.map((s) => ({ c, s })));

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { fetchForecast } from "@/lib/metForecast";
-import { WARM_PLACES, warmEdition, type WarmPlace } from "@/lib/warm";
+import { mainSymbol, WARM_PLACES, warmEdition, type WarmPlace } from "@/lib/warm";
 
 // Waar is het de komende week warm? Eén keer per dag (om 18:00) opnieuw berekend en daarna uit de cache.
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function GET() {
           const days = f.days.slice(1, 8); // vanaf morgen, een week
           if (days.length < 3) return null;
           const max = Math.round(days.reduce((s, d) => s + d.max, 0) / days.length);
-          const sym = days.map((d) => d.symbol).sort((a, b) => days.filter((d) => d.symbol === b).length - days.filter((d) => d.symbol === a).length)[0];
+          const sym = mainSymbol(days);
           return { name: p.name, country: p.country, max, dry: days.filter((d) => d.rain < 1).length, days: days.length, symbol: sym } satisfies WarmPlace;
         } catch {
           return null;

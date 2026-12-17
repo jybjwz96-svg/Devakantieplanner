@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy",
+  description: "Hoe De Vakantieplanner met je gegevens omgaat: geen account, geen e-mailadres, je planning is alleen te zien voor wie de link heeft.",
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

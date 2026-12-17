@@ -6,6 +6,7 @@ import { CategoryCard, IdeaCard } from "@/components/ShopBits";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { topProducts } from "@/lib/bolCatalog";
 import { IMAGES } from "@/lib/images";
+import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
 import { SHOP, shopBySlug } from "@/lib/shop";
 import { tripTypeBySlug } from "@/lib/trips";
 
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = shopBySlug((await params).slug);
   if (!c) return {};
-  return { title: `${c.title}: handige vakantiespullen`, description: c.intro, alternates: { canonical: `/winkel/${c.slug}` } };
+  return pageMeta({ title: `${c.title}: handige vakantiespullen`, description: c.intro, path: `/winkel/${c.slug}`, image: IMAGES[c.image] });
 }
 
 export default async function Category({ params }: Props) {
@@ -32,6 +33,7 @@ export default async function Category({ params }: Props) {
   const checked = new Date().toLocaleString("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([["Vakantiewinkel", "/winkel"], [c.title, `/winkel/${c.slug}`]]))} />
       <section className="relative isolate overflow-hidden">
         <Photo img={IMAGES[c.image]} priority className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/10" />

@@ -6,6 +6,8 @@ import { Scene } from "@/components/Scene";
 import { CategoryCard } from "@/components/ShopBits";
 import { guidesForType } from "@/lib/guides";
 import { shopForType } from "@/lib/shop";
+import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
+import { typeImage } from "@/lib/images";
 import { TRIPS, tripTypeBySlug, visibleCategories, visibleTimeline } from "@/lib/trips";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,11 +21,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const type = tripTypeBySlug((await params).slug);
   if (!type) return {};
-  return {
+  return pageMeta({
     title: `Paklijst ${type.name.toLowerCase()}: complete checklist en planning`,
     description: `${type.intro} Gratis, zonder account, met paklijst per persoon en samen afvinken.`,
-    alternates: { canonical: `/vakanties/${type.slug}` },
-  };
+    path: `/vakanties/${type.slug}`,
+    image: typeImage(type.slug),
+  });
 }
 
 export default async function TypePage({ params }: Props) {
@@ -34,6 +37,7 @@ export default async function TypePage({ params }: Props) {
   const s = type.defaults;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([["Inspiratie", "/inspiratie"], [`Paklijst ${type.name.toLowerCase()}`, `/vakanties/${type.slug}`]]))} />
       <LegacyImport slug={type.slug} />
       <section className="relative isolate overflow-hidden">
         <Scene type={type.slug} label={type.name} priority className="absolute inset-0 -z-10 h-full w-full" />

@@ -6,6 +6,7 @@ import { CategoryCard } from "@/components/ShopBits";
 import { GUIDES, guideBySlug } from "@/lib/guides";
 import { IMAGES, pexels } from "@/lib/images";
 import { shopBySlug } from "@/lib/shop";
+import { pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { tripTypeBySlug } from "@/lib/trips";
 
@@ -19,13 +20,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = guideBySlug((await params).slug);
   if (!g) return {};
-  const img = pexels(IMAGES[g.image].id, 1200);
-  return {
-    title: g.title,
-    description: g.description,
-    alternates: { canonical: `/gidsen/${g.slug}` },
-    openGraph: { title: g.title, description: g.description, type: "article", images: [img], modifiedTime: g.updated },
-  };
+  const meta = pageMeta({ title: g.title, description: g.description, path: `/gidsen/${g.slug}`, image: IMAGES[g.image], type: "article" });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", modifiedTime: g.updated } };
 }
 
 const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });

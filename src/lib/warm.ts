@@ -48,3 +48,16 @@ export function warmEdition(now = new Date()): { edition: string; secondsLeft: n
   prev.setUTCDate(prev.getUTCDate() - 1);
   return { edition: prev.toISOString().slice(0, 10), secondsLeft: six - secs };
 }
+
+const WET = /rain|shower|sleet|snow|thunder/;
+
+/**
+ * Het weerbeeld dat het best past bij de hele week.
+ * Een droge dag (minder dan 1 mm) telt niet als regendag, ook als er rond het middaguur een buitje voorspeld was:
+ * anders stond er een regenwolk bij "7 van 7 dagen droog".
+ */
+export function mainSymbol(days: { symbol: string; rain: number }[]): string {
+  const symbols = days.map((d) => (d.rain < 1 && WET.test(d.symbol) ? "partlycloudy" : d.symbol));
+  const count = (s: string) => symbols.filter((x) => x === s).length;
+  return [...symbols].sort((a, b) => count(b) - count(a))[0] ?? "";
+}
