@@ -4,7 +4,7 @@ import { packIds, taskIds, tripTypeBySlug } from "./trips";
 export function progressOf(trip: Trip) {
   const type = tripTypeBySlug(trip.type)!;
   const checked = new Set(trip.checked);
-  const pack = packIds(type, trip.settings, trip.custom);
+  const pack = packIds(type, trip.settings, trip.custom, trip.skipped);
   const tasks = taskIds(type, trip.settings);
   const packDone = pack.filter((id) => checked.has(id)).length;
   const tasksDone = tasks.filter((id) => checked.has(id)).length;

@@ -1,4 +1,4 @@
-import { cleanSettings, persons, tripTypeBySlug, type Settings, type TripType } from "./trips";
+import { cleanSettings, packIds, persons, tripTypeBySlug, type Settings, type TripType } from "./trips";
 
 /** Eén vakantie zoals hij in de database en op het apparaat staat. */
 export interface Trip {
@@ -13,6 +13,8 @@ export interface Trip {
   settings: Settings;
   travelers: string[];
   checked: string[];
+  /** Paklijst: categorieën ("tent") en punten ("tent:pomp") die voor deze reis niet nodig zijn. */
+  skipped: string[];
   custom: CustomItem[];
   activities: Activity[];
   budget: { target: number; items: BudgetItem[] };
@@ -72,6 +74,8 @@ export interface Doc {
 export interface CustomItem {
   id: string;
   name: string;
+  /** Categorie van de paklijst waar het onder staat; leeg = "Eigen spullen". */
+  cat?: string;
 }
 
 export interface Activity {
@@ -146,6 +150,7 @@ export function createTrip(type: TripType, input: Partial<Trip> = {}): Trip {
     settings,
     travelers: input.travelers?.length === persons(settings) ? input.travelers : defaultTravelers(settings),
     checked: input.checked ?? [],
+    skipped: [],
     custom: [],
     activities: [],
     budget: { target: 0, items: [] },
@@ -184,8 +189,9 @@ export function normalizeTrip(raw: unknown, id: string): Trip | null {
     description: str(r.description, 1000),
     settings,
     travelers: names.length === persons(settings) ? names : defaultTravelers(settings, names, Math.min(names.length, settings.adults)),
-    checked: Array.isArray(r.checked) ? r.checked.filter((x): x is string => typeof x === "string").slice(0, 3000) : [],
-    custom: arr(r.custom, (x) => (str(x.id) && str(x.name) ? { id: str(x.id, 40), name: str(x.name, 120) } : null), 200),
+    checked: migrateChecked(type, settings, Array.isArray(r.checked) ? r.checked.filter((x): x is string => typeof x === "string").slice(0, 3000) : []),
+    skipped: Array.isArray(r.skipped) ? [...new Set(r.skipped.filter((x): x is string => typeof x === "string").map((x) => x.slice(0, 80)))].slice(0, 500) : [],
+    custom: arr(r.custom, (x) => (str(x.id) && str(x.name) ? { id: str(x.id, 40), name: str(x.name, 120), ...(str(x.cat) ? { cat: str(x.cat, 40) } : {}) } : null), 200),
     activities: arr(r.activities, (x) =>
       str(x.id) && str(x.title)
         ? { id: str(x.id, 40), day: Math.round(numOr(x.day, -1)), time: str(x.time, 5), title: str(x.title, 120), description: str(x.description, 1000), cost: Math.max(0, numOr(x.cost)), photoId: str(x.photoId, 40) }
@@ -228,6 +234,36 @@ export function normalizeTrip(raw: unknown, id: string): Trip | null {
     place: normalizePlace(r.place),
     created: numOr(r.created, Date.now()),
   };
+}
+
+/**
+ * Punten die vroeger per persoon waren en nu één gezamenlijk punt zijn (bv. paspoorten):
+ * had iedereen het afgevinkt, dan staat het gezamenlijke punt ook aan. Er gaat niets verloren.
+ */
+/** Punten die naar een andere categorie zijn verhuisd of samengevoegd: [oud, nieuw]. */
+const MOVED: [string, string][] = [
+  ["handbagage:kofferlabel", "koffer:kofferlabel"],
+  ["handbagage:kofferweegschaal", "koffer:kofferweegschaal"],
+  ["apotheek:zonnebrand", "strand:strandzonnebrand"],
+  ["verblijf:spelletjes", "weekend:spel"],
+  ["keuken:koelbox", "onderweg:koelbox"],
+];
+
+function migrateChecked(type: TripType, s: Settings, checked: string[]): string[] {
+  const moved = MOVED.filter(([from]) => checked.includes(from));
+  if (!moved.length && !checked.some((k) => k.includes("@"))) return checked;
+  const set = new Set(checked);
+  const valid = new Set(packIds(type, s));
+  for (const [from, to] of moved) if (!valid.has(from) && valid.has(to)) set.add(to);
+  const n = persons(s);
+  for (const k of checked) {
+    const at = k.indexOf("@");
+    if (at < 0) continue;
+    const base = k.slice(0, at);
+    if (set.has(base) || !valid.has(base)) continue;
+    if (Array.from({ length: n }, (_, i) => `${base}@${i}`).every((x) => set.has(x))) set.add(base);
+  }
+  return set.size === checked.length ? checked : [...set];
 }
 
 function normalizePlace(v: unknown): Place | null {
