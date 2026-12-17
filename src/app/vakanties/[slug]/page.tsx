@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const type = tripTypeBySlug((await params).slug);
   if (!type) return {};
   return pageMeta({
-    title: `Paklijst ${type.name.toLowerCase()}: complete checklist en planning`,
+    title: `Paklijst ${type.slug === "kamperen" ? "kamperen" : type.name.toLowerCase()}: complete checklist en planning`,
     description: `${type.intro} Gratis, zonder account, met paklijst per persoon en samen afvinken.`,
     path: `/vakanties/${type.slug}`,
     image: typeImage(type.slug),

@@ -57,14 +57,14 @@ export default function Inspiratie() {
             Alle bestemmingen <IconArrow />
           </Link>
         </div>
-        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8">
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-9 lg:overflow-visible lg:px-0">
           {DESTINATIONS.map((d) => (
-            <li key={d.slug} className="w-[42%] shrink-0 snap-start sm:w-auto">
+            <li key={d.slug} className="w-[42%] shrink-0 snap-start sm:w-[28%] lg:w-auto">
               <Link href={`/bestemmingen/${d.slug}`} className="group relative block overflow-hidden rounded-[1.25rem] bg-ink shadow-[var(--shadow-soft)]">
-                <Photo img={d.image} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 42vw" className="aspect-[4/5] w-full transition duration-700 group-hover:scale-105" alt="" />
+                <Photo img={d.image} sizes="(min-width: 1024px) 12vw, (min-width: 640px) 30vw, 42vw" className="aspect-[4/5] w-full lg:aspect-[3/4] transition duration-700 group-hover:scale-105" alt="" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
-                  <h3 className="font-display text-lg font-semibold leading-tight">{d.name}</h3>
+                  <h3 className="font-display text-lg font-semibold leading-tight lg:text-base">{d.name}</h3>
                   <p className="mt-0.5 text-xs text-white/85">{travelHint(d, false)}</p>
                 </div>
               </Link>

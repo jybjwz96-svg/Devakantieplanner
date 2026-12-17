@@ -1,4 +1,5 @@
 import type { ImageKey } from "./images";
+import type { ShopItem } from "./shop";
 
 /**
  * Gidsen: uitgebreide, praktische artikelen. Bedoeld om echt te helpen (en daardoor goed gevonden te worden).
@@ -26,6 +27,8 @@ export interface Guide {
   faq: { q: string; a: string }[];
   /** Winkelcategorieën die erbij passen */
   shop: string[];
+  /** Spullen uit deze gids, met echte producten van bol (zelfde zoektaal als de winkel) */
+  gear?: ShopItem[];
 }
 
 export const GUIDES: Guide[] = [
@@ -97,6 +100,12 @@ export const GUIDES: Guide[] = [
       { q: "Heb ik stroom nodig op de camping?", a: "Niet per se, maar het is wel makkelijk voor telefoons, een elektrische koelbox en licht. Kies je voor stroom, neem dan een kabelhaspel met CEE-stekker mee en rol die helemaal af." },
     ],
     shop: ["camping", "onderweg"],
+    gear: [
+      { name: "Opblaasbaar slaapmatje", why: "Isolatie van onderen is het geheim van een warme nacht.", q: "+slaapmat zelfopblazend !kussen" },
+      { name: "Campinglamp", why: "Licht in de tent en aan tafel, oplaadbaar.", q: "lantaarn camping oplaadbaar !hoofdlamp !zaklamp !ventilator" },
+      { name: "Inklapbare campingstoel", why: "Lekker zitten bij de tent, en plat mee te nemen.", q: "+campingstoel opvouwbaar armleuning !hoes !kinder !kruk !rugsteun !bamboe !ligstoel !tafel €60" },
+      { name: "Extra haringen", why: "De meegeleverde haringen buigen vaak in harde grond.", q: "+haringen tent staal" },
+    ],
   },
   {
     slug: "kamperen-met-kinderen",
@@ -153,6 +162,12 @@ export const GUIDES: Guide[] = [
       { q: "Hoe houd ik de tent 's nachts warm genoeg voor kinderen?", a: "Zorg vooral voor isolatie van onderen (matje of veldbed), een passende kinderslaapzak en een extra laag kleding. Een muts voor de nacht helpt op koude avonden." },
     ],
     shop: ["kinderen", "camping"],
+    gear: [
+      { name: "Kinderslaapzak", why: "Past beter dan een grote en blijft daardoor warmer.", q: "kinderslaapzak camping" },
+      { name: "Hoofdlampje voor kinderen", why: "Zelf naar de wc in het donker geeft zelfvertrouwen.", q: "hoofdlamp kinderen" },
+      { name: "Kinderkampeerstoeltje", why: "Een eigen stoel aan tafel en bij het kampvuur.", q: "campingstoel kinderen" },
+      { name: "Reisspelletjes", why: "Voor regenmiddagen in de tent of onder de luifel.", q: "magnetisch reisspel" },
+    ],
   },
   {
     slug: "kamperen-in-de-regen",
@@ -205,6 +220,12 @@ export const GUIDES: Guide[] = [
       { q: "Hoe droog krijg ik natte kleding op de camping?", a: "Onder een luifel of tarp met wat wind erlangs, op een droogrek. Veel campings hebben ook een droger in het washuis." },
     ],
     shop: ["camping"],
+    gear: [
+      { name: "Tarp", why: "Een droge plek buiten de tent om te koken en te zitten.", q: "+tarp camping" },
+      { name: "Regenponcho", why: "Snel aan en uit tussen tent en toiletgebouw.", q: "regenponcho" },
+      { name: "Impregneerspray", why: "Houdt tentdoek en jassen langer waterdicht.", q: "+impregneerspray tent" },
+      { name: "Waterdichte opbergzakken", why: "Kleding en slaapzakken blijven gegarandeerd droog.", q: "drybag set" },
+    ],
   },
   {
     slug: "stroom-op-de-camping",
@@ -256,6 +277,11 @@ export const GUIDES: Guide[] = [
       { q: "Waarom moet ik de kabelhaspel helemaal afrollen?", a: "Een opgerolde kabel kan zijn warmte niet kwijt. Bij een hoger verbruik kan hij daardoor te heet worden." },
     ],
     shop: ["camping"],
+    gear: [
+      { name: "CEE-verloopkabel", why: "Van de blauwe stroompaal naar een gewone stekker.", q: "+cee +verloopkabel !haspel €40" },
+      { name: "Spatwaterdichte stekkerdoos", why: "Veilig aansluiten buiten en in de voortent.", q: "+stekkerdoos buiten spatwaterdicht" },
+      { name: "Powerbank met zonnepaneel", why: "Telefoon opladen als er geen stroom is.", q: "powerbank zonnepaneel" },
+    ],
   },
   {
     slug: "koelbox-op-de-camping",
@@ -300,6 +326,11 @@ export const GUIDES: Guide[] = [
       { q: "Kan een elektrische koelbox de hele nacht aan de auto-accu?", a: "Liever niet: je accu kan leeglopen. Veel koelboxen hebben een accubewaking. Op de camping sluit je hem beter aan op 230 volt." },
     ],
     shop: ["onderweg", "camping"],
+    gear: [
+      { name: "Elektrische koelbox", why: "Koelt in de auto en op de camping.", q: "elektrische koelbox 12v 230v" },
+      { name: "Koelelementen", why: "Langer koud, ook zonder stroom.", q: "koelelementen koelbox" },
+      { name: "Koeltas", why: "Voor de dagboodschappen en uitstapjes.", q: "+koeltas !diabetes !insuline !moedermelk !medicijn" },
+    ],
   },
   {
     slug: "lange-autorit-met-kinderen",
@@ -400,6 +431,124 @@ export const GUIDES: Guide[] = [
       { q: "Moet ik een helm dragen bij het skiën?", a: "Voor kinderen is het in sommige landen verplicht, en voor iedereen sterk aan te raden." },
     ],
     shop: ["comfort", "onderweg"],
+  },
+  {
+    slug: "tent-kiezen",
+    title: "Welke tent past bij jou? Zo kies je de juiste tent",
+    description: "Koepeltent, tunneltent, opblaasbare tent of pop-up? Zo kies je een tent die past bij jullie gezin, je auto en het weer. Met handige extra's.",
+    type: "kamperen",
+    image: "heroAlt",
+    updated: "2026-12-17",
+    minutes: 6,
+    intro:
+      "Een goede tent maakt het verschil tussen een heerlijke vakantie en een natte nacht. Er is niet één beste tent: het hangt af van met hoeveel je bent, hoe vaak je kampeert en hoeveel ruimte je in de auto hebt.",
+    sections: [
+      {
+        h: "De vier soorten tenten",
+        list: [
+          "Koepeltent: licht, stevig en snel opgezet. Fijn voor stellen en korte trips, maar weinig sta-hoogte.",
+          "Tunneltent: veel ruimte per kilo, vaak met aparte slaapcabines en een woonruimte. De favoriet van gezinnen. Moet goed worden afgespannen.",
+          "Opblaasbare tent: in plaats van stokken zitten er luchtbuizen in. In een paar minuten opgezet, wel zwaarder en duurder.",
+          "Pop-up tent: staat in seconden, maar is vaak minder stevig in wind en regen. Prima voor een festival of een zonnig weekend.",
+        ],
+      },
+      {
+        h: "Hoe groot moet je tent zijn?",
+        p: [
+          "Fabrikanten rekenen krap: een '4-persoons' tent is meestal precies vier slaapmatjes naast elkaar. Voor een week of langer is één maat groter veel prettiger, zeker met kinderen en bagage.",
+          "Kijk ook naar de woonruimte. Bij regen zit je daar met z'n allen: een ruimte waarin je kunt staan en een tafel kwijt kunt, is dan goud waard.",
+        ],
+      },
+      {
+        h: "Waterdicht: let op de waterkolom",
+        p: [
+          "De waterkolom (in millimeters) zegt hoe waterdicht het doek is. Voor zomerse campings in Europa is 2000 tot 3000 mm voor het buitendoek een goede basis. Voor de grondzeil is een hogere waarde fijn, omdat je erop loopt en ligt.",
+          "Getapete naden en een buitentent die tot op de grond komt, zijn minstens zo belangrijk als het getal zelf.",
+        ],
+      },
+      {
+        h: "Slimme extra's",
+        list: [
+          "Donkere slaapcabines: kinderen slapen langer als het licht buiten blijft.",
+          "Een luifel of tarp: extra droge ruimte om te koken en te zitten.",
+          "Ventilatieluiken: minder condens, minder natte slaapzakken.",
+          "Een footprint (extra grondzeil): beschermt de bodem en houdt hem schoner.",
+        ],
+      },
+      {
+        h: "Oefen thuis een keer",
+        p: [
+          "Zet een nieuwe tent eerst in de tuin of het park op. Je ziet dan of alles compleet is en weet op de camping precies wat je moet doen, ook als het regent of al donker is.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Welke tent is het makkelijkst op te zetten?", a: "Een pop-up tent of een opblaasbare tent. Een pop-up staat het snelst, een opblaasbare tent is steviger en heeft meer ruimte." },
+      { q: "Hoe groot moet een tent voor een gezin van vier zijn?", a: "Voor een vakantie van een week of langer kies je liefst een 5- of 6-persoons tent met twee slaapcabines en een woonruimte waarin je kunt staan." },
+      { q: "Hoe voorkom ik condens in mijn tent?", a: "Zet de ventilatieluiken open, ook als het koud is, kook niet binnen en hang natte kleding buiten de slaapruimte." },
+    ],
+    shop: ["camping"],
+    gear: [
+      { name: "Tarp", why: "Een droge plek buiten de tent om te zitten en te koken.", q: "+tarp camping" },
+      { name: "Extra stalen haringen", why: "Houden ook in harde of steenachtige grond.", q: "+haringen tent staal" },
+      { name: "Haringtrekker en hamer", why: "Opzetten en afbreken gaat een stuk sneller.", q: "+tenthamer haringtrekker" },
+      { name: "Impregneerspray", why: "Houdt een oudere tent weer waterdicht.", q: "+impregneerspray tent" },
+    ],
+  },
+  {
+    slug: "goed-slapen-op-de-camping",
+    title: "Goed slapen op de camping: matje, luchtbed of veldbed?",
+    description: "Slecht geslapen in de tent? Zo kies je tussen slaapmat, luchtbed en veldbed, welke slaapzak warm genoeg is en hoe je stil en donker slaapt.",
+    type: "kamperen",
+    image: "camping",
+    updated: "2026-12-17",
+    minutes: 5,
+    intro:
+      "Wie goed slaapt, heeft een betere vakantie. Op de camping draait dat om drie dingen: isolatie van onderen, een passende slaapzak en zo min mogelijk licht en geluid.",
+    sections: [
+      {
+        h: "Slaapmat, luchtbed of veldbed?",
+        list: [
+          "Zelfopblazende slaapmat: isoleert goed, licht en compact. De beste keuze voor de meeste kampeerders.",
+          "Luchtbed: lekker hoog en zacht, maar de lucht erin koelt 's nachts af. Leg er altijd een deken of dun matje op.",
+          "Veldbed: je ligt los van de koude grond en hebt ruimte onder je bed voor spullen. Neemt wel meer plek in de auto in.",
+        ],
+      },
+      {
+        h: "De kou komt van onderen",
+        p: [
+          "De meeste mensen hebben het in de tent koud door de grond, niet door de lucht. Een dikkere of beter isolerende mat helpt dan meer dan een warmere slaapzak. Een fleece deken onder je slaapzak is een goedkope oplossing.",
+        ],
+      },
+      {
+        h: "Welke slaapzak is warm genoeg?",
+        p: [
+          "Op een slaapzak staan meestal drie temperaturen. Kijk naar de 'comfort'-temperatuur: daarbij slaap je prettig. De 'limiet' is de grens waarbij je het nog net volhoudt.",
+          "Voor een zomer in Zuid-Europa is een comforttemperatuur rond 10 tot 15 graden genoeg. In de bergen of in het voor- en najaar kies je een warmere.",
+        ],
+      },
+      {
+        h: "Stil en donker",
+        list: [
+          "Oordopjes tegen buren, vogels en regen op het tentdoek.",
+          "Een slaapmasker, want het wordt in de zomer vroeg licht.",
+          "Je eigen kussen, of een opblaasbaar reiskussen als er geen ruimte is.",
+          "Ga niet met natte kleren of haren je slaapzak in: vocht maakt koud.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Waarom heb ik het 's nachts koud in mijn tent?", a: "Meestal door te weinig isolatie van onderen. Een luchtbed of dunne mat laat de kou van de grond door. Leg een isolerende mat of fleece deken onder je slaapzak." },
+      { q: "Is een luchtbed goed om op te kamperen?", a: "Het ligt zacht, maar koelt 's nachts af. Met een deken of dun matje erop slaap je veel warmer." },
+      { q: "Welke slaapzak heb ik nodig voor de zomer?", a: "Voor zomerse campings in Zuid-Europa is een slaapzak met een comforttemperatuur van ongeveer 10 tot 15 graden genoeg." },
+    ],
+    shop: ["camping", "comfort"],
+    gear: [
+      { name: "Zelfopblazende slaapmat", why: "Isoleert goed en rolt klein op.", q: "+slaapmat zelfopblazend !kussen" },
+      { name: "Veldbed", why: "Los van de koude grond, met ruimte eronder.", q: "veldbed camping" },
+      { name: "Opblaasbaar kussen", why: "Klein mee te nemen, toch goed liggen.", q: "opblaasbaar kussen camping" },
+      { name: "Oordopjes en slaapmasker", why: "Stil en donker, ook als de camping vroeg wakker wordt.", q: "slaapmasker oordopjes set" },
+    ],
   },
 ];
 

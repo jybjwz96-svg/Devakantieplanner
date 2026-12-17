@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
-import { CategoryCard } from "@/components/ShopBits";
+import { CategoryCard, IdeaCard } from "@/components/ShopBits";
+import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
+import { topProducts } from "@/lib/bolCatalog";
 import { GUIDES, guideBySlug } from "@/lib/guides";
 import { IMAGES, pexels } from "@/lib/images";
 import { shopBySlug } from "@/lib/shop";
@@ -13,6 +15,8 @@ import { tripTypeBySlug } from "@/lib/trips";
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+/** Producten en prijzen van bol elk uur vernieuwen. */
+export const revalidate = 3600;
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
 }
@@ -33,6 +37,7 @@ export default async function GuidePage({ params }: Props) {
   const shops = g.shop.map(shopBySlug).filter((c) => c !== null && c !== undefined);
   const more = GUIDES.filter((x) => x.slug !== g.slug).sort((a, b) => Number(b.type === g.type) - Number(a.type === g.type)).slice(0, 3);
   const url = `${SITE_URL}/gidsen/${g.slug}`;
+  const products = g.gear?.length ? await topProducts(g.gear.map((i) => i.q)) : new Map();
 
   // Gestructureerde gegevens: Google begrijpt dan dat dit een artikel is, met veelgestelde vragen en een kruimelpad.
   const jsonLd = [
@@ -151,15 +156,40 @@ export default async function GuidePage({ params }: Props) {
         </section>
       </div>
 
-      {shops.length > 0 && (
+      {g.gear?.length ? (
         <section className="container-page pt-14">
-          <h2 className="text-2xl font-semibold">Handige spullen</h2>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {shops.map((c) => (
-              <CategoryCard key={c!.slug} c={c!} />
+          <h2 className="text-2xl font-semibold">Handige spullen uit deze gids</h2>
+          <ul className="no-scrollbar -mx-5 mt-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&>*]:w-[78%] [&>*]:shrink-0 [&>*]:snap-center sm:[&>*]:w-auto">
+            {g.gear.map((item, i) => (
+              <IdeaCard key={item.name} item={item} n={i + 1} product={products.get(item.q)} />
             ))}
-          </div>
+          </ul>
+          {shops.length > 0 && (
+            <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-ink-muted">Meer in de winkel:</span>
+              {shops.map((c) => (
+                <Link key={c!.slug} href={`/winkel/${c!.slug}`} className="rounded-full border border-sand-200 bg-white px-3.5 py-1.5 font-semibold transition hover:border-sea hover:text-sea">
+                  {c!.title}
+                </Link>
+              ))}
+            </p>
+          )}
+          <p className="mt-4 max-w-2xl text-xs text-ink-muted">
+            {products.size > 0 && <>Prijzen en beoordelingen van bol. De actuele prijs zie je bij bol. </>}
+            {AFFILIATE_DISCLAIMER}
+          </p>
         </section>
+      ) : (
+        shops.length > 0 && (
+          <section className="container-page pt-14">
+            <h2 className="text-2xl font-semibold">Handige spullen</h2>
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {shops.map((c) => (
+                <CategoryCard key={c!.slug} c={c!} />
+              ))}
+            </div>
+          </section>
+        )
       )}
 
       <section className="container-page pt-14">
