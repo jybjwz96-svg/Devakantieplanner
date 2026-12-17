@@ -330,7 +330,7 @@ export const DESTINATIONS: Destination[] = [
     ],
     packing: ["Regenjas en een warme trui", "Tarp voor droge momenten buiten", "Fietsen of fietstassen", "Windscherm voor het strand"],
     gear: [
-      { name: "Tarp", why: "Droog buiten zitten als er een bui overtrekt.", q: "+tarp camping" },
+      { name: "Tarp", why: "Droog buiten zitten als er een bui overtrekt.", q: "+tarp camping !scheerlijn !touw !haken !houder" },
       { name: "Regenponcho", why: "Het weer wisselt snel, ook midden in de zomer.", q: "regenponcho" },
       { name: "Windscherm voor het strand", why: "Aan de Noordzee staat bijna altijd wind.", q: "windscherm strand" },
       { name: "Fietstas", why: "Boodschappen en picknick mee op de fiets.", q: "+fietstas dubbel" },
