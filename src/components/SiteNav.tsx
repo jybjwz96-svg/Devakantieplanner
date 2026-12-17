@@ -13,7 +13,7 @@ export const NAV = [
 export const isActive = (path: string, href: string) => {
   if (href === "/") return path === "/";
   if (href === "/mijn-vakantie") return path.startsWith("/mijn-vakantie") || path.startsWith("/v/") || path.startsWith("/account");
-  if (href === "/inspiratie") return path.startsWith("/inspiratie") || path.startsWith("/vakanties/");
+  if (href === "/inspiratie") return path.startsWith("/inspiratie") || path.startsWith("/vakanties/") || path.startsWith("/bestemmingen") || path.startsWith("/gidsen");
   return path.startsWith(href);
 };
 

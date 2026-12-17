@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LegacyImport } from "@/components/LegacyImport";
 import { Scene } from "@/components/Scene";
 import { CategoryCard } from "@/components/ShopBits";
+import { destinationsForType } from "@/lib/destinations";
 import { guidesForType } from "@/lib/guides";
 import { shopForType } from "@/lib/shop";
 import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
@@ -106,6 +107,20 @@ export default async function TypePage({ params }: Props) {
                   <CategoryCard key={c.slug} c={c} />
                 ))}
             </div>
+          </div>
+        )}
+        {destinationsForType(type.slug).length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-semibold sm:text-3xl">Populaire bestemmingen</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {destinationsForType(type.slug).map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/bestemmingen/${d.slug}`} className="inline-block rounded-full border border-sand-200 bg-white px-4 py-2 font-semibold transition hover:border-sea hover:text-sea">
+                    {type.name} {d.name} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
         {guidesForType(type.slug).length > 0 && (
