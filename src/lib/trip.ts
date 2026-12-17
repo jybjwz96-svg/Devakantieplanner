@@ -159,7 +159,7 @@ export function createTrip(type: TripType, input: Partial<Trip> = {}): Trip {
     coverPhotoId: "",
     bookings: [],
     documents: [],
-    place: null,
+    place: input.place && input.place.query === (input.destination?.trim() ?? "") ? input.place : null,
     created: Date.now(),
   };
 }

@@ -56,3 +56,26 @@ export function weatherTips(days: WeatherDay[]): { emoji: string; text: string; 
   if (minT <= 0) tips.push({ emoji: "🧤", text: "Vorst verwacht", item: "Handschoenen en muts" });
   return tips;
 }
+
+/** Normaal weer in een maand (meerjarig gemiddelde): middag- en nachttemperatuur en regen in mm per maand. */
+export interface ClimateMonth {
+  max: number;
+  min: number;
+  rain: number;
+}
+
+/** Hoe nat een maand gewoonlijk is, in gewone woorden. */
+export function rainWords(mm: number): string {
+  if (mm < 15) return "bijna altijd droog";
+  if (mm < 40) return "weinig regen";
+  if (mm < 80) return "af en toe regen";
+  if (mm < 150) return "geregeld regen";
+  return "veel regen";
+}
+
+/** "begin juli", "half juli" of "eind juli" voor een ISO-datum. */
+export function periodOf(iso: string): string {
+  const d = Number(iso.slice(8, 10));
+  const month = new Date(`${iso.slice(0, 7)}-15T12:00:00`).toLocaleDateString("nl-NL", { month: "long" });
+  return `${d <= 10 ? "begin" : d <= 20 ? "half" : "eind"} ${month}`;
+}
