@@ -3,6 +3,7 @@
 import { DateField } from "@/components/DateField";
 import { DestinationField } from "@/components/DestinationField";
 import { WeatherPreview } from "@/components/WeatherPreview";
+import { Surprise } from "@/components/Surprise";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Scene } from "@/components/Scene";
@@ -18,6 +19,7 @@ export function NewTrip() {
   const [name, setName] = useState("");
   const [destination, setDestination] = useState("");
   const [place, setPlace] = useState<Place | null>(null);
+  const [surprise, setSurprise] = useState(false);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [description, setDescription] = useState("");
@@ -34,6 +36,8 @@ export function NewTrip() {
     // Bestemming uit de link (bijv. vanuit "Waar is het warm?") alvast invullen.
     const b = params.get("bestemming");
     if (b) setDestination(b.slice(0, 120));
+    // "Verras me" vanaf de homepage: meteen een bestemming voorstellen.
+    if (params.has("verras")) setSurprise(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -113,6 +117,17 @@ export function NewTrip() {
                   }}
                 />
               </Field>
+              {!destination.trim() && (
+                <Surprise
+                  type={slug}
+                  start={start}
+                  autoStart={surprise}
+                  onPick={(label, p) => {
+                    setDestination(label);
+                    setPlace(p);
+                  }}
+                />
+              )}
             </div>
             <Field label="Vertrek">
               <DateField label="Vertrek" value={start} onChange={setStart} />
