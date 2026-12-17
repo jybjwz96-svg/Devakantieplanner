@@ -37,7 +37,8 @@ export function Budget({ trip, update, notify }: TabProps) {
     if (!label.trim()) return setError("Waar is het voor? Vul een omschrijving in.");
     if (a === null || a === 0) return setError("Vul een bedrag in, bijvoorbeeld 450 of 12,50.");
     setError("");
-    update((t) => ({ ...t, budget: { ...t.budget, items: [...t.budget.items, { id: newId(10), label: label.trim().slice(0, 120), category: cat, amount: a, paid: false }] } }));
+    const item = { id: newId(10), label: label.trim().slice(0, 120), category: cat, amount: a, paid: false };
+    update((t) => ({ ...t, budget: { ...t.budget, items: [...t.budget.items, item] } }));
     setLabel("");
     setAmount("");
     notify("Toegevoegd aan het budget");
