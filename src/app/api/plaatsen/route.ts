@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { popularMatches } from "@/lib/popularPlaces";
 
 // Suggesties tijdens het typen van een bestemming, via Photon (komoot, OpenStreetMap-data).
 // Bescheiden gebruik: de browser wacht tot je even stopt met typen, pas vanaf 2 tekens,
@@ -68,11 +69,15 @@ export async function GET(req: Request) {
     console.error("plaatsen: photon fout", e);
     features = null;
   }
-  if (!features) return NextResponse.json({ places: [], error: "Zoeken lukt nu niet" }, { status: 502 });
+  // Bekende vakantiebestemmingen met hun Nederlandse naam eerst (Kreta, Toscane, Gardameer…).
+  const popular = popularMatches(q);
+  if (!features && popular.length === 0) return NextResponse.json({ places: [], error: "Zoeken lukt nu niet" }, { status: 502 });
 
-  const seen = new Set<string>();
-  const places: PlaceSuggestion[] = [];
-  for (const f of features) {
+  const seen = new Set<string>(popular.map((p) => `${p.label}|${p.detail}`));
+  const places: PlaceSuggestion[] = [...popular];
+  // Hetzelfde gebied niet nog eens met een Engelse naam laten zien.
+  const near = (lat: number, lon: number) => popular.some((p) => Math.abs(p.lat - lat) < 0.6 && Math.abs(p.lon - lon) < 0.8);
+  for (const f of features ?? []) {
     const p = f.properties;
     const kind = kindOf(p.osm_key, p.osm_value);
     if (!kind || !p.name) continue;
@@ -84,6 +89,7 @@ export async function GET(req: Request) {
     if (seen.has(key)) continue;
     seen.add(key);
     const [lon, lat] = f.geometry.coordinates;
+    if ((kind === "regio" || kind === "natuur" || kind === "land") && near(lat, lon)) continue;
     places.push({ label, detail, kind, lat: Math.round(lat * 1e4) / 1e4, lon: Math.round(lon * 1e4) / 1e4 });
     if (places.length === 6) break;
   }
