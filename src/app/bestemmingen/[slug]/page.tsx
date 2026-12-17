@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DestinationWeather } from "@/components/DestinationWeather";
 import { Photo } from "@/components/Photo";
-import { CategoryCard } from "@/components/ShopBits";
+import { IdeaCard } from "@/components/ShopBits";
+import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
+import { topProducts } from "@/lib/bolCatalog";
 import { DESTINATIONS, destinationBySlug } from "@/lib/destinations";
 import { GUIDES } from "@/lib/guides";
 import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
@@ -14,6 +16,8 @@ import { tripTypeBySlug } from "@/lib/trips";
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+/** Producten en prijzen van bol elk uur vernieuwen. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -22,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = destinationBySlug((await params).slug);
   if (!d) return {};
-  return pageMeta({ title: `Vakantie ${d.name}: rijtijden, tips en paklijst`, description: d.description, path: `/bestemmingen/${d.slug}`, image: d.image });
+  return pageMeta({ title: `Vakantie ${d.name}: ${d.type === "vliegvakantie" ? "vliegtijden" : "rijtijden"}, tips en paklijst`, description: d.description, path: `/bestemmingen/${d.slug}`, image: d.image });
 }
 
 export default async function DestinationPage({ params }: Props) {
@@ -32,7 +36,11 @@ export default async function DestinationPage({ params }: Props) {
   const shops = d.shop.map(shopBySlug).filter((c) => c !== null);
   const types = d.types.map(tripTypeBySlug).filter((t) => t !== null && t !== undefined);
   const guides = GUIDES.filter((g) => d.types.includes(g.type)).slice(0, 3);
-  const others = DESTINATIONS.filter((x) => x.slug !== d.slug);
+  // Eerst bestemmingen die op dezelfde manier op reis gaan (auto of vliegtuig).
+  const others = DESTINATIONS.filter((x) => x.slug !== d.slug)
+    .sort((a, b) => Number(b.type === d.type) - Number(a.type === d.type))
+    .slice(0, 4);
+  const products = await topProducts(d.gear.map((g) => g.q));
 
   const ld = [
     breadcrumbs([["Bestemmingen", "/bestemmingen"], [d.name, `/bestemmingen/${d.slug}`]]),
@@ -79,15 +87,19 @@ export default async function DestinationPage({ params }: Props) {
         <div className="rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-soft)]">
           <h2 className="text-xl font-semibold">Hoe ver is het?</h2>
           <ul className="mt-3 divide-y divide-sand-100">
-            {d.drive.map((r) => (
-              <li key={r.label} className="flex items-center justify-between py-2">
-                <span>🚗 {r.label}</span>
-                <span className="font-semibold">{r.hours}</span>
+            {[...(d.type === "vliegvakantie" ? [] : d.drive.map((r) => ({ ...r, icon: "🚗" }))), ...(d.flights ?? []).map((r) => ({ ...r, icon: "✈️" })), ...(d.type === "vliegvakantie" ? d.drive.map((r) => ({ ...r, icon: "🚗" })) : [])].map((r) => (
+              <li key={r.icon + r.label} className="flex items-center justify-between gap-3 py-2">
+                <span>
+                  {r.icon} {r.label}
+                </span>
+                <span className="shrink-0 font-semibold">{r.hours}</span>
               </li>
             ))}
           </ul>
           {d.fly && <p className="mt-3 text-sm text-ink-soft">✈️ {d.fly}</p>}
-          <p className="mt-3 text-xs text-ink-muted">Rijtijden vanaf Utrecht, zonder pauzes of files.</p>
+          <p className="mt-3 text-xs text-ink-muted">
+            {[d.drive.length > 0 && "Rijtijden vanaf Utrecht, zonder pauzes of files.", d.flights?.length && "Vliegtijden vanaf Schiphol, rechtstreeks."].filter(Boolean).join(" ")}
+          </p>
         </div>
         <DestinationWeather {...d.weather} />
       </section>
@@ -193,30 +205,45 @@ export default async function DestinationPage({ params }: Props) {
         </aside>
       </div>
 
-      {shops.length > 0 && (
-        <section className="container-page mt-16">
-          <h2 className="text-2xl font-semibold sm:text-3xl">Handig voor onderweg en ter plekke</h2>
-          <div className="no-scrollbar -mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 [&>*]:w-[80%] [&>*]:shrink-0 [&>*]:snap-center md:[&>*]:w-auto">
+      <section className="container-page mt-16">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-semibold sm:text-3xl">Handig voor {d.short}</h2>
+          <p className="mt-2 text-ink-soft">Spullen die juist hier van pas komen. We kiezen per idee een voordelig, goed beoordeeld product.</p>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&>*]:w-[78%] [&>*]:shrink-0 [&>*]:snap-center sm:[&>*]:w-auto">
+          {d.gear.map((item, i) => (
+            <IdeaCard key={item.name} item={item} n={i + 1} product={products.get(item.q)} />
+          ))}
+        </ul>
+        {shops.length > 0 && (
+          <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-ink-muted">Meer in de winkel:</span>
             {shops.map((c) => (
-              <CategoryCard key={c.slug} c={c} />
+              <Link key={c.slug} href={`/winkel/${c.slug}`} className="rounded-full border border-sand-200 bg-white px-3.5 py-1.5 font-semibold transition hover:border-sea hover:text-sea">
+                {c.title}
+              </Link>
             ))}
-          </div>
-        </section>
-      )}
+          </p>
+        )}
+      </section>
 
       <section className="container-page mt-16">
         <h2 className="text-2xl font-semibold sm:text-3xl">Andere bestemmingen</h2>
-        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
           {others.map((o) => (
             <li key={o.slug} className="w-[42%] shrink-0 snap-start sm:w-auto">
               <Link href={`/bestemmingen/${o.slug}`} className="group relative block overflow-hidden rounded-2xl bg-ink">
-                <Photo img={o.image} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 42vw" className="aspect-[4/3] w-full transition duration-700 group-hover:scale-105" alt="" />
+                <Photo img={o.image} sizes="(min-width: 640px) 25vw, 42vw" className="aspect-[4/3] w-full transition duration-700 group-hover:scale-105" alt="" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
                 <span className="absolute bottom-2.5 left-3 font-display text-lg font-semibold text-white">{o.name}</span>
               </Link>
             </li>
           ))}
         </ul>
+        <p className="mt-10 max-w-2xl text-sm text-ink-muted">
+          {products.size > 0 && <>Prijzen en beoordelingen van bol. De actuele prijs zie je bij bol. </>}
+          {AFFILIATE_DISCLAIMER}
+        </p>
       </section>
     </>
   );
