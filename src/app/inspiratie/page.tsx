@@ -106,7 +106,7 @@ export default function Inspiratie() {
             <li key={s.id}>
               <Link href={`/winkel/${c.slug}#${s.id}`} className="group flex h-full gap-4 rounded-[var(--radius-card)] border border-sand-200 bg-white p-3 transition hover:border-sand-300 hover:shadow-[var(--shadow-soft)]">
                 <Photo img={IMAGES[c.image]} sizes="96px" className="h-20 w-20 shrink-0 rounded-xl" alt="" />
-                <span className="flex flex-col justify-center">
+                <span className="flex min-w-0 flex-col justify-center">
                   <span className="text-xs font-semibold uppercase tracking-wide text-sun">{c.title}</span>
                   <span className="mt-1 font-semibold leading-snug group-hover:text-sea">{s.title}</span>
                 </span>

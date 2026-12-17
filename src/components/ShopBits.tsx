@@ -13,7 +13,7 @@ export function IdeaCard({ item, n, product }: { item: ShopItem; n: number; prod
     <li className="group relative flex flex-col rounded-[var(--radius-card)] border border-sand-200/80 bg-white p-4 transition duration-300 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-[var(--shadow-soft)] sm:p-5">
       <div className="flex items-baseline gap-3">
         <span className="font-display text-2xl font-semibold leading-none text-sand-300 sm:text-3xl">{String(n).padStart(2, "0")}</span>
-        <h3 className="flex-1 text-[17px] font-semibold leading-snug sm:text-lg">{item.name}</h3>
+        <h3 className="min-w-0 flex-1 text-[17px] font-semibold leading-snug sm:text-lg">{item.name}</h3>
         {item.label && <span className="shrink-0 self-start rounded-full bg-sea-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-sea-dark">{item.label}</span>}
       </div>
       <p className="mt-1.5 flex-1 pl-10 text-sm leading-relaxed text-ink-soft sm:mt-2 sm:pl-12">{item.why}</p>
