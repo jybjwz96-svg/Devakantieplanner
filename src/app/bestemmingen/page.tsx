@@ -23,7 +23,7 @@ export default function Bestemmingen() {
       </section>
 
       <section className="container-page pt-8">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {DESTINATIONS.map((d) => (
             <li key={d.slug}>
               <Link href={`/bestemmingen/${d.slug}`} className="group relative block overflow-hidden rounded-[var(--radius-card)] bg-ink shadow-[var(--shadow-soft)]">
