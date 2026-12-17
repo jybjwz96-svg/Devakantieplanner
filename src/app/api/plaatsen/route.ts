@@ -49,7 +49,10 @@ function kindOf(key = "", value = ""): PlaceSuggestion["kind"] | null {
 async function photon(q: string, lang: string): Promise<Feature[] | null> {
   const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=12&lang=${lang}`;
   const res = await fetch(url, { headers: { "User-Agent": UA, Referer: "https://devakantieplanner.nl" }, next: { revalidate: WEEK } });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    console.error(`plaatsen: photon ${lang} ${res.status} ${(await res.text()).slice(0, 200)}`);
+    return null;
+  }
   const j = (await res.json()) as { features?: Feature[] };
   return j.features ?? [];
 }
@@ -61,7 +64,8 @@ export async function GET(req: Request) {
   try {
     // Nederlandse namen als de dienst die heeft, anders Engels (beter leesbaar dan bijvoorbeeld Grieks schrift).
     features = (await photon(q, "nl")) ?? (await photon(q, "en"));
-  } catch {
+  } catch (e) {
+    console.error("plaatsen: photon fout", e);
     features = null;
   }
   if (!features) return NextResponse.json({ places: [], error: "Zoeken lukt nu niet" }, { status: 502 });

@@ -141,7 +141,7 @@ export function WeatherCard({ trip, update }: { trip: Trip; update: Update }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-ink-soft">Dit is een gemiddelde over ruim 20 jaar, geen voorspelling. De echte verwachting voor jullie reisdagen verschijnt hier ongeveer 9 dagen voor vertrek.</p>
+          <p className="mt-2 text-xs text-ink-soft">Dit is een gemiddelde over de afgelopen 10 jaar, geen voorspelling. De echte verwachting voor jullie reisdagen verschijnt hier ongeveer 9 dagen voor vertrek.</p>
         </div>
       )}
       {before && w.data && normals.length === 0 && <p className="mt-3 text-xs text-ink-soft">De verwachting voor jullie reisdagen verschijnt ongeveer 9 dagen voor vertrek.</p>}
