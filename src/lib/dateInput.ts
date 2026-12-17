@@ -58,3 +58,25 @@ export function parseDateInput(raw: string, after?: string, today = new Date()):
 
 /** 2027-07-12 → 12-07-2027 (zo tonen we het in het invulveld) */
 export const displayDate = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso.slice(8)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : "");
+
+/**
+ * Tijdens het typen netjes opmaken naar dd-mm-jjjj, zodat je op een telefoon met alleen cijfers
+ * geen streepjes hoeft te zoeken: "15072027" wordt "15-07-2027", "1.7" wordt "1-7".
+ * Met letters erin (12 juli) laten we de tekst met rust; bij wissen ook.
+ */
+export function formatTyping(prev: string, next: string): string {
+  if (/[a-z]/i.test(next) || next.length < prev.length) return next;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(next.trim())) return next.trim();
+  const segs: string[] = [""];
+  for (const ch of next) {
+    const i = segs.length - 1;
+    if (/\d/.test(ch)) {
+      if (i < 2 && segs[i].length === 2) segs.push(ch);
+      else if (i < 2 || segs[i].length < 4) segs[i] += ch;
+    } else if (/[\s\-/.,]/.test(ch) && segs[i] && i < 2) segs.push("");
+  }
+  // Na twee cijfers voor dag of maand alvast het streepje zetten.
+  const last = segs.length - 1;
+  if (last < 2 && segs[last].length === 2) segs.push("");
+  return segs.join("-");
+}

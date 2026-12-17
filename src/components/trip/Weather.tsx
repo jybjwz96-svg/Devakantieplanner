@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
 import { fmtDate, newId, parseDate, toIso, type Trip } from "@/lib/trip";
-import { weatherEmoji, weatherText, weatherTips, type WeatherDay, type WeatherResult } from "@/lib/weather";
+import { periodOf, rainWords, weatherEmoji, weatherText, weatherTips, type WeatherDay, type WeatherResult } from "@/lib/weather";
+import { useClimate } from "@/components/WeatherPreview";
 import type { Update } from "./TripApp";
 
 /** Plaats opzoeken bij de bestemming (één keer per bestemming) en het weer ophalen. */
@@ -51,13 +52,23 @@ export function useWeather(trip: Trip, update: Update) {
   return { place, data, tripDays, error, hasDest: Boolean(dest) };
 }
 
-const Attribution = () => (
+const Attribution = ({ climate }: { climate?: boolean }) => (
   <p className="mt-3 text-[11px] text-ink-muted">
     Weer:{" "}
     <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer" className="underline">
       MET Norway
     </a>{" "}
-    (CC BY 4.0) · Plaats: ©{" "}
+    (CC BY 4.0)
+    {climate && (
+      <>
+        {" "}
+        · Klimaat:{" "}
+        <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener noreferrer" className="underline">
+          NASA POWER
+        </a>
+      </>
+    )}{" "}
+    · Plaats: ©{" "}
     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
       OpenStreetMap
     </a>
@@ -80,6 +91,10 @@ function DayRow({ d }: { d: WeatherDay }) {
 
 export function WeatherCard({ trip, update }: { trip: Trip; update: Update }) {
   const w = useWeather(trip, update);
+  const today = toIso(new Date());
+  const before = Boolean(trip.start && trip.start > (w.data?.days.at(-1)?.date ?? today));
+  // Verder weg dan de verwachting reikt: laat zien wat normaal is in die tijd van het jaar (en zeg dat eerlijk).
+  const climate = useClimate(w.place?.lat, w.place?.lon, before);
   if (!w.hasDest)
     return (
       <Card className="p-6">
@@ -88,8 +103,8 @@ export function WeatherCard({ trip, update }: { trip: Trip; update: Update }) {
       </Card>
     );
   const days = w.tripDays.length ? w.tripDays : (w.data?.days ?? []);
-  const today = toIso(new Date());
-  const before = trip.start && trip.start > (w.data?.days.at(-1)?.date ?? today);
+  const months = before ? [...new Set([trip.start.slice(0, 7), (trip.end || trip.start).slice(0, 7)])].slice(0, 2) : [];
+  const normals = climate ? months.map((m) => ({ m, c: climate[Number(m.slice(5, 7)) - 1] })).filter((x) => x.c) : [];
   return (
     <Card className="p-6">
       <div className="flex items-start justify-between gap-3">
@@ -114,8 +129,23 @@ export function WeatherCard({ trip, update }: { trip: Trip; update: Update }) {
           </ul>
         </>
       )}
-      {before && w.data && <p className="mt-3 text-xs text-ink-soft">De verwachting voor jullie reisdagen verschijnt ongeveer 9 dagen voor vertrek.</p>}
-      <Attribution />
+      {normals.length > 0 && (
+        <div className="mt-4 rounded-2xl bg-sun-soft/40 p-4">
+          <p className="text-xs font-medium text-ink-muted">Normaal weer rond jullie reis ({periodOf(trip.start)})</p>
+          <ul className="mt-2 space-y-1.5">
+            {normals.map(({ m, c }) => (
+              <li key={m} className="text-sm">
+                {normals.length > 1 && <span className="font-medium first-letter:uppercase">{fmtDate(parseDate(`${m}-15`), { month: "long" })}: </span>}
+                {c!.max >= 25 ? "☀️" : c!.max >= 15 ? "⛅" : "🧥"} <strong>{c!.max}°</strong> overdag, {c!.min}° &apos;s nachts, {rainWords(c!.rain)}
+                <span className="text-ink-muted"> (± {c!.rain} mm per maand)</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-ink-soft">Dit is een gemiddelde over ruim 20 jaar, geen voorspelling. De echte verwachting voor jullie reisdagen verschijnt hier ongeveer 9 dagen voor vertrek.</p>
+        </div>
+      )}
+      {before && w.data && normals.length === 0 && <p className="mt-3 text-xs text-ink-soft">De verwachting voor jullie reisdagen verschijnt ongeveer 9 dagen voor vertrek.</p>}
+      <Attribution climate={normals.length > 0} />
     </Card>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { DateField } from "@/components/DateField";
+import { DestinationField } from "@/components/DestinationField";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Scene } from "@/components/Scene";
@@ -355,6 +356,7 @@ function SyncPill({ status }: { status: SyncStatus }) {
 /** Vakantiegegevens aanpassen: bestemming, data, reizigers, vervoer en verblijf. */
 function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Update; onClose: () => void; notify: (m: string) => void }) {
   const [d, setD] = useState({ name: trip.name, destination: trip.destination, start: trip.start, end: trip.end, description: trip.description });
+  const [place, setPlace] = useState(trip.place);
   const [s, setS] = useState<Settings>(trip.settings);
   const [names, setNames] = useState<string[]>(trip.travelers);
   const nights = nightsFromDates(d.start, d.end);
@@ -378,6 +380,8 @@ function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Upda
       ...t,
       name: d.name.trim() || t.name,
       destination: d.destination.trim(),
+      // Gekozen uit de lijst: die plek koppelen. Anders de oude koppeling houden; klopt de naam niet meer, dan zoekt het weer zelf opnieuw.
+      place: place && place.query === d.destination.trim() ? place : t.place,
       start: d.start,
       end: nights ? d.end : "",
       description: d.description,
@@ -404,7 +408,14 @@ function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Upda
           </label>
           <label className="col-span-2 block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Bestemming</span>
-            <input className={btn.input} value={d.destination} onChange={(e) => setD({ ...d, destination: e.target.value })} maxLength={120} />
+            <DestinationField
+              value={d.destination}
+              place={place}
+              onChange={(text, p) => {
+                setD((x) => ({ ...x, destination: text }));
+                if (p) setPlace(p);
+              }}
+            />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-ink-soft">Vertrek</span>

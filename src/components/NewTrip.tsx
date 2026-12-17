@@ -1,12 +1,14 @@
 "use client";
 
 import { DateField } from "@/components/DateField";
+import { DestinationField } from "@/components/DestinationField";
+import { WeatherPreview } from "@/components/WeatherPreview";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Scene } from "@/components/Scene";
 import { Choice, Stepper, btn } from "@/components/ui";
 import { createRemote, rememberTrip } from "@/lib/sync";
-import { createTrip, nightsFromDates } from "@/lib/trip";
+import { createTrip, nightsFromDates, type Place } from "@/lib/trip";
 import { ACCOMMODATIONS, TRANSPORTS, TRIPS, tripTypeBySlug, type Settings } from "@/lib/trips";
 
 export function NewTrip() {
@@ -15,6 +17,7 @@ export function NewTrip() {
   const type = tripTypeBySlug(slug)!;
   const [name, setName] = useState("");
   const [destination, setDestination] = useState("");
+  const [place, setPlace] = useState<Place | null>(null);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [description, setDescription] = useState("");
@@ -52,6 +55,7 @@ export function NewTrip() {
     const trip = createTrip(type, {
       name: name || (destination ? `${type.name} ${destination}` : ""),
       destination,
+      place,
       start,
       end: datedNights ? end : "",
       description,
@@ -100,7 +104,14 @@ export function NewTrip() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="col-span-2">
               <Field label="Bestemming">
-                <input className={btn.input} value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Bijvoorbeeld: Ardèche, Frankrijk" maxLength={120} />
+                <DestinationField
+                  value={destination}
+                  place={place}
+                  onChange={(text, p) => {
+                    setDestination(text);
+                    setPlace(p);
+                  }}
+                />
               </Field>
             </div>
             <Field label="Vertrek">
@@ -119,6 +130,7 @@ export function NewTrip() {
               🌙 {datedNights} {datedNights === 1 ? "nacht" : "nachten"} weg
             </p>
           ) : null}
+          {place && place.query === destination.trim() && <WeatherPreview place={place} start={start} />}
         </Section>
 
         <Section title="3. Met wie?">
