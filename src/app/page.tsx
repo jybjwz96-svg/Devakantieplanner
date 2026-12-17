@@ -107,7 +107,7 @@ export default function Home() {
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sea-soft text-sea">
                     <Icon />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block font-semibold">{title}</span>
                     <span className="mt-0.5 hidden text-sm leading-relaxed text-ink-soft sm:block">{text}</span>
                   </span>

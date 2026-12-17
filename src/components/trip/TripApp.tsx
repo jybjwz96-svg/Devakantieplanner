@@ -233,7 +233,7 @@ export function TripApp({ id }: { id: string }) {
 
       <div className="container-page py-5 sm:py-8" role="tabpanel">
         {tab === "planning" && (
-          <div className="no-print mb-5 inline-flex rounded-full bg-sand-100 p-1" role="group" aria-label="Planning">
+          <div className="no-print no-scrollbar mb-5 flex w-full overflow-x-auto rounded-full bg-sand-100 p-1 sm:inline-flex sm:w-auto" role="group" aria-label="Planning">
             {PLAN_VIEWS.map((v) => {
               const n = v.id === "regelen" ? ` ${p.tasks.done}/${p.tasks.total}` : "";
               return (
@@ -245,7 +245,7 @@ export function TripApp({ id }: { id: string }) {
                     setPlan(v.id);
                     setIntent(null);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${plan === v.id ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
+                  className={`shrink-0 grow whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition sm:grow-0 sm:px-3.5 ${plan === v.id ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
                 >
                   {v.label}
                   {n && <span className="ml-1 text-xs text-ink-muted">{n}</span>}

@@ -44,7 +44,14 @@
   }
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+
+/* Smalle schermen (of grote letters op de telefoon): lange woorden breken af in plaats van
+   de pagina breder te maken, en rasteronderdelen mogen smaller worden dan hun langste woord. */
+@layer base {
+  body { overflow-wrap: break-word; }
+  .grid > * { min-width: 0; }
+}
 
 body {
   background: var(--color-sand-50);
