@@ -612,9 +612,9 @@ export const GUIDES: Guide[] = [
     shop: ["camping", "onderweg"],
     gear: [
       { name: "CEE-verloopkabel", why: "Voor de blauwe stroompaal op bijna elke Franse camping.", q: "+cee +verloopkabel !haspel €40" },
-      { name: "Campingaz kookstel", why: "De gasflessen zijn overal in Frankrijk te koop.", q: "+campingaz kookstel" },
+      { name: "Kookstel op gasbusjes", why: "De gasbusjes zijn in Frankrijk overal te koop.", q: "+campingaz kookstel" },
       { name: "Waterschoenen", why: "Voor de kiezels bij rivieren en meren.", q: "waterschoenen" },
-      { name: "Opvouwbaar droogrek", why: "Zwemspullen en handdoeken snel droog bij de tent.", q: "+droogrek opvouwbaar camping" },
+      { name: "Strakke zwembroek", why: "Op veel Franse campings verplicht in het zwembad.", q: "+zwemslip heren" },
     ],
   },
   {
@@ -675,7 +675,7 @@ export const GUIDES: Guide[] = [
     ],
     shop: ["camping"],
     gear: [
-      { name: "Tweepits kookstel", why: "Pasta en saus tegelijk, ook voor een heel gezin.", q: "+kookstel +2 pits camping" },
+      { name: "Tweepits kookstel", why: "Pasta en saus tegelijk, ook voor een heel gezin.", q: "+2-pits +gasstel camping !1-pits !enkel" },
       { name: "Kampeerpannenset", why: "Pannen die in elkaar passen en weinig ruimte innemen.", q: "+pannenset camping" },
       { name: "Opvouwbare afwasbak", why: "Plat op te bergen, handig bij de afwasplaats.", q: "+afwasbak opvouwbaar" },
       { name: "Blusdeken", why: "Klein, goedkoop en een geruststellend idee naast het kookstel.", q: "+blusdeken" },
