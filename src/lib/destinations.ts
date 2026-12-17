@@ -77,7 +77,7 @@ export const DESTINATIONS: Destination[] = [
     packing: ["Veiligheidshesjes en gevarendriehoek", "CEE-verloopkabel voor de camping", "Creditcard voor de tol", "Zwemschoenen voor rivierstrandjes"],
     gear: [
       { name: "Veiligheidshesjes voor iedereen", why: "Verplicht in Frankrijk, voor elke inzittende die bij pech uitstapt.", q: "veiligheidshesje auto set" },
-      { name: "CEE-verloopkabel", why: "Voor de blauwe stroompaal op bijna elke Franse camping.", q: "+cee kabel camping" },
+      { name: "CEE-verloopkabel", why: "Voor de blauwe stroompaal op bijna elke Franse camping.", q: "+cee +verloopkabel !haspel €40" },
       { name: "Elektrische koelbox", why: "Koud drinken en verse boodschappen op de lange rit naar het zuiden.", q: "elektrische koelbox 12v" },
       { name: "Waterschoenen", why: "Voor de kiezels en stenen bij rivierstrandjes in de Ardèche.", q: "waterschoenen" },
     ],
