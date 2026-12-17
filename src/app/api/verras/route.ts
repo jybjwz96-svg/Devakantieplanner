@@ -3,7 +3,7 @@ import { fetchClimate } from "@/lib/climate";
 import { placesWithTags } from "@/lib/popularPlaces";
 import { misfit, ruleFor, teaser } from "@/lib/surprise";
 
-// "Verras me": kies een paar plekken die passen bij het type vakantie, toets ze aan het normale weer in die maand,
+// "Verras me": kies een paar plekken die passen bij het type vakantie, toets er tot 12 aan het normale weer in die maand,
 // en geef er één terug. Klimaatcijfers worden een maand bewaard, dus na de eerste keer gaat dit snel.
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   const rule = ruleFor(type);
   let pool = placesWithTags(rule.any, rule.without).filter((p) => !skip.has(p.label));
   if (pool.length === 0) pool = placesWithTags(rule.any, rule.without); // alles al gezien: opnieuw beginnen
-  const picks = pool.sort(() => Math.random() - 0.5).slice(0, 6);
+  const picks = pool.sort(() => Math.random() - 0.5).slice(0, 12);
   const results = await Promise.allSettled(picks.map((p) => fetchClimate(p.lat, p.lon)));
   const scored = picks.map((p, i) => {
     const r = results[i];
