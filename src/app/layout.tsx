@@ -4,6 +4,7 @@ import { Fraunces, Inter } from "next/font/google";
 import { Logo } from "@/components/Logo";
 import { BottomNav, SiteNav } from "@/components/SiteNav";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
+import { DESTINATIONS } from "@/lib/destinations";
 import { GUIDES } from "@/lib/guides";
 import { SHOP } from "@/lib/shop";
 import { SITE_URL } from "@/lib/site";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="no-print mt-24 bg-ink pb-16 text-sand-100 md:pb-0">
-          <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1.1fr]">
+          <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1.1fr]">
             <div className="space-y-3">
               <Logo light />
               <p className="max-w-xs text-sm leading-relaxed text-sand-200/80">Van de eerste vakantiekriebels tot de laatste ingepakte koffer. Gratis, zonder account.</p>
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
             </div>
             <FooterCol title="Paklijsten" links={TRIPS.map((t) => [`/vakanties/${t.slug}`, t.name])} />
+            <FooterCol title="Bestemmingen" links={[["/bestemmingen", "Alle bestemmingen"], ...DESTINATIONS.map((d) => [`/bestemmingen/${d.slug}`, d.name] as [string, string])]} />
             <FooterCol title="Gidsen" links={[["/gidsen", "Alle gidsen"], ...GUIDES.slice(0, 5).map((g) => [`/gidsen/${g.slug}`, g.title.split(":")[0]] as [string, string])]} />
             <FooterCol title="Vakantiewinkel" links={[["/winkel", "Alle categorieën"], ...SHOP.map((c) => [`/winkel/${c.slug}`, c.title] as [string, string])]} />
             <div className="space-y-2 text-sm">

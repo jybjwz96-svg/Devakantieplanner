@@ -5,6 +5,7 @@ import { ForYourTrip } from "@/components/ForYourTrip";
 import { IconArrow } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
 import { WarmPlaces } from "@/components/WarmPlaces";
+import { DESTINATIONS } from "@/lib/destinations";
 import { GUIDES } from "@/lib/guides";
 import { IMAGES, typeImage } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
@@ -39,6 +40,32 @@ export default function Inspiratie() {
                 <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-4">
                   <h2 className="font-display text-lg font-semibold leading-tight sm:text-xl">{t.name}</h2>
                   <p className="mt-0.5 line-clamp-2 text-xs text-white/85 sm:text-sm">{t.short}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-page pt-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun">Bestemmingen</p>
+            <h2 className="mt-1 text-3xl font-semibold">Met de auto op vakantie</h2>
+          </div>
+          <Link href="/bestemmingen" className="inline-flex items-center gap-1.5 font-semibold text-sea hover:text-sea-dark">
+            Alle bestemmingen <IconArrow />
+          </Link>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+          {DESTINATIONS.map((d) => (
+            <li key={d.slug} className="w-[42%] shrink-0 snap-start sm:w-auto">
+              <Link href={`/bestemmingen/${d.slug}`} className="group relative block overflow-hidden rounded-[1.25rem] bg-ink shadow-[var(--shadow-soft)]">
+                <Photo img={d.image} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 42vw" className="aspect-[4/5] w-full transition duration-700 group-hover:scale-105" alt="" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
+                  <h3 className="font-display text-lg font-semibold leading-tight">{d.name}</h3>
+                  <p className="mt-0.5 text-xs text-white/85">🚗 {d.drive[0].hours}</p>
                 </div>
               </Link>
             </li>
