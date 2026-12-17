@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DESTINATIONS } from "../src/lib/destinations";
+import { DESTINATIONS, destinationBySlug, travelHint } from "../src/lib/destinations";
 import { shopBySlug } from "../src/lib/shop";
 import { tripTypeBySlug } from "../src/lib/trips";
 
@@ -24,5 +24,18 @@ describe("bestemmingen", () => {
       expect(d.faq.length).toBeGreaterThanOrEqual(3);
       expect(Math.abs(d.weather.lat)).toBeLessThanOrEqual(90);
     }
+  });
+  it("hebben een reistijd en eigen spullen met zoekterm", () => {
+    for (const d of DESTINATIONS) {
+      expect(d.drive.length + (d.flights?.length ?? 0), d.slug).toBeGreaterThan(0);
+      expect(travelHint(d), d.slug).not.toBe("");
+      expect(d.gear.length, d.slug).toBeGreaterThanOrEqual(3);
+      for (const g of d.gear) expect(g.q.trim().length, `${d.slug}: ${g.name}`).toBeGreaterThan(2);
+    }
+  });
+  it("toont bij vliegbestemmingen de vliegtijd en anders de rijtijd", () => {
+    expect(travelHint(destinationBySlug("griekenland")!)).toBe("✈️ Corfu ± 3 uur");
+    expect(travelHint(destinationBySlug("frankrijk")!)).toBe("🚗 Bourgogne ± 7 uur");
+    expect(travelHint(destinationBySlug("portugal")!, false)).toBe("✈️ ± 2½ uur");
   });
 });
