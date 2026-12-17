@@ -7,6 +7,7 @@ import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { GUIDES } from "@/lib/guides";
 import { SHOP } from "@/lib/shop";
 import { SITE_URL } from "@/lib/site";
+import { jsonLd, shareImage, SITE_NAME } from "@/lib/seo";
 import { TRIPS } from "@/lib/trips";
 import "./globals.css";
 
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: "%s | De Vakantieplanner" },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: "De Vakantieplanner", locale: "nl_NL", type: "website" },
+  openGraph: { title: TITLE, description: DESCRIPTION, siteName: SITE_NAME, locale: "nl_NL", type: "website", images: [shareImage()] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [shareImage().url] },
   appleWebApp: { title: "Vakantieplanner", capable: true, statusBarStyle: "default" },
 };
 

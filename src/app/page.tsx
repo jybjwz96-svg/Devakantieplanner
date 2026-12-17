@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ContinueTrips } from "@/components/ContinueTrips";
 import { IconArrow, IconCalendar, IconCamera, IconCheck, IconSuitcase, IconSun, IconTicket, IconUsers, IconWallet } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
 import { WarmPlaces } from "@/components/WarmPlaces";
 import { CategoryCard } from "@/components/ShopBits";
+import { GUIDES } from "@/lib/guides";
 import { IMAGES, typeImage } from "@/lib/images";
+import { jsonLd, SITE_NAME } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { SHOP } from "@/lib/shop";
 import { TRIPS } from "@/lib/trips";
 
@@ -17,9 +21,19 @@ const FEATURES = [
   { Icon: IconUsers, title: "Samen plannen", text: "Deel één link. Iedereen kijkt mee, vinkt af en voegt ideeën toe." },
 ];
 
+// Alleen de homepage zelf: andere pagina's zonder eigen canonical mogen niet naar de homepage wijzen.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Google: wie we zijn en dat de site een eigen naam heeft (kan als sitenaam in de zoekresultaten verschijnen).
+const HOME_LD = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "Vakantieplanner", url: SITE_URL, inLanguage: "nl-NL" },
+  { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.svg` },
+];
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(HOME_LD)} />
       <ContinueTrips />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink">
@@ -105,6 +119,32 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Gidsen */}
+      <section className="container-page pt-14 sm:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sun">Goed voorbereid</p>
+            <h2 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">Praktische gidsen</h2>
+          </div>
+          <Link href="/gidsen" className="inline-flex items-center gap-2 font-semibold text-sea hover:text-sea-dark">
+            Alle gidsen <IconArrow />
+          </Link>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+          {GUIDES.slice(0, 3).map((g) => (
+            <li key={g.slug} className="w-[80%] shrink-0 snap-center md:w-auto">
+              <Link href={`/gidsen/${g.slug}`} className="group flex h-full items-center gap-4 rounded-[var(--radius-card)] border border-sand-200 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]">
+                <Photo img={IMAGES[g.image]} sizes="96px" className="h-20 w-20 shrink-0 rounded-xl" alt="" />
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-sun">{g.minutes} min lezen</span>
+                  <span className="mt-1 block font-semibold leading-snug group-hover:text-sea">{g.title.split(":")[0]}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Vakantiewinkel */}

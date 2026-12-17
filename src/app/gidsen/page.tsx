@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { GUIDES } from "@/lib/guides";
 import { IMAGES } from "@/lib/images";
 import { tripTypeBySlug } from "@/lib/trips";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Vakantiegidsen: praktische tips voor kamperen, onderweg en wintersport",
   description: "Praktische gidsen voor je vakantie: voor het eerst kamperen, kamperen met kinderen, stroom op de camping, lange autoritten en wintersport.",
-  alternates: { canonical: "/gidsen" },
-};
+  path: "/gidsen",
+  image: IMAGES.kamperen,
+});
 
 export default function Gidsen() {
   const [first, ...rest] = GUIDES;

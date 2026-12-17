@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { ForYourTrip } from "@/components/ForYourTrip";
@@ -8,11 +9,12 @@ import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { IMAGES } from "@/lib/images";
 import { SHOP } from "@/lib/shop";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Vakantiewinkel: handige spullen voor onderweg, camping en strand",
   description: "Ontdek handige vakantiespullen: voor onderweg, op de camping, met kinderen en aan het strand. Zorgvuldig gekozen lijstjes met tips.",
-  alternates: { canonical: "/winkel" },
-};
+  path: "/winkel",
+  image: IMAGES.camping,
+});
 
 export default function Winkel() {
   const lists = SHOP.flatMap((c) => c.sections.map((s) => ({ c, s })));
