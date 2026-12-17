@@ -12,13 +12,15 @@ interface Rule {
   /** Gewone middagtemperatuur die past, in graden */
   min: number;
   max: number;
+  /** Hoeveel regen (mm per maand) nog prettig is; standaard maakt het niet uit */
+  rain?: number;
 }
 
 const RULES: Record<string, Rule> = {
-  kamperen: { any: ["kamp"], without: ["vlieg"], min: 18, max: 32 },
+  kamperen: { any: ["kamp"], without: ["vlieg"], min: 18, max: 32, rain: 120 },
   camper: { any: ["kamp"], without: ["vlieg"], min: 16, max: 32 },
-  strandvakantie: { any: ["zon"], min: 25, max: 38 },
-  vliegvakantie: { any: ["zon", "stad", "natuur"], min: 22, max: 36 },
+  strandvakantie: { any: ["zon"], min: 25, max: 38, rain: 90 },
+  vliegvakantie: { any: ["zon", "stad", "natuur"], min: 22, max: 36, rain: 110 },
   gezinsvakantie: { any: ["kamp", "zon"], min: 20, max: 32 },
   roadtrip: { any: ["kamp", "natuur"], without: ["vlieg"], min: 14, max: 32 },
   wintersport: { any: ["ski"], min: -20, max: 8 },
@@ -33,7 +35,9 @@ export const ruleFor = (type: string): Rule => RULES[type] ?? RULES.kamperen;
 export function misfit(type: string, c: ClimateMonth | null | undefined): number {
   if (!c) return 99;
   const r = ruleFor(type);
-  return c.max < r.min ? r.min - c.max : c.max > r.max ? c.max - r.max : 0;
+  const temp = c.max < r.min ? r.min - c.max : c.max > r.max ? c.max - r.max : 0;
+  const wet = r.rain && c.rain > r.rain ? Math.ceil((c.rain - r.rain) / 25) : 0;
+  return temp + wet;
 }
 
 /** Korte hint zonder de naam te verraden. */

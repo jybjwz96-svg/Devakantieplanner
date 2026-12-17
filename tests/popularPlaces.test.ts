@@ -36,6 +36,7 @@ describe("verras me", () => {
     expect(misfit("wintersport", { max: 2, min: -6, rain: 80 })).toBe(0);
     expect(misfit("wintersport", { max: 22, min: 10, rain: 80 })).toBeGreaterThan(0);
     expect(misfit("kamperen", null)).toBe(99);
+    expect(misfit("strandvakantie", { max: 28, min: 26, rain: 215 })).toBeGreaterThan(0);
   });
   it("verraadt de naam niet in de hints", () => {
     expect(teaser(["zon", "vlieg"])).toEqual(["✈️ Je vliegt erheen", "🏖️ Zon, zee en strand"]);
