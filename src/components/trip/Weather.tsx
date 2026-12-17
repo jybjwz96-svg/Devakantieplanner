@@ -142,7 +142,8 @@ export function WeatherTips({ trip, update, notify }: { trip: Trip; update: Upda
                 type="button"
                 className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-sea-dark shadow-sm"
                 onClick={() => {
-                  update((tr) => ({ ...tr, custom: [...tr.custom, { id: newId(10), name: t.item }] }));
+                  const item = { id: newId(10), name: t.item };
+                  update((tr) => ({ ...tr, custom: tr.custom.some((c) => c.name === item.name) ? tr.custom : [...tr.custom, item] }));
                   notify(`"${t.item}" toegevoegd`);
                 }}
               >
