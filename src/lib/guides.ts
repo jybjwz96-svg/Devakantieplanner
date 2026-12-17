@@ -29,6 +29,8 @@ export interface Guide {
   shop: string[];
   /** Spullen uit deze gids, met echte producten van bol (zelfde zoektaal als de winkel) */
   gear?: ShopItem[];
+  /** Hoort bij één bestemming (slug uit destinations.ts): staat dan bovenaan op die pagina */
+  country?: string;
 }
 
 export const GUIDES: Guide[] = [
@@ -548,6 +550,135 @@ export const GUIDES: Guide[] = [
       { name: "Veldbed", why: "Los van de koude grond, met ruimte eronder.", q: "veldbed camping" },
       { name: "Opblaasbaar kussen", why: "Klein mee te nemen, toch goed liggen.", q: "opblaasbaar kussen camping" },
       { name: "Oordopjes en slaapmasker", why: "Stil en donker, ook als de camping vroeg wakker wordt.", q: "+slaapmasker oordopjes !nekkussen !kussen" },
+    ],
+  },
+  {
+    slug: "kamperen-in-frankrijk",
+    title: "Kamperen in Frankrijk: tips voor je eerste (of tiende) keer",
+    description: "Kamperen in Frankrijk? Zo kies je een camping, regel je stroom en gas, en voorkom je verrassingen bij het zwembad, de supermarkt en de tol.",
+    type: "kamperen",
+    image: "kamperenFrankrijk",
+    updated: "2026-12-17",
+    minutes: 6,
+    country: "frankrijk",
+    intro:
+      "Frankrijk is al jaren het favoriete kampeerland van Nederlanders. Er zijn duizenden campings, van eenvoudig tot luxe. Met deze tips weet je vooraf wat er anders is dan thuis.",
+    sections: [
+      {
+        h: "Welke camping past bij jullie?",
+        list: [
+          "Sterren (1 tot 5): zeggen iets over de voorzieningen, niet over de sfeer. Een 2-sterren camping aan een rivier kan heerlijk zijn.",
+          "Camping municipal: een gemeentelijke camping. Eenvoudig, vaak voordelig en meestal mooi gelegen.",
+          "Grote vakantieparken: met zwembaden, glijbanen en animatie. Fijn met kinderen, wel drukker en duurder.",
+          "Camping à la ferme: kamperen bij een boer. Klein, rustig en vaak met eigen producten.",
+        ],
+      },
+      {
+        h: "Op tijd reserveren",
+        p: [
+          "In juli en augustus zijn populaire campings in de Ardèche, Dordogne en aan de kust vaak maanden vooruit vol. Buiten de Franse schoolvakanties vind je meestal ook zonder reservering een plek.",
+          "Rond 14 juli (nationale feestdag) en 15 augustus is het overal extra druk, ook op de weg.",
+        ],
+      },
+      {
+        h: "Stroom en gas",
+        p: [
+          "Voor de stroompaal heb je een CEE-kabel (blauwe stekker) nodig, of een verloopkabel naar je eigen haspel. Soms krijg je maar 6 ampère: zet dan niet tegelijk een waterkoker en een föhn aan.",
+          "Nederlandse gasflessen kun je in Frankrijk meestal niet omruilen. Campingaz-flessen zijn bijna overal te koop, ook in supermarkten. Neem dus een volle fles mee, of kook op Campingaz.",
+        ],
+      },
+      {
+        h: "Wat anders is dan thuis",
+        list: [
+          "Zwembad: bij veel Franse campings zijn alleen strakke zwembroeken toegestaan, geen zwemshorts.",
+          "Supermarkt: veel winkels zijn op zondagmiddag dicht. Doe zaterdag je boodschappen.",
+          "Barbecue: in het zuiden is open vuur in de zomer vaak verboden vanwege brandgevaar. Vraag bij de receptie wat mag.",
+          "Vers brood: veel campings verkopen 's ochtends stokbrood en croissants. Bestel het de avond ervoor.",
+          "Tol: op de meeste snelwegen betaal je tol, met een creditcard of een tolbadge.",
+        ],
+      },
+      {
+        h: "Verplicht in de auto",
+        p: [
+          "Een veiligheidshesje voor iedereen die bij pech uitstapt, en een gevarendriehoek. Rijd je door een stad met een milieuzone, dan heb je een Crit'Air-vignet nodig. Bestel dat alleen via de officiële Franse site.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Heb ik een CEE-kabel nodig in Frankrijk?", a: "Ja, op bijna alle Franse campings heeft de stroompaal een blauwe CEE-aansluiting. Met een CEE-verloopkabel kun je je eigen haspel gewoon gebruiken." },
+      { q: "Kan ik mijn Nederlandse gasfles omruilen in Frankrijk?", a: "Meestal niet. Neem een volle fles mee, of gebruik een kookstel op Campingaz: die flessen zijn in heel Frankrijk te koop." },
+      { q: "Mag ik met een zwemshort in het zwembad op een Franse camping?", a: "Vaak niet. Veel Franse campings staan om hygiënische redenen alleen strakke zwembroeken toe. Neem er voor de zekerheid één mee." },
+    ],
+    shop: ["camping", "onderweg"],
+    gear: [
+      { name: "CEE-verloopkabel", why: "Voor de blauwe stroompaal op bijna elke Franse camping.", q: "+cee +verloopkabel !haspel €40" },
+      { name: "Campingaz kookstel", why: "De gasflessen zijn overal in Frankrijk te koop.", q: "+campingaz kookstel" },
+      { name: "Waterschoenen", why: "Voor de kiezels bij rivieren en meren.", q: "waterschoenen" },
+      { name: "Opvouwbaar droogrek", why: "Zwemspullen en handdoeken snel droog bij de tent.", q: "+droogrek opvouwbaar camping" },
+    ],
+  },
+  {
+    slug: "koken-op-de-camping",
+    title: "Koken op de camping: kookstel, koelbox en makkelijke maaltijden",
+    description: "Lekker en makkelijk koken op de camping: welk kookstel past bij jou, hoe je veilig kookt, eten koel houdt en welke maaltijden in één pan kunnen.",
+    type: "kamperen",
+    image: "kampeerkeuken",
+    updated: "2026-12-17",
+    minutes: 5,
+    intro:
+      "Samen buiten eten is een van de leukste dingen van kamperen. Met een goed kookstel, een paar slimme spullen en simpele recepten kook je op de camping net zo makkelijk als thuis.",
+    sections: [
+      {
+        h: "Welk kookstel?",
+        list: [
+          "Eénpits gasbrander: klein en licht. Genoeg voor koffie en een simpele maaltijd voor twee.",
+          "Tweepits kookstel: de beste keuze voor gezinnen. Pasta en saus tegelijk koken.",
+          "Kookstel op Campingaz: de flessen zijn in heel Europa te koop. Handig als je naar het buitenland gaat.",
+          "Kookstel op een grote gasfles: voordeliger per maaltijd, maar die fles kun je in het buitenland vaak niet omruilen.",
+        ],
+      },
+      {
+        h: "Veilig koken",
+        p: [
+          "Kook nooit in de slaapruimte van je tent en ook niet in een dichte voortent. Een gasstel verbruikt zuurstof en kan koolmonoxide geven, en tentdoek brandt snel.",
+          "Zet het kookstel stevig en uit de wind, en houd kinderen op afstand. Een blusdeken is klein, goedkoop en neemt bijna geen ruimte in.",
+        ],
+      },
+      {
+        h: "Eten koel houden",
+        p: [
+          "Voor een weekend is een gewone koelbox met koelelementen genoeg. Veel campings vriezen je elementen in bij de receptie. Voor een langere vakantie is een elektrische koelbox op stroom fijner. Meer hierover lees je in de koelbox-gids.",
+          "Koop vlees en zuivel liever vaker en in kleine hoeveelheden. Zet de koelbox in de schaduw.",
+        ],
+      },
+      {
+        h: "Makkelijke maaltijden in één pan",
+        list: [
+          "Pasta met pesto, tomaatjes en mozzarella.",
+          "Wraps met kip of bonen, paprika en geraspte kaas.",
+          "Couscous: alleen heet water erop, klaar in vijf minuten.",
+          "Pannenkoeken als ontbijt, met beslag uit een fles.",
+          "Lokale specialiteiten van de markt: vaak het lekkerst én het makkelijkst.",
+        ],
+      },
+      {
+        h: "Afwassen zonder gedoe",
+        p: [
+          "Een opvouwbare afwasbak neemt bijna geen ruimte in. Op de camping was je af bij de afwasplaats. Neem afwasmiddel dat goed afbreekbaar is, een sponsje en een theedoek, en laat geen eten buiten staan: dat trekt wespen en dieren aan.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Mag je in je voortent koken?", a: "Liever niet. Als het moet, alleen met de deur en ramen wijd open en nooit onbewaakt. Koken in de slaapruimte is altijd gevaarlijk door brand- en koolmonoxidegevaar." },
+      { q: "Welk kookstel is het beste voor een gezin?", a: "Een tweepits kookstel. Je kunt dan twee pannen tegelijk gebruiken en sneller koken voor vier personen." },
+      { q: "Hoe houd ik eten koel op de camping?", a: "Met een koelbox in de schaduw en koelelementen die je laat invriezen bij de receptie. Voor langere vakanties is een elektrische koelbox op stroom handiger." },
+    ],
+    shop: ["camping"],
+    gear: [
+      { name: "Tweepits kookstel", why: "Pasta en saus tegelijk, ook voor een heel gezin.", q: "+kookstel +2 pits camping" },
+      { name: "Kampeerpannenset", why: "Pannen die in elkaar passen en weinig ruimte innemen.", q: "+pannenset camping" },
+      { name: "Opvouwbare afwasbak", why: "Plat op te bergen, handig bij de afwasplaats.", q: "+afwasbak opvouwbaar" },
+      { name: "Blusdeken", why: "Klein, goedkoop en een geruststellend idee naast het kookstel.", q: "+blusdeken" },
     ],
   },
 ];

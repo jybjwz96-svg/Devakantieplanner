@@ -5,6 +5,7 @@ import { Photo } from "@/components/Photo";
 import { CategoryCard, IdeaCard } from "@/components/ShopBits";
 import { AFFILIATE_DISCLAIMER } from "@/lib/affiliate";
 import { topProducts } from "@/lib/bolCatalog";
+import { destinationBySlug } from "@/lib/destinations";
 import { GUIDES, guideBySlug } from "@/lib/guides";
 import { IMAGES, pexels } from "@/lib/images";
 import { shopBySlug } from "@/lib/shop";
@@ -34,6 +35,7 @@ export default async function GuidePage({ params }: Props) {
   const g = guideBySlug((await params).slug);
   if (!g) notFound();
   const type = tripTypeBySlug(g.type);
+  const country = g.country ? destinationBySlug(g.country) : null;
   const shops = g.shop.map(shopBySlug).filter((c) => c !== null && c !== undefined);
   const more = GUIDES.filter((x) => x.slug !== g.slug).sort((a, b) => Number(b.type === g.type) - Number(a.type === g.type)).slice(0, 3);
   const url = `${SITE_URL}/gidsen/${g.slug}`;
@@ -125,9 +127,9 @@ export default async function GuidePage({ params }: Props) {
               </ul>
             )}
             {i === 1 && type && (
-              <Link href={`/nieuw?type=${type.slug}`} className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-sea p-5 text-white transition hover:bg-sea-dark">
+              <Link href={`/nieuw?type=${type.slug}${country ? `&bestemming=${encodeURIComponent(country.name)}` : ""}`} className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-sea p-5 text-white transition hover:bg-sea-dark">
                 <span>
-                  <span className="block font-semibold">Maak je eigen paklijst voor een {type.name.toLowerCase()}</span>
+                  <span className="block font-semibold">Maak je eigen paklijst voor een {type.name.toLowerCase()}{country ? ` in ${country.name}` : ""}</span>
                   <span className="block text-sm text-white/85">Gratis, zonder account, per persoon af te vinken.</span>
                 </span>
                 <span className="text-2xl" aria-hidden>

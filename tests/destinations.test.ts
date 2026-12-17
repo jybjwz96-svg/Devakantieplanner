@@ -39,3 +39,11 @@ describe("bestemmingen", () => {
     expect(travelHint(destinationBySlug("portugal")!, false)).toBe("✈️ ± 2½ uur");
   });
 });
+
+describe("gidsen per land", () => {
+  it("verwijzen naar een bestaande bestemming", async () => {
+    const { GUIDES } = await import("../src/lib/guides");
+    const { destinationBySlug } = await import("../src/lib/destinations");
+    for (const g of GUIDES.filter((x) => x.country)) expect(destinationBySlug(g.country!)).not.toBeNull();
+  });
+});

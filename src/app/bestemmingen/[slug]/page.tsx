@@ -35,7 +35,10 @@ export default async function DestinationPage({ params }: Props) {
   const planHref = `/nieuw?type=${d.type}&bestemming=${encodeURIComponent(d.name)}`;
   const shops = d.shop.map(shopBySlug).filter((c) => c !== null);
   const types = d.types.map(tripTypeBySlug).filter((t) => t !== null && t !== undefined);
-  const guides = GUIDES.filter((g) => d.types.includes(g.type)).slice(0, 3);
+  // Gidsen over dit land eerst, daarna algemene gidsen bij de reisvormen (geen gidsen over andere landen).
+  const guides = GUIDES.filter((g) => g.country === d.slug || (!g.country && d.types.includes(g.type)))
+    .sort((a, b) => Number(b.country === d.slug) - Number(a.country === d.slug))
+    .slice(0, 3);
   // Eerst bestemmingen die op dezelfde manier op reis gaan (auto of vliegtuig).
   const others = DESTINATIONS.filter((x) => x.slug !== d.slug)
     .sort((a, b) => Number(b.type === d.type) - Number(a.type === d.type))

@@ -23,6 +23,8 @@ export const IMAGES = {
   "weekendje-weg": { id: 30750590, alt: "Houten vakantiehuisje met terras in het bos" },
   festival: { id: 15203359, alt: "Menigte voor een verlicht podium op een zomerfestival" },
   onderweg: { id: 7669214, alt: "Gezin pakt spullen uit de auto voor een dagje uit" },
+  kamperenFrankrijk: { id: 13713026, alt: "Tenten aan een bergmeer bij Barèges in de Franse Pyreneeën" },
+  kampeerkeuken: { id: 6271476, alt: "Eieren bakken op een gasstel op de camping, naast de tent en de auto" },
   camping: { id: 12944851, alt: "Twee rode campingstoelen bij een kampvuur aan het water" },
   comfort: { id: 4004226, alt: "Reistassen en organizers netjes uitgestald" },
   kinderen: { id: 6300862, alt: "Twee kinderen op de achterbank tijdens een autorit" },
