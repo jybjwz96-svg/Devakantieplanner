@@ -55,6 +55,9 @@ export default function Home() {
                 Bekijk vakantietypes
               </Link>
             </div>
+            <Link href="/nieuw?verras=1" className="mt-4 inline-block text-sm font-semibold text-white/90 underline-offset-4 hover:underline">
+              🎲 Nog geen idee waarheen? Laat je verrassen
+            </Link>
           </div>
           <HeroPreview />
         </div>
