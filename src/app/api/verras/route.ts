@@ -12,9 +12,12 @@ export async function GET(req: Request) {
   const type = (u.searchParams.get("type") ?? "kamperen").slice(0, 40);
   const month = Math.min(12, Math.max(1, Number(u.searchParams.get("maand")) || new Date().getMonth() + 1));
   const skip = new Set((u.searchParams.get("niet") ?? "").split("|").slice(0, 40));
+  const r = u.searchParams.get("regio");
+  const region = r === "europa" || r === "ver" ? r : undefined;
   const rule = ruleFor(type);
-  let pool = placesWithTags(rule.any, rule.without).filter((p) => !skip.has(p.label));
-  if (pool.length === 0) pool = placesWithTags(rule.any, rule.without); // alles al gezien: opnieuw beginnen
+  let pool = placesWithTags(rule.any, rule.without, region).filter((p) => !skip.has(p.label));
+  if (pool.length === 0) pool = placesWithTags(rule.any, rule.without, region); // alles al gezien: opnieuw beginnen
+  if (pool.length === 0) return NextResponse.json({ error: "Voor dit soort vakantie hebben we daar nog geen bestemmingen." }, { status: 404 });
   const picks = pool.sort(() => Math.random() - 0.5).slice(0, 12);
   const results = await Promise.allSettled(picks.map((p) => fetchClimate(p.lat, p.lon)));
   const scored = picks.map((p, i) => {

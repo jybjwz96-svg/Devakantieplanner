@@ -51,3 +51,6 @@ export function teaser(tags: Tag[]): string[] {
   else if (tags.includes("kamp")) out.push("⛺ Heerlijk kamperen");
   return out;
 }
+
+/** Kan dit type ook buiten Europa? (Kamperen, camper, roadtrip en weekendje weg doe je met de auto.) */
+export const canGoFar = (type: string) => type !== "wintersport" && !(ruleFor(type).without ?? []).includes("vlieg") && !ruleFor(type).any.every((t) => t === "dicht");

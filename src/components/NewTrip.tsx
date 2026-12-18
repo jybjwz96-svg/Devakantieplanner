@@ -120,6 +120,7 @@ export function NewTrip() {
               {!destination.trim() && (
                 <Surprise
                   type={slug}
+                  typeName={type.name}
                   start={start}
                   autoStart={surprise}
                   onPick={(label, p) => {
