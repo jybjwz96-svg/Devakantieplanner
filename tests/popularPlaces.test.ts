@@ -40,6 +40,8 @@ describe("verras me", () => {
   });
   it("verraadt de naam niet in de hints", () => {
     expect(teaser(["zon", "vlieg"])).toEqual(["✈️ Je vliegt erheen", "🏖️ Zon, zee en strand"]);
+    expect(teaser(["zon", "stad", "vlieg"], "stedentrip")[1]).toBe("🏛️ Een mooie stad");
+    expect(teaser(["zon", "stad", "vlieg"], "strandvakantie")[1]).toBe("🏖️ Zon, zee en strand");
   });
 });
 
