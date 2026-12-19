@@ -42,3 +42,24 @@ describe("verras me", () => {
     expect(teaser(["zon", "vlieg"])).toEqual(["✈️ Je vliegt erheen", "🏖️ Zon, zee en strand"]);
   });
 });
+
+import { canGoFar } from "../src/lib/surprise";
+describe("werelddeel", () => {
+  it("verdeelt Europa en verder weg", () => {
+    const zon = ruleFor("strandvakantie");
+    const ver = placesWithTags(zon.any, zon.without, "ver").map((p) => p.label);
+    const eu = placesWithTags(zon.any, zon.without, "europa").map((p) => p.label);
+    expect(ver).toContain("Aruba");
+    expect(ver).toContain("Kaapstad, Zuid-Afrika");
+    expect(eu).toContain("Kreta, Griekenland");
+    expect(eu).not.toContain("Aruba");
+    expect(ver.length).toBeGreaterThanOrEqual(10);
+    expect(placesWithTags(ruleFor("stedentrip").any, [], "ver").length).toBeGreaterThanOrEqual(5);
+  });
+  it("met de auto alleen Europa", () => {
+    expect(canGoFar("kamperen")).toBe(false);
+    expect(canGoFar("weekendje-weg")).toBe(false);
+    expect(canGoFar("strandvakantie")).toBe(true);
+    expect(canGoFar("wintersport")).toBe(false);
+  });
+});

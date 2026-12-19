@@ -110,7 +110,24 @@ const ROWS: Row[] = [
   ["Dubrovnik", "Kroatië", 42.65, 18.09, "plaats", "stad zon vlieg"], ["Split", "Kroatië", 43.51, 16.44, "plaats", "stad zon"],
   ["Ljubljana", "Slovenië", 46.05, 14.51, "plaats", "stad"], ["Istanbul", "Turkije", 41.01, 28.98, "plaats", "stad vlieg"],
   ["New York", "Verenigde Staten", 40.71, -74.0, "plaats", "stad vlieg"],
+
+  // Verder weg
+  ["Kaapstad", "Zuid-Afrika", -33.92, 18.42, "plaats", "zon stad natuur vlieg"], ["Zanzibar", "Tanzania", -6.16, 39.2, "natuur", "zon vlieg"],
+  ["Mauritius", "", -20.25, 57.55, "natuur", "zon vlieg"], ["Malediven", "", 3.2, 73.22, "natuur", "zon vlieg"],
+  ["Gambia", "", 13.44, -16.68, "natuur", "zon vlieg"], ["Cancún", "Mexico", 21.16, -86.85, "plaats", "zon vlieg"],
+  ["Punta Cana", "Dominicaanse Republiek", 18.58, -68.4, "plaats", "zon vlieg"], ["Miami", "Verenigde Staten", 25.76, -80.19, "plaats", "zon stad vlieg"],
+  ["Sri Lanka", "", 7.0, 80.7, "natuur", "zon natuur vlieg"], ["Hoi An", "Vietnam", 15.88, 108.33, "plaats", "zon stad vlieg"],
+  ["Tokio", "Japan", 35.68, 139.69, "plaats", "stad vlieg"], ["Bangkok", "Thailand", 13.76, 100.5, "plaats", "stad vlieg"],
+  ["Vancouver", "Canada", 49.28, -123.12, "plaats", "stad natuur vlieg"], ["Jordanië", "", 30.6, 36.2, "natuur", "natuur vlieg"],
 ];
+
+/** Landen en plekken buiten Europa (Turkije en Cyprus rekenen we tot Europa: zo kiezen Nederlanders ze ook). */
+const FAR = new Set([
+  "Marokko", "Egypte", "Kaapverdië", "Verenigde Arabische Emiraten", "Indonesië", "Thailand", "Verenigde Staten", "Curaçao", "Aruba", "Bonaire",
+  "Zuid-Afrika", "Tanzania", "Mauritius", "Malediven", "Gambia", "Mexico", "Dominicaanse Republiek", "Sri Lanka", "Vietnam", "Japan", "Canada", "Jordanië",
+]);
+export type Region = "europa" | "ver";
+const regionOf = (name: string, country: string): Region => (FAR.has(country || name) ? "ver" : "europa");
 
 export interface PopularPlace {
   label: string;
@@ -124,12 +141,13 @@ const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const INDEX = ROWS.map(([name, country, lat, lon, kind, tags = ""]) => ({
   key: norm(name),
   tags: tags.split(" ").filter(Boolean) as Tag[],
+  region: regionOf(name, country),
   place: { label: country && kind !== "land" ? `${name}, ${country}` : name, detail: kind === "land" ? "Land" : country, kind, lat, lon },
 }));
 
 /** Bestemmingen met een van deze kenmerken (voor "Verras me"). */
-export function placesWithTags(any: Tag[], without: Tag[] = []): (PopularPlace & { tags: Tag[] })[] {
-  return INDEX.filter((x) => x.tags.some((t) => any.includes(t)) && !x.tags.some((t) => without.includes(t))).map((x) => ({ ...x.place, tags: x.tags }));
+export function placesWithTags(any: Tag[], without: Tag[] = [], region?: Region): (PopularPlace & { tags: Tag[] })[] {
+  return INDEX.filter((x) => x.tags.some((t) => any.includes(t)) && !x.tags.some((t) => without.includes(t)) && (!region || x.region === region)).map((x) => ({ ...x.place, tags: x.tags }));
 }
 
 /** Populaire bestemmingen waarvan de naam (of een woord ervan) begint met wat je typt. Beste match eerst. */
