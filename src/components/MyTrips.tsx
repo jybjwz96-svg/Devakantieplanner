@@ -12,8 +12,19 @@ export function MyTrips() {
   const [trips, setTrips] = useState<TripSummary[] | null>(null);
   const [current, setCurrent] = useState<string>("");
   const [copied, setCopied] = useState("");
+  const [removed, setRemoved] = useState("");
 
   useEffect(() => {
+    try {
+      const name = sessionStorage.getItem("verwijderd");
+      if (name) {
+        sessionStorage.removeItem("verwijderd");
+        setRemoved(name);
+        window.setTimeout(() => setRemoved(""), 4000);
+      }
+    } catch {
+      // geen sessionStorage
+    }
     (async () => {
       // Planningen uit de eerste versie van de site omzetten naar vakanties (eenmalig).
       for (const trip of legacyLocalPlans()) {
@@ -80,6 +91,11 @@ export function MyTrips() {
           </div>
         )}
       </div>
+      {removed && (
+        <div role="status" className="fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6">
+          <p className="animate-pop rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-[var(--shadow-lift)]">&ldquo;{removed}&rdquo; is verwijderd</p>
+        </div>
+      )}
       <p className="mt-12 max-w-2xl text-sm text-ink-muted">
         Op een ander apparaat verder? Open daar de link van je vakantie. Bewaar de links goed: zonder link kan niemand je vakantie vinden, ook wij niet.{" "}
         <Link href="/privacy" className="underline">

@@ -64,6 +64,7 @@ export function TripApp({ id }: { id: string }) {
   const [editing, setEditing] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [welcome, setWelcome] = useState(false);
+  const [removing, setRemoving] = useState(false);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -169,10 +170,23 @@ export function TripApp({ id }: { id: string }) {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/15" />
         <div className="container-page flex min-h-[190px] flex-col justify-end pb-4 pt-4 text-white sm:min-h-[280px] sm:pb-6">
           <div className="no-print mb-auto flex items-center justify-between gap-2 pb-6">
-            <button type="button" onClick={() => setSwitching(true)} className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3.5 py-1.5 text-sm font-medium backdrop-blur transition hover:bg-black/35">
+            <button type="button" onClick={() => setSwitching(true)} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-black/25 px-3.5 py-1.5 text-sm font-medium backdrop-blur transition hover:bg-black/35">
               <span aria-hidden>☰</span> Mijn vakanties
             </button>
-            <SyncPill status={status} />
+            <div className="flex items-center gap-2">
+              <SyncPill status={status} />
+              <button
+                type="button"
+                onClick={() => setRemoving(true)}
+                aria-label="Vakantie verwijderen"
+                title="Vakantie verwijderen"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/25 text-white backdrop-blur transition hover:bg-black/40"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
           </div>
           <span className="w-fit rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink sm:text-sm">{countdownText(trip.start, trip.end)}</span>
           <h1 className="mt-2 text-[1.9rem] font-semibold leading-tight drop-shadow-sm sm:text-5xl">{trip.name}</h1>
@@ -266,7 +280,19 @@ export function TripApp({ id }: { id: string }) {
         {tab === "notities" && <Notes {...props} />}
       </div>
 
-      {editing && <EditSheet trip={trip} update={update} onClose={() => setEditing(false)} notify={notify} />}
+      {editing && (
+        <EditSheet
+          trip={trip}
+          update={update}
+          onClose={() => setEditing(false)}
+          notify={notify}
+          onRemove={() => {
+            setEditing(false);
+            setRemoving(true);
+          }}
+        />
+      )}
+      {removing && <RemoveSheet trip={trip} onClose={() => setRemoving(false)} />}
       {switching && <TripSwitcher currentId={trip.id} onClose={() => setSwitching(false)} />}
 
       {toast && (
@@ -350,11 +376,49 @@ function SyncPill({ status }: { status: SyncStatus }) {
     "niet-gevonden": ["Alleen op dit apparaat", "bg-white/20"],
   };
   const [text, cls] = map[status];
-  return <span className={`rounded-full px-3 py-1 text-xs font-medium backdrop-blur ${cls}`}>{text}</span>;
+  // Op heel smalle schermen is "Opgeslagen" het minst belangrijk: dan blijft er ruimte voor het kruisje.
+  return <span className={`rounded-full px-3 py-1 text-xs font-medium backdrop-blur ${cls} ${status === "opgeslagen" ? "max-[359px]:hidden" : ""}`}>{text}</span>;
+}
+
+/** Bevestigen voor het verwijderen: één tik op het kruisje mag nooit per ongeluk alles weghalen. */
+function RemoveSheet({ trip, onClose }: { trip: Trip; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  function remove() {
+    forgetTrip(trip.id);
+    try {
+      sessionStorage.removeItem(`tab:${trip.id}`);
+      sessionStorage.setItem("verwijderd", trip.name);
+    } catch {
+      // niets aan te doen
+    }
+    window.location.href = "/mijn-vakanties";
+  }
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 backdrop-blur-sm sm:items-center" onClick={onClose}>
+      <div role="alertdialog" aria-modal aria-labelledby="verwijder-titel" className="w-full max-w-md rounded-t-[1.75rem] bg-sand-50 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-lift)] sm:rounded-[1.75rem] sm:p-6" onClick={(e) => e.stopPropagation()}>
+        <h2 id="verwijder-titel" className="text-xl font-semibold">
+          &ldquo;{trip.name}&rdquo; verwijderen?
+        </h2>
+        <p className="mt-2 text-sm text-ink-soft">De vakantie verdwijnt uit Mijn vakanties op dit apparaat. Reisgenoten met de link houden hem gewoon, en met de link kun je hem later altijd weer openen.</p>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <button type="button" onClick={onClose} className={`${btn.ghost} justify-center`} autoFocus>
+            Annuleren
+          </button>
+          <button type="button" onClick={remove} className="inline-flex items-center justify-center rounded-full border border-sun-dark bg-sun-dark px-4 py-2 text-sm font-semibold text-white transition hover:bg-sun">
+            Verwijderen
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /** Vakantiegegevens aanpassen: bestemming, data, reizigers, vervoer en verblijf. */
-function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Update; onClose: () => void; notify: (m: string) => void }) {
+function EditSheet({ trip, update, onClose, notify, onRemove }: { trip: Trip; update: Update; onClose: () => void; notify: (m: string) => void; onRemove: () => void }) {
   const [d, setD] = useState({ name: trip.name, destination: trip.destination, start: trip.start, end: trip.end, description: trip.description });
   const [place, setPlace] = useState(trip.place);
   const [s, setS] = useState<Settings>(trip.settings);
@@ -477,14 +541,9 @@ function EditSheet({ trip, update, onClose, notify }: { trip: Trip; update: Upda
           <button
             type="button"
             className="text-sm text-ink-muted underline hover:text-sun-dark"
-            onClick={() => {
-              if (window.confirm("Deze vakantie verdwijnt uit Mijn vakanties op dit apparaat. Met de link kun je hem altijd weer openen. Doorgaan?")) {
-                forgetTrip(trip.id);
-                window.location.href = "/mijn-vakanties";
-              }
-            }}
+            onClick={onRemove}
           >
-            Weghalen van dit apparaat
+            Vakantie verwijderen
           </button>
           <div className="flex gap-2">
             <button type="button" onClick={onClose} className={btn.ghost}>
