@@ -31,7 +31,7 @@ export async function GET(req: Request) {
   const best = good.length ? good[Math.floor(Math.random() * good.length)] : withData.sort((a, b) => a.off - b.off)[0];
   const { tags, ...place } = best.p;
   return NextResponse.json(
-    { place, tags, month, climate: best.c, fits: best.off === 0, hints: teaser(tags) },
+    { place, tags, month, climate: best.c, fits: best.off === 0, hints: teaser(tags, type) },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

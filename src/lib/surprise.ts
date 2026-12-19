@@ -41,14 +41,14 @@ export function misfit(type: string, c: ClimateMonth | null | undefined): number
 }
 
 /** Korte hint zonder de naam te verraden. */
-export function teaser(tags: Tag[]): string[] {
+export function teaser(tags: Tag[], type = ""): string[] {
   const out: string[] = [];
+  // Eerst het kenmerk waar je bij dit soort vakantie voor komt (een stedentrip naar Marrakech is geen strandvakantie).
+  const order: Tag[] = type === "stedentrip" || type === "festival" ? ["stad", "ski", "zon", "natuur", "kamp"] : ["ski", "zon", "stad", "natuur", "kamp"];
   out.push(tags.includes("vlieg") ? "✈️ Je vliegt erheen" : tags.includes("dicht") ? "🚗 Binnen een paar uur rijden" : "🚗 Met de auto te doen");
-  if (tags.includes("ski")) out.push("⛷️ Bergen en sneeuw");
-  else if (tags.includes("zon")) out.push("🏖️ Zon, zee en strand");
-  else if (tags.includes("stad")) out.push("🏛️ Een mooie stad");
-  else if (tags.includes("natuur")) out.push("🌲 Veel natuur");
-  else if (tags.includes("kamp")) out.push("⛺ Heerlijk kamperen");
+  const LABEL: Partial<Record<Tag, string>> = { ski: "⛷️ Bergen en sneeuw", zon: "🏖️ Zon, zee en strand", stad: "🏛️ Een mooie stad", natuur: "🌲 Veel natuur", kamp: "⛺ Heerlijk kamperen" };
+  const first = order.find((t) => tags.includes(t));
+  if (first) out.push(LABEL[first]!);
   return out;
 }
 
